@@ -1088,11 +1088,14 @@ dht_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
             /* Non-critical failure, unable to rename the linkto
              * file
              */
-            gf_msg(this->name, GF_LOG_INFO, op_errno, DHT_MSG_RENAME_FAILED,
+            gf_msg(this->name, GF_LOG_WARNING, op_errno, DHT_MSG_RENAME_FAILED,
                    "%s: Rename (linkto file) on %s failed, "
-                   "(gfid = %s) ",
+                   "(gfid = %s); the rename to %s still succeeds, but that "
+                   "subvolume, the new name's hashed one, has no linkto file "
+                   "to this file, so lookups of the new name may not find it",
                    local->loc.path, prev->name,
-                   local->loc.inode ? uuid_utoa(local->loc.inode->gfid) : "");
+                   local->loc.inode ? uuid_utoa(local->loc.inode->gfid) : "",
+                   local->loc2.path);
         }
     }
     if (xdata) {
