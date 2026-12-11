@@ -2218,6 +2218,11 @@ dht_linkfile_create_lookup_cbk(call_frame_t *frame, void *cookie,
 
     call_cnt = dht_frame_return(frame);
     if (is_last_call(call_cnt)) {
+        if (gf_uuid_is_null(local->gfid))
+            gf_uuid_unparse(local->loc.gfid, gfid_str);
+        else
+            gf_uuid_unparse(local->gfid, gfid_str);
+
         if (local->dont_create_linkto)
             goto no_linkto;
         else {
