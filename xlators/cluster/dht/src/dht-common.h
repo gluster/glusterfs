@@ -365,6 +365,8 @@ struct dht_local {
     char need_selfheal;
     char need_xattr_heal;
     char need_attrheal;
+    /* mds_stbuf was filled from the mds subvol's reply to this lookup */
+    char mds_stbuf_valid;
     /* flag used to make sure we need to return estale in
        {lookup,revalidate}_cbk */
     char return_estale;

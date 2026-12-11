@@ -1486,6 +1486,7 @@ dht_lookup_dir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
          */
         local->mds_subvol = prev;
         local->mds_stbuf = *stbuf;
+        local->mds_stbuf_valid = 1;
 
         /* Save mds subvol on inode ctx */
 
@@ -1806,6 +1807,7 @@ dht_revalidate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 local->mds_stbuf.ia_gid = stbuf->ia_gid;
                 local->mds_stbuf.ia_uid = stbuf->ia_uid;
                 local->mds_stbuf.ia_prot = stbuf->ia_prot;
+                local->mds_stbuf_valid = 1;
 
                 /* save mds subvol on inode ctx */
                 ret = dht_inode_ctx_mdsvol_set(local->inode, this, prev);
@@ -1899,7 +1901,12 @@ unlock:
 
             if (dht_needs_selfheal(frame, this)) {
                 if (!__is_root_gfid(local->loc.inode->gfid)) {
-                    if (local->mds_subvol) {
+                    /* local->mds_subvol can come from the inode ctx, so it
+                     * does not tell that the mds subvol answered this
+                     * lookup. Use its attributes only when they were
+                     * saved from its reply.
+                     */
+                    if (local->mds_subvol && local->mds_stbuf_valid) {
                         local->stbuf.ia_gid = local->mds_stbuf.ia_gid;
                         local->stbuf.ia_uid = local->mds_stbuf.ia_uid;
                         local->stbuf.ia_prot = local->mds_stbuf.ia_prot;
