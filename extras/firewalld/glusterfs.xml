@@ -3,7 +3,6 @@
 <short>glusterfs-static</short>
 <description>Default ports for gluster-distributed storage</description>
 <port protocol="tcp" port="24007"/>    <!--For glusterd -->
-<port protocol="tcp" port="24008"/>    <!--For glusterd RDMA port management -->
 <port protocol="udp" port="55555"/>    <!--For glustereventsd -->
 <port protocol="tcp" port="38465"/>    <!--Gluster NFS service -->
 <port protocol="tcp" port="38466"/>    <!--Gluster NFS service -->
