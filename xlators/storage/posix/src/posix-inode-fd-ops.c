@@ -3035,6 +3035,8 @@ posix_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
         goto out;
     }
 
+    posix_set_ctime(frame, this, real_path, -1, loc->inode, NULL);
+
     if (xdata) {
         ret = dict_get_int8(xdata, "sync_backend_xattrs", &sync_backend_xattrs);
         if (ret) {
@@ -4574,6 +4576,8 @@ posix_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     if (op_ret < 0) {
         op_errno = -op_ret;
         op_ret = -1;
+    } else {
+        posix_set_ctime(frame, this, NULL, _fd, fd->inode, NULL);
     }
 
     if (!ret && xdata && dict_get(xdata, GLUSTERFS_DURABLE_OP)) {

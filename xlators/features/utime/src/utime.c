@@ -338,6 +338,8 @@ struct xlator_fops fops = {
     .setattr = gf_utime_setattr,
     .fsetattr = gf_utime_fsetattr,
     .opendir = gf_utime_opendir,
+    .setxattr = gf_utime_setxattr,
+    .fsetxattr = gf_utime_fsetxattr,
     .removexattr = gf_utime_removexattr,
     .lookup = gf_utime_lookup,
 };
