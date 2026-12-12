@@ -6731,18 +6731,20 @@ pub_glfs_lease(struct glfs_fd *glfd, struct glfs_lease *lease,
     if (ret == 0 && (cmd == F_SETLK || cmd == F_SETLKW))
             fd_lk_insert_and_merge (fd, cmd, &saved_flock);
     */
+    /* Don't store glfd in the fd context: the key would be subvol, the
+     * meta xlator at the top of the graph, and meta_release() frees the
+     * context stored under its key as its own meta_fd_t when the fd is
+     * released. */
     if (ret == 0) {
-        ret = fd_ctx_set(glfd->fd, subvol, (uint64_t)(long)glfd);
-        if (ret) {
-            gf_smsg(subvol->name, GF_LOG_ERROR, ENOMEM,
-                    API_MSG_FDCTX_SET_FAILED, "fd=%p", glfd->fd, NULL);
-            goto out;
-        }
         glfd->cbk = fn;
         glfd->cookie = data;
     }
 
 out:
+    loc_wipe(&loc);
+
+    if (fd)
+        fd_unref(fd);
 
     if (glfd)
         GF_REF_PUT(glfd);
