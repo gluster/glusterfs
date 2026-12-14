@@ -862,27 +862,15 @@ sdfs_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     call_frame_t *new_frame = NULL;
     call_stub_t *stub = NULL;
     sdfs_lock_t *lock = NULL;
-    client_t *client = NULL;
     int ret = 0;
     int op_errno = ENOMEM;
 
-    new_frame = copy_frame(frame);
-    if (!new_frame) {
-        op_errno = ENOMEM;
-        goto err;
-    }
-    /*Set unique lk-owner for the fop*/
-    set_lk_owner_from_ptr(&new_frame->root->lk_owner, new_frame->root);
-
-    gf_client_ref(client);
-    new_frame->root->client = client;
-    local = sdfs_local_init(new_frame, this);
-    if (!local) {
+    if (-1 == sdfs_get_new_frame_common(frame, &new_frame)) {
         op_errno = ENOMEM;
         goto err;
     }
 
-    local->main_frame = frame;
+    local = new_frame->local;
 
     lock = GF_CALLOC(1, sizeof(*lock), gf_common_mt_char);
     if (!lock)
@@ -1115,29 +1103,17 @@ sdfs_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     sdfs_lock_t *lock = NULL;
     call_frame_t *new_frame = NULL;
     call_stub_t *stub = NULL;
-    client_t *client = NULL;
     int ret = 0;
     int op_errno = ENOMEM;
     int i = 0;
     int call_cnt = 0;
 
-    new_frame = copy_frame(frame);
-    if (!new_frame) {
-        op_errno = ENOMEM;
-        goto err;
-    }
-    /*Set unique lk-owner for the fop*/
-    set_lk_owner_from_ptr(&new_frame->root->lk_owner, new_frame->root);
-
-    gf_client_ref(client);
-    new_frame->root->client = client;
-    local = sdfs_local_init(new_frame, this);
-    if (!local) {
+    if (-1 == sdfs_get_new_frame_common(frame, &new_frame)) {
         op_errno = ENOMEM;
         goto err;
     }
 
-    local->main_frame = frame;
+    local = new_frame->local;
 
     lock = GF_CALLOC(1, sizeof(*lock), gf_common_mt_char);
     if (!lock)
