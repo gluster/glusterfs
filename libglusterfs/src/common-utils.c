@@ -210,7 +210,7 @@ out:
  *   the next hash (and any other purpose which might require canonical form
  *   of the hash).
  **/
-XXH64_hash_t
+static XXH64_hash_t
 gf_xxh64_hash_wrapper(const unsigned char *data, size_t const len,
                       unsigned long long const seed, char *xxh64)
 {
@@ -2828,7 +2828,7 @@ out:
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 gf_interface_search(char *ip)
 {
     int32_t ret = -1;
@@ -2933,7 +2933,7 @@ get_ip_from_addrinfo(struct addrinfo *addr, char **ip)
     return *ip;
 }
 
-gf_boolean_t
+static gf_boolean_t
 gf_is_loopback_localhost(const struct sockaddr *sa, char *hostname)
 {
     GF_ASSERT(sa);
