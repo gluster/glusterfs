@@ -343,7 +343,7 @@ gf_mallinfo(gf_mallinfo_t *info)
 
 #endif /* HAVE_MALLINFO2 */
 
-void
+static void
 gf_proc_dump_mem_info(void)
 {
 #if defined(HAVE_MALLINFO2) || defined(HAVE_MALLINFO)
@@ -418,7 +418,7 @@ gf_proc_dump_mem_info_to_dict(dict_t *dict)
 #endif /* HAVE_MALLINFO2 || HAVE_MALLINFO */
 }
 
-void
+static void
 gf_proc_dump_mempool_info(glusterfs_ctx_t *ctx)
 {
 #ifdef GF_DISABLE_MEMPOOL
