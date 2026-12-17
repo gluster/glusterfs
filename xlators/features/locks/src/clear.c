@@ -26,7 +26,7 @@ const char *clrlk_type_names[CLRLK_TYPE_MAX] = {
     [CLRLK_POSIX] = "posix",
 };
 
-int
+static int
 clrlk_get_kind(char *kind)
 {
     char *clrlk_kinds[CLRLK_KIND_MAX] = {"dummy", "blocked", "granted", "all"};
@@ -43,7 +43,7 @@ clrlk_get_kind(char *kind)
     return ret_kind;
 }
 
-int
+static int
 clrlk_get_type(char *type)
 {
     char *clrlk_types[CLRLK_TYPE_MAX] = {"inode", "entry", "posix"};
@@ -60,7 +60,7 @@ clrlk_get_type(char *type)
     return ret_type;
 }
 
-int
+static int
 clrlk_get_lock_range(char *range_str, struct gf_flock *ulock,
                      gf_boolean_t *chk_range)
 {
