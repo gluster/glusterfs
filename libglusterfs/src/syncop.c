@@ -166,7 +166,7 @@ out:
     return ret;
 }
 
-void *
+static void *
 syncenv_processor(void *thdata);
 
 static void
@@ -564,7 +564,7 @@ out:
     return NULL;
 }
 
-int
+static int
 synctask_join(struct synctask *task)
 {
     int ret = 0;
@@ -775,7 +775,7 @@ __valgrind_register_current_stack(void)
 
 #endif /* HAVE_VALGRIND_API */
 
-void *
+static void *
 syncenv_processor(void *thdata)
 {
     struct syncproc *proc = NULL;
@@ -3522,7 +3522,7 @@ syncop_getactivelk(xlator_t *subvol, loc_t *loc,
     return args.op_ret;
 }
 
-int
+static int
 syncop_setactivelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -3606,6 +3606,32 @@ syncop_namelink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
+static int
+syncop_copy_file_range_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
+                           int op_ret, int op_errno, struct iatt *stbuf,
+                           struct iatt *prebuf_dst, struct iatt *postbuf_dst,
+                           dict_t *xdata)
+{
+    struct syncargs *args = NULL;
+
+    args = cookie;
+
+    args->op_ret = op_ret;
+    args->op_errno = op_errno;
+    if (xdata)
+        args->xdata = dict_ref(xdata);
+
+    if (op_ret >= 0) {
+        args->iatt1 = *stbuf;
+        args->iatt2 = *prebuf_dst;
+        args->iatt3 = *postbuf_dst;
+    }
+
+    __wake(args);
+
+    return 0;
+}
+
 int
 syncop_copy_file_range(xlator_t *subvol, fd_t *fd_in, off64_t off_in,
                        fd_t *fd_out, off64_t off_out, size_t len,
@@ -3639,30 +3665,4 @@ syncop_copy_file_range(xlator_t *subvol, fd_t *fd_in, off64_t off_in,
 
     errno = args.op_errno;
     return args.op_ret;
-}
-
-int
-syncop_copy_file_range_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                           int op_ret, int op_errno, struct iatt *stbuf,
-                           struct iatt *prebuf_dst, struct iatt *postbuf_dst,
-                           dict_t *xdata)
-{
-    struct syncargs *args = NULL;
-
-    args = cookie;
-
-    args->op_ret = op_ret;
-    args->op_errno = op_errno;
-    if (xdata)
-        args->xdata = dict_ref(xdata);
-
-    if (op_ret >= 0) {
-        args->iatt1 = *stbuf;
-        args->iatt2 = *prebuf_dst;
-        args->iatt3 = *postbuf_dst;
-    }
-
-    __wake(args);
-
-    return 0;
 }
