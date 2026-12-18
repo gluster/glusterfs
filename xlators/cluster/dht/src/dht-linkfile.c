@@ -216,7 +216,7 @@ dht_linkfile_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     if (op_ret)
         gf_smsg(this->name, GF_LOG_ERROR, op_errno, DHT_MSG_SETATTR_FAILED,
                 "path=%s", (loc->path ? loc->path : "NULL"), "gfid=%s",
-                uuid_utoa(local->gfid), NULL);
+                uuid_utoa(loc->gfid), NULL);
 
     DHT_STACK_DESTROY(frame);
 
