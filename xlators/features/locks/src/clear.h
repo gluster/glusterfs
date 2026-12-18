@@ -46,13 +46,6 @@ struct _clrlk_args {
 };
 
 int
-clrlk_get__kind(char *kind);
-int
-clrlk_get_type(char *type);
-int
-clrlk_get_lock_range(char *range_str, struct gf_flock *ulock,
-                     gf_boolean_t *chk_range);
-int
 clrlk_parse_args(const char *cmd, clrlk_args *args);
 
 int
