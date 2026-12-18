@@ -780,11 +780,14 @@ posix_handle_hard(xlator_t *this, const char *oldpath, uuid_t gfid,
 
     if (newbuf.st_ino != oldbuf->st_ino || newbuf.st_dev != oldbuf->st_dev) {
         gf_msg(this->name, GF_LOG_WARNING, 0, P_MSG_HANDLE_CREATE,
-               "mismatching ino/dev between file %s (%lld/%lld) "
-               "and handle %s (%lld/%lld)",
-               oldpath, (long long)oldbuf->st_ino, (long long)oldbuf->st_dev,
-               uuid_utoa(gfid), (long long)newbuf.st_ino,
-               (long long)newbuf.st_dev);
+               "file %s (gfid %s) and its gfid-handle are %s: file inode "
+               "%lld on device %lld, gfid-handle inode %lld on device %lld",
+               oldpath, uuid_utoa(gfid),
+               (newbuf.st_dev == oldbuf->st_dev)
+                   ? "different inodes on the same device"
+                   : "on different devices",
+               (long long)oldbuf->st_ino, (long long)oldbuf->st_dev,
+               (long long)newbuf.st_ino, (long long)newbuf.st_dev);
         ret = -1;
     }
 
