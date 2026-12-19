@@ -113,7 +113,8 @@ gf_utime_@NAME@ (call_frame_t *frame, xlator_t *this,
 
 utime_ops = ['fallocate', 'zerofill', 'opendir', 'mknod', 'mkdir',
              'unlink', 'rmdir', 'symlink', 'rename', 'link', 'truncate',
-             'ftruncate', 'create', 'open', 'removexattr', 'fremovexattr']
+             'ftruncate', 'create', 'open', 'setxattr', 'fsetxattr',
+             'removexattr', 'fremovexattr']
 
 utime_read_op = ['readv']
 utime_write_op = ['writev']
