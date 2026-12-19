@@ -353,8 +353,6 @@ synctask_new1(struct syncenv *, size_t stacksize, synctask_fn_t, synctask_cbk_t,
 int
 synctask_new(struct syncenv *, synctask_fn_t, synctask_cbk_t,
              call_frame_t *frame, void *);
-int
-synctask_join(struct synctask *task);
 void
 synctask_wake(struct synctask *task);
 void
@@ -691,10 +689,6 @@ syncop_getactivelk(xlator_t *subvol, loc_t *loc,
                    dict_t **xdata_out);
 
 int
-syncop_setactivelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                       int32_t op_ret, int32_t op_errno, dict_t *xdata);
-
-int
 syncop_setactivelk(xlator_t *subvol, loc_t *loc,
                    lock_migration_info_t *locklist, dict_t *xdata_in,
                    dict_t **xdata_out);
@@ -704,10 +698,6 @@ syncop_put(xlator_t *subvol, loc_t *loc, mode_t mode, mode_t umask,
            uint32_t flags, struct iovec *vector, int32_t count, off_t offset,
            struct iobref *iobref, dict_t *xattr, struct iatt *iatt,
            dict_t *xdata_in, dict_t **xdata_out);
-
-int
-syncop_setactivelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                       int32_t op_ret, int32_t op_errno, dict_t *xdata);
 
 int
 syncop_icreate(xlator_t *subvol, loc_t *loc, mode_t mode, dict_t *xdata_out);
@@ -723,11 +713,5 @@ syncop_copy_file_range(xlator_t *subvol, fd_t *fd_in, off64_t off_in,
                        uint32_t flags, struct iatt *stbuf,
                        struct iatt *preiatt_dst, struct iatt *postiatt_dst,
                        dict_t *xdata_in, dict_t **xdata_out);
-
-int
-syncop_copy_file_range_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                           int op_ret, int op_errno, struct iatt *stbuf,
-                           struct iatt *prebuf_dst, struct iatt *postbuf_dst,
-                           dict_t *xdata);
 
 #endif /* _SYNCOP_H */
