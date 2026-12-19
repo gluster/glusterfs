@@ -458,16 +458,17 @@ fop_xattrop_stub(call_frame_t *frame, fop_xattrop_t fn, loc_t *loc,
                  gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata);
 
 call_stub_t *
-fop_xattrop_stub_cbk_stub(call_frame_t *frame, fop_xattrop_cbk_t fn,
-                          int32_t op_ret, int32_t op_errno, dict_t *xdata);
+fop_xattrop_cbk_stub(call_frame_t *frame, fop_xattrop_cbk_t fn, int32_t op_ret,
+                     int32_t op_errno, dict_t *xattr, dict_t *xdata);
 
 call_stub_t *
 fop_fxattrop_stub(call_frame_t *frame, fop_fxattrop_t fn, fd_t *fd,
                   gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata);
 
 call_stub_t *
-fop_fxattrop_stub_cbk_stub(call_frame_t *frame, fop_xattrop_cbk_t fn,
-                           int32_t op_ret, int32_t op_errno, dict_t *xdata);
+fop_fxattrop_cbk_stub(call_frame_t *frame, fop_fxattrop_cbk_t fn,
+                      int32_t op_ret, int32_t op_errno, dict_t *xattr,
+                      dict_t *xdata);
 
 call_stub_t *
 fop_setattr_stub(call_frame_t *frame, fop_setattr_t fn, loc_t *loc,
