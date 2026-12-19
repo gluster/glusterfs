@@ -422,6 +422,7 @@ pub_glfs_h_setattrs(struct glfs *fs, struct glfs_object *object,
     int ret = -1;
     xlator_t *subvol = NULL;
     inode_t *inode = NULL;
+    dict_t *fop_attr = NULL;
     loc_t loc = {
         0,
     };
@@ -460,11 +461,18 @@ pub_glfs_h_setattrs(struct glfs *fs, struct glfs_object *object,
     /* populate loc */
     GLFS_LOC_FILL_INODE(inode, loc, out);
 
+    ret = get_fop_attr_thrd_key(&fop_attr);
+    if (ret)
+        gf_msg_debug("gfapi", 0, "Getting leaseid from thread failed");
+
     /* fop/op */
-    ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, NULL, NULL);
+    ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, fop_attr, NULL);
     DECODE_SYNCOP_ERR(ret);
 out:
     loc_wipe(&loc);
+
+    if (fop_attr)
+        dict_unref(fop_attr);
 
     if (inode)
         inode_unref(inode);
