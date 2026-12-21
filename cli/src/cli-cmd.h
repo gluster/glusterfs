@@ -41,7 +41,7 @@
             }                                                                  \
             STACK_DESTROY(_frame->root);                                       \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 typedef enum { GF_ANSWER_YES = 1, GF_ANSWER_NO = 2 } gf_answer_t;
 
