@@ -2344,7 +2344,7 @@ glusterd_new_snap_object(void)
     }
 
     return snap;
-};
+}
 
 /* Function glusterd_list_add_snapvol adds the volinfo object (snapshot volume)
    to the snapshot object list and to the parent volume list */

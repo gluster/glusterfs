@@ -4318,11 +4318,9 @@ gf_cli_remove_brick(call_frame_t *frame, xlator_t *this, void *data)
     gf_cli_req req = {{
         0,
     }};
-    ;
     gf_cli_req status_req = {{
         0,
     }};
-    ;
     int ret = 0;
     dict_t *dict = NULL;
     int32_t command = 0;
@@ -8329,7 +8327,6 @@ gf_cli_list_volume_cbk(struct rpc_req *req, struct iovec *iov, int count,
     };
     dict_t *dict = NULL;
     int vol_count = 0;
-    ;
     char *volname = NULL;
     char key[1024] = {
         0,

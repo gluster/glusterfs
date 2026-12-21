@@ -41,7 +41,7 @@ quotad_serialize_reply(rpcsvc_request_t *req, void *arg, struct iovec *outmsg,
         if (!iob) {
             gf_log_callingfn(THIS->name, GF_LOG_ERROR, "Failed to get iobuf");
             goto ret;
-        };
+        }
 
         iobuf_to_iovec(iob, outmsg);
         /* Use the given serializer to translate the given C structure

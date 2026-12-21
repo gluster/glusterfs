@@ -199,7 +199,7 @@ gf_async(gf_async_t *async, gf_async_callback_f cbk)
          * take care of it. */
         if (caa_unlikely(kill(gf_async_ctrl.pid, GF_ASYNC_SIGQUEUE) < 0)) {
             gf_async_fatal(errno, "Unable to wake leader worker.");
-        };
+        }
     }
 }
 

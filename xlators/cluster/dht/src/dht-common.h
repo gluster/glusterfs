@@ -820,7 +820,6 @@ int
 dht_layout_preset(xlator_t *this, xlator_t *subvol, inode_t *inode);
 int
 dht_layout_set(xlator_t *this, inode_t *inode, dht_layout_t *layout);
-;
 void
 dht_layout_unref(dht_layout_t *layout);
 dht_layout_t *

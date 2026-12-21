@@ -214,7 +214,7 @@ cli_submit_request(struct rpc_clnt *rpc, void *req, call_frame_t *frame,
         iobuf = iobuf_get_from_small(xdr_size);
         if (!iobuf) {
             goto out;
-        };
+        }
 
         iobref = iobref_new();
         if (!iobref) {
