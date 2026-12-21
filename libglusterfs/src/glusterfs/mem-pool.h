@@ -167,14 +167,14 @@ __gf_default_realloc(void *oldptr, size_t size)
 */
 #if defined(GF_DISABLE_MEMPOOL)
 #define mem_get(mem_pool)                                                      \
-    GF_MALLOC((unsigned long)mem_pool, gf_common_mt_mem_pool);
+    GF_MALLOC((unsigned long)mem_pool, gf_common_mt_mem_pool)
 #define mem_get0(mem_pool)                                                     \
-    GF_CALLOC(1, (unsigned long)mem_pool, gf_common_mt_mem_pool);
-#define mem_put(ptr) GF_FREE(ptr);
+    GF_CALLOC(1, (unsigned long)mem_pool, gf_common_mt_mem_pool)
+#define mem_put(ptr) GF_FREE(ptr)
 #else
-#define mem_get(mem_pool) mem_get_malloc(mem_pool);
-#define mem_get0(mem_pool) mem_get_calloc(mem_pool);
-#define mem_put(ptr) mem_put_pool(ptr);
+#define mem_get(mem_pool) mem_get_malloc(mem_pool)
+#define mem_get0(mem_pool) mem_get_calloc(mem_pool)
+#define mem_put(ptr) mem_put_pool(ptr)
 #endif
 
 static inline char *
