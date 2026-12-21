@@ -21,6 +21,7 @@
 #include "afr-transaction.h"
 #include "afr-self-heal.h"
 #include "afr-messages.h"
+#include "afr-inode-write.h"
 
 static void
 __afr_inode_write_finalize(call_frame_t *frame, xlator_t *this)

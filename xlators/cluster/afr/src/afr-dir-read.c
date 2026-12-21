@@ -20,6 +20,7 @@
 #include <glusterfs/compat-errno.h>
 #include <glusterfs/compat.h>
 #include "afr-transaction.h"
+#include "afr-dir-read.h"
 
 static int32_t
 afr_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
