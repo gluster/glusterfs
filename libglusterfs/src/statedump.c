@@ -32,7 +32,7 @@
             var = _gf_false;                                                   \
             goto label;                                                        \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define GF_PROC_DUMP_IS_OPTION_ENABLED(opt)                                    \
     (dump_options.dump_##opt == _gf_true)

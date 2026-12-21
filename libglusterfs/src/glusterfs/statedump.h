@@ -54,9 +54,9 @@ _gf_proc_dump_build_key(char *key, const char *prefix, const char *fmt, ...)
 }
 
 #define gf_proc_dump_build_key(key, key_prefix, fmt...)                        \
-    {                                                                          \
+    do {                                                                       \
         _gf_proc_dump_build_key(key, key_prefix, ##fmt);                       \
-    }
+    } while (0)
 
 void
 gf_proc_dump_init(void);
