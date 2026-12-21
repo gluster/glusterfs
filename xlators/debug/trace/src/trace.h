@@ -34,7 +34,7 @@ typedef struct {
     do {                                                                       \
         frame->local = NULL;                                                   \
         STACK_UNWIND_STRICT(op, frame, params);                                \
-    } while (0);
+    } while (0)
 
 #define LOG_ELEMENT(_conf, _string)                                            \
     do {                                                                       \
@@ -44,4 +44,4 @@ typedef struct {
             if ((_conf->log_file) == _gf_true)                                 \
                 gf_log(THIS->name, _conf->trace_log_level, "%s", _string);     \
         }                                                                      \
-    } while (0);
+    } while (0)
