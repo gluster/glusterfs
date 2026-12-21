@@ -14,6 +14,8 @@
 #include <stdint.h>
 #include <string.h>
 
+#include "glusterfs/checksum.h"
+
 /*
  * The "weak" checksum required for the rsync algorithm.
  *

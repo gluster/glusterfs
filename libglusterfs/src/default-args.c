@@ -14,6 +14,7 @@
 #endif
 
 #include "glusterfs/defaults.h"
+#include "glusterfs/default-args.h"
 
 int
 args_lookup_store(default_args_t *args, loc_t *loc, dict_t *xdata)

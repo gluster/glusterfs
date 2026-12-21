@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include "glusterfs/hashfn.h"
+
 #ifdef __FreeBSD__
 #include <sys/endian.h>
 #else
