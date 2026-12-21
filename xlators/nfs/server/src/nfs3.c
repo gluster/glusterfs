@@ -46,7 +46,7 @@
                 goto label;                                                    \
             }                                                                  \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define nfs3_validate_nfs3_state(request, state, status, label, retval)        \
     do {                                                                       \
@@ -59,7 +59,7 @@
             ret = -EFAULT;                                                     \
             goto label;                                                        \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 struct nfs3_export *
 __nfs3_get_export_by_index(struct nfs3_state *nfs3, uuid_t exportid)
@@ -230,7 +230,7 @@ out:
                          volume->name);                                        \
             rpcsvc_request_set_private(req, volume);                           \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define nfs3_validate_gluster_fh(handle, status, errlabel)                     \
     do {                                                                       \
