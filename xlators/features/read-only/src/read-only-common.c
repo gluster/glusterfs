@@ -9,6 +9,7 @@
 */
 #include "read-only.h"
 #include "read-only-mem-types.h"
+#include "read-only-common.h"
 #include <glusterfs/defaults.h>
 
 gf_boolean_t
