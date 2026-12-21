@@ -10,6 +10,7 @@
 
 #include <glusterfs/dict.h>
 #include "client.h"
+#include "client-common.h"
 
 int32_t
 client_cmd_to_gf_cmd(int32_t cmd, int32_t *gf_cmd)
