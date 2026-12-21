@@ -1059,7 +1059,7 @@ afr_cleanup_fd_ctx(xlator_t *this, fd_t *fd);
             afr_local_cleanup(__local, __this);                                \
             mem_put(__local);                                                  \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define AFR_FRAME_INIT(frame, op_errno)                                        \
     ({                                                                         \
