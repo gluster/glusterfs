@@ -1353,32 +1353,32 @@ pc_or_size(char *in, double *out)
     return ret;
 }
 
-DEFINE_INIT_OPT(char *, str, pass);
-DEFINE_INIT_OPT(uint64_t, uint64, gf_string2uint64);
-DEFINE_INIT_OPT(int64_t, int64, gf_string2int64);
-DEFINE_INIT_OPT(uint32_t, uint32, gf_string2uint32);
-DEFINE_INIT_OPT(int32_t, int32, gf_string2int32);
-DEFINE_INIT_OPT(uint64_t, size, gf_string2bytesize_uint64);
-DEFINE_INIT_OPT(uint64_t, size_uint64, gf_string2bytesize_uint64);
-DEFINE_INIT_OPT(double, percent, gf_string2percent);
-DEFINE_INIT_OPT(double, percent_or_size, pc_or_size);
-DEFINE_INIT_OPT(gf_boolean_t, bool, gf_string2boolean);
-DEFINE_INIT_OPT(xlator_t *, xlator, xl_by_name);
-DEFINE_INIT_OPT(char *, path, pass);
-DEFINE_INIT_OPT(double, double, gf_string2double);
-DEFINE_INIT_OPT(time_t, time, gf_string2time);
+DEFINE_INIT_OPT(char *, str, pass)
+DEFINE_INIT_OPT(uint64_t, uint64, gf_string2uint64)
+DEFINE_INIT_OPT(int64_t, int64, gf_string2int64)
+DEFINE_INIT_OPT(uint32_t, uint32, gf_string2uint32)
+DEFINE_INIT_OPT(int32_t, int32, gf_string2int32)
+DEFINE_INIT_OPT(uint64_t, size, gf_string2bytesize_uint64)
+DEFINE_INIT_OPT(uint64_t, size_uint64, gf_string2bytesize_uint64)
+DEFINE_INIT_OPT(double, percent, gf_string2percent)
+DEFINE_INIT_OPT(double, percent_or_size, pc_or_size)
+DEFINE_INIT_OPT(gf_boolean_t, bool, gf_string2boolean)
+DEFINE_INIT_OPT(xlator_t *, xlator, xl_by_name)
+DEFINE_INIT_OPT(char *, path, pass)
+DEFINE_INIT_OPT(double, double, gf_string2double)
+DEFINE_INIT_OPT(time_t, time, gf_string2time)
 
-DEFINE_RECONF_OPT(char *, str, pass);
-DEFINE_RECONF_OPT(uint64_t, uint64, gf_string2uint64);
-DEFINE_RECONF_OPT(int64_t, int64, gf_string2int64);
-DEFINE_RECONF_OPT(uint32_t, uint32, gf_string2uint32);
-DEFINE_RECONF_OPT(int32_t, int32, gf_string2int32);
-DEFINE_RECONF_OPT(uint64_t, size, gf_string2bytesize_uint64);
-DEFINE_RECONF_OPT(uint64_t, size_uint64, gf_string2bytesize_uint64);
-DEFINE_RECONF_OPT(double, percent, gf_string2percent);
-DEFINE_RECONF_OPT(double, percent_or_size, pc_or_size);
-DEFINE_RECONF_OPT(gf_boolean_t, bool, gf_string2boolean);
-DEFINE_RECONF_OPT(xlator_t *, xlator, xl_by_name);
-DEFINE_RECONF_OPT(char *, path, pass);
-DEFINE_RECONF_OPT(double, double, gf_string2double);
-DEFINE_RECONF_OPT(time_t, time, gf_string2time);
+DEFINE_RECONF_OPT(char *, str, pass)
+DEFINE_RECONF_OPT(uint64_t, uint64, gf_string2uint64)
+DEFINE_RECONF_OPT(int64_t, int64, gf_string2int64)
+DEFINE_RECONF_OPT(uint32_t, uint32, gf_string2uint32)
+DEFINE_RECONF_OPT(int32_t, int32, gf_string2int32)
+DEFINE_RECONF_OPT(uint64_t, size, gf_string2bytesize_uint64)
+DEFINE_RECONF_OPT(uint64_t, size_uint64, gf_string2bytesize_uint64)
+DEFINE_RECONF_OPT(double, percent, gf_string2percent)
+DEFINE_RECONF_OPT(double, percent_or_size, pc_or_size)
+DEFINE_RECONF_OPT(gf_boolean_t, bool, gf_string2boolean)
+DEFINE_RECONF_OPT(xlator_t *, xlator, xl_by_name)
+DEFINE_RECONF_OPT(char *, path, pass)
+DEFINE_RECONF_OPT(double, double, gf_string2double)
+DEFINE_RECONF_OPT(time_t, time, gf_string2time)
