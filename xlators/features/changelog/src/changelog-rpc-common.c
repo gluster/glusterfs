@@ -112,7 +112,7 @@ changelog_rpc_sumbit_req(struct rpc_clnt *rpc, void *req, call_frame_t *frame,
         iobuf = iobuf_get2(this->ctx->iobuf_pool, xdr_size);
         if (!iobuf) {
             goto out;
-        };
+        }
 
         if (!iobref) {
             iobref = iobref_new();

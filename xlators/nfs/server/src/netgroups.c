@@ -761,7 +761,7 @@ _parse_ng_host(char *ng_str, struct netgroup_host **ngh)
             default:
                 GF_FREE(match);
                 break;
-        };
+        }
 
         /* We only allow three parts in the host string;
          * The format for the string is (a,b,c)

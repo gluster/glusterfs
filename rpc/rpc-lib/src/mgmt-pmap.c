@@ -117,7 +117,7 @@ rpc_clnt_mgmt_pmap_signout(glusterfs_ctx_t *ctx, char *brickname)
     iobuf = iobuf_get2(ctx->iobuf_pool, xdr_size);
     if (!iobuf) {
         goto out;
-    };
+    }
 
     iobref_add(iobref, iobuf);
 

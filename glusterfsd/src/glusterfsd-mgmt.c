@@ -2068,7 +2068,7 @@ mgmt_submit_request(void *req, call_frame_t *frame, glusterfs_ctx_t *ctx,
         iobuf = iobuf_get2(ctx->iobuf_pool, xdr_size);
         if (!iobuf) {
             goto out;
-        };
+        }
 
         iobref_add(iobref, iobuf);
 

@@ -507,7 +507,7 @@ glusterd_submit_request(struct rpc_clnt *rpc, void *req, call_frame_t *frame,
         iobuf = iobuf_get2(this->ctx->iobuf_pool, req_size);
         if (!iobuf) {
             goto out;
-        };
+        }
 
         if (!iobref) {
             iobref = iobref_new();

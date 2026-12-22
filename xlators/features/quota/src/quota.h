@@ -29,8 +29,10 @@
 #define READDIR_BUF 4096
 
 #define WIND_IF_QUOTAOFF(is_quota_on, label)                                   \
-    if (!is_quota_on)                                                          \
-        goto label;
+    do {                                                                       \
+        if (!is_quota_on)                                                      \
+            goto label;                                                        \
+    } while (0)
 
 #define QUOTA_WIND_FOR_INTERNAL_FOP(xdata, label)                              \
     do {                                                                       \
@@ -63,7 +65,7 @@
             ret = -1;                                                          \
             goto label;                                                        \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define QUOTA_STACK_WIND_TAIL(frame, params...)                                \
     do {                                                                       \

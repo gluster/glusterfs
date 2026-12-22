@@ -263,9 +263,11 @@ _gf_log_eh(const char *function, const char *fmt, ...)
 
 /* Log once in GF_UNIVERSAL_ANSWER times */
 #define GF_LOG_OCCASIONALLY(var, args...)                                      \
-    if (var++ == 0 || !((var - 1) % GF_UNIVERSAL_ANSWER)) {                    \
-        gf_log(args);                                                          \
-    }
+    do {                                                                       \
+        if (var++ == 0 || !((var - 1) % GF_UNIVERSAL_ANSWER)) {                \
+            gf_log(args);                                                      \
+        }                                                                      \
+    } while (0)
 
 struct _glusterfs_ctx;
 

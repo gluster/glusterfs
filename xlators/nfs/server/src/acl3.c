@@ -58,7 +58,7 @@ nfs3_stat_to_fattr3(struct iatt *buf, fattr3 *fa);
             status = NFS3ERR_SERVERFAULT;                                      \
             goto label;                                                        \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define acl3_validate_gluster_fh(handle, status, errlabel)                     \
     do {                                                                       \
@@ -97,7 +97,7 @@ nfs3_fh_to_xlator(struct nfs3_state *nfs3, struct nfs3_fh *fh);
             gf_msg_trace(GF_ACL, 0, "FH to Volume: %s", volume->name);         \
             rpcsvc_request_set_private(req, volume);                           \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define acl3_volume_started_check(nfs3state, vlm, rtval, erlbl)                \
     do {                                                                       \

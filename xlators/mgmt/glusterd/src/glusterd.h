@@ -620,18 +620,22 @@ enum glusterd_op_ret {
     } while (0)
 
 #define RCU_READ_LOCK                                                          \
-    pthread_mutex_lock(&(THIS->ctx)->cleanup_lock);                            \
-    {                                                                          \
-        rcu_read_lock();                                                       \
-    }                                                                          \
-    pthread_mutex_unlock(&(THIS->ctx)->cleanup_lock);
+    do {                                                                       \
+        pthread_mutex_lock(&(THIS->ctx)->cleanup_lock);                        \
+        {                                                                      \
+            rcu_read_lock();                                                   \
+        }                                                                      \
+        pthread_mutex_unlock(&(THIS->ctx)->cleanup_lock);                      \
+    } while (0)
 
 #define RCU_READ_UNLOCK                                                        \
-    pthread_mutex_lock(&(THIS->ctx)->cleanup_lock);                            \
-    {                                                                          \
-        rcu_read_unlock();                                                     \
-    }                                                                          \
-    pthread_mutex_unlock(&(THIS->ctx)->cleanup_lock);
+    do {                                                                       \
+        pthread_mutex_lock(&(THIS->ctx)->cleanup_lock);                        \
+        {                                                                      \
+            rcu_read_unlock();                                                 \
+        }                                                                      \
+        pthread_mutex_unlock(&(THIS->ctx)->cleanup_lock);                      \
+    } while (0)
 
 int
 glusterd_uuid_init(void);

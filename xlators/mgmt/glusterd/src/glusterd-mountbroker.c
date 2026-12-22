@@ -186,7 +186,6 @@ parse_mount_pattern_desc(gf_mount_spec_t *mspec, char *pdesc)
                 c2++;
             sc = *c2;
             *c2 = '\0';
-            ;
             *cc = gf_strdup(curs);
             if (!*cc) {
                 ret = -1;

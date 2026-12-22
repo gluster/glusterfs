@@ -1475,7 +1475,7 @@ afr_xl_op(xlator_t *this, dict_t *input, dict_t *output)
 
 #define AFR_SET_DICT_AND_LOG(name, output, key, keylen, dict_str,              \
                              dict_str_len)                                     \
-    {                                                                          \
+    do {                                                                       \
         int ret;                                                               \
                                                                                \
         ret = dict_set_nstrn(output, key, keylen, dict_str, dict_str_len);     \
@@ -1483,7 +1483,7 @@ afr_xl_op(xlator_t *this, dict_t *input, dict_t *output)
             gf_smsg(name, GF_LOG_ERROR, -ret, AFR_MSG_DICT_SET_FAILED,         \
                     "key=%s", key, "value=%s", dict_str, NULL);                \
         }                                                                      \
-    }
+    } while (0)
 
     priv = this->private;
     shd = &priv->shd;

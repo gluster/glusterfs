@@ -1382,7 +1382,6 @@ glusterd_store_node_state_write(int fd, glusterd_volinfo_t *volinfo)
                 gf_smsg(this->name, GF_LOG_ERROR, 0, GD_MSG_FILE_OP_FAILED,
                         NULL);
                 goto out;
-                ;
             }
         }
     }

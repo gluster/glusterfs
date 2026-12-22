@@ -68,7 +68,7 @@ static gf_boolean_t nlm4_inited = _gf_false;
             status = nlm4_failed;                                              \
             goto label;                                                        \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define nlm4_handle_call_state_init(nfs3state, calls, rq, opstat, errlabel)    \
     do {                                                                       \
@@ -118,7 +118,7 @@ nfs3_fh_to_xlator(struct nfs3_state *nfs3, struct nfs3_fh *fh);
             gf_msg_trace(GF_NLM, 0, "FH to Volume: %s", volume->name);         \
             rpcsvc_request_set_private(req, volume);                           \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define nlm4_volume_started_check(nfs3state, vlm, rtval, erlbl)                \
     do {                                                                       \

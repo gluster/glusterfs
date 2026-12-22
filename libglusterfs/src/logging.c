@@ -75,7 +75,7 @@
 /* Do not replace gf_log in TEST_LOG with gf_msg, as there is a slight chance
  * that it could lead to an infinite recursion.*/
 #define TEST_LOG(__msg, __args...)                                             \
-    gf_log("logging-infra", GF_LOG_DEBUG, __msg, ##__args);
+    gf_log("logging-infra", GF_LOG_DEBUG, __msg, ##__args)
 
 static void
 gf_log_flush_timeout_cbk(void *data);

@@ -7885,7 +7885,6 @@ dht_guard_parent_layout_and_namespace(xlator_t *subvol, call_stub_t *stub)
     int ret = -1;
     loc_t *loc = NULL;
     xlator_t *hashed_subvol = NULL, *this = NULL;
-    ;
     call_frame_t *frame = NULL;
     char pgfid[GF_UUID_BUF_SIZE] = {0};
     int32_t *parent_disk_layout = NULL;

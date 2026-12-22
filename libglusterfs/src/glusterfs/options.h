@@ -199,7 +199,7 @@ xlator_volume_option_get_list(volume_opt_list_t *vol_list, const char *key);
 
 #define DECLARE_INIT_OPT(type_t, type)                                         \
     int xlator_option_init_##type(xlator_t *this, dict_t *options, char *key,  \
-                                  type_t *val_p);
+                                  type_t *val_p)
 
 DECLARE_INIT_OPT(char *, str);
 DECLARE_INIT_OPT(uint64_t, uint64);
@@ -277,7 +277,7 @@ DECLARE_INIT_OPT(time_t, time);
 
 #define DECLARE_RECONF_OPT(type_t, type)                                       \
     int xlator_option_reconf_##type(xlator_t *this, dict_t *options,           \
-                                    char *key, int keylen, type_t *val_p);
+                                    char *key, int keylen, type_t *val_p)
 
 DECLARE_RECONF_OPT(char *, str);
 DECLARE_RECONF_OPT(uint64_t, uint64);

@@ -705,7 +705,7 @@ gf_changelog_journal_disconnect(void *xl, char *brick, void *data)
     pthread_spin_lock(&jnl->lock);
     {
         JNL_SET_API_STATE(jnl, JNL_API_DISCONNECTED);
-    };
+    }
     pthread_spin_unlock(&jnl->lock);
 }
 
@@ -719,7 +719,7 @@ gf_changelog_journal_connect(void *xl, char *brick, void *data)
     pthread_spin_lock(&jnl->lock);
     {
         JNL_SET_API_STATE(jnl, JNL_API_CONNECTED);
-    };
+    }
     pthread_spin_unlock(&jnl->lock);
 
     return;

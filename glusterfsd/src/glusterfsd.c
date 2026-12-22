@@ -301,10 +301,12 @@ glusterfs_pidfile_cleanup(glusterfs_ctx_t *ctx)
 }
 
 #define DICT_SET_VAL(method, dict, key, val, msgid)                            \
-    if (method(dict, key, val)) {                                              \
-        gf_smsg("glusterfsd", GF_LOG_ERROR, 0, msgid, "key=%s", key);          \
-        goto err;                                                              \
-    }
+    do {                                                                       \
+        if (method(dict, key, val)) {                                          \
+            gf_smsg("glusterfsd", GF_LOG_ERROR, 0, msgid, "key=%s", key);      \
+            goto err;                                                          \
+        }                                                                      \
+    } while (0)
 
 static int
 set_fuse_mount_options(glusterfs_ctx_t *ctx, dict_t *options)

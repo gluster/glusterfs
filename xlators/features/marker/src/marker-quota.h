@@ -30,7 +30,7 @@
         if (!var) {                                                            \
             ret = -1;                                                          \
         }                                                                      \
-    } while (0);
+    } while (0)
 
 #define QUOTA_ALLOC_OR_GOTO(var, type, ret, label)                             \
     do {                                                                       \
@@ -41,7 +41,7 @@
             goto label;                                                        \
         }                                                                      \
         ret = 0;                                                               \
-    } while (0);
+    } while (0)
 
 #define GET_QUOTA_KEY(_this, var, key, _ret)                                   \
     do {                                                                       \
@@ -71,9 +71,9 @@
     } while (0)
 
 #define GET_SIZE_KEY(_this, var, _ret)                                         \
-    {                                                                          \
+    do {                                                                       \
         GET_QUOTA_KEY(_this, var, QUOTA_SIZE_KEY, _ret);                       \
-    }
+    } while (0)
 
 #define QUOTA_SAFE_INCREMENT(lock, var)                                        \
     do {                                                                       \

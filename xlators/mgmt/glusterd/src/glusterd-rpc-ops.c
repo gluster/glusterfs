@@ -259,7 +259,7 @@ __glusterd_probe_cbk(struct rpc_req *req, struct iovec *iov, int count,
     RCU_READ_LOCK;
     peerinfo = glusterd_peerinfo_find(rsp.uuid, rsp.hostname);
     if (peerinfo == NULL) {
-        RCU_READ_UNLOCK
+        RCU_READ_UNLOCK;
         ret = -1;
         gf_msg(this->name, GF_LOG_ERROR, 0, GD_MSG_PEER_NOT_FOUND,
                "Could not find peerd %s(%s)", rsp.hostname,
@@ -460,7 +460,7 @@ __glusterd_friend_add_cbk(struct rpc_req *req, struct iovec *iov, int count,
 
     peerinfo = glusterd_peerinfo_find(rsp.uuid, rsp.hostname);
     if (peerinfo == NULL) {
-        RCU_READ_UNLOCK
+        RCU_READ_UNLOCK;
         ret = -1;
         gf_msg("glusterd", GF_LOG_ERROR, 0, GD_MSG_RESP_FROM_UNKNOWN_PEER,
                "received friend add response from"
