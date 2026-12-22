@@ -14,6 +14,7 @@
 #include "glusterd-quotad-svc.h"
 #include "glusterd-locks.h"
 #include "glusterd-messages.h"
+#include "glusterd-statedump.h"
 
 #define GLUSTERD_DUMP_PEERS(head, member, xpeers)                              \
     do {                                                                       \

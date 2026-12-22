@@ -10,6 +10,7 @@
 
 #include "glusterd-conn-mgmt.h"
 #include "glusterd-svc-mgmt.h"
+#include "glusterd-conn-helper.h"
 
 #define _LGPL_SOURCE
 #include <urcu/rculist.h>
