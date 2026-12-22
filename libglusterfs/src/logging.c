@@ -505,11 +505,11 @@ gf_openlog(const char *ident, int option, int facility)
  * Sample output:
  * [1] str = "devel error"
  *     buf = "devel error"
- * [2] str = "devel	error"
+ * [2] str = "devel<TAB>error"
  *     buf = "devel\terror"
  * [3] str = "I/O error on "/tmp/foo" file"
  *     buf = "I/O error on \"/tmp/foo\" file"
- * [4] str = "I/O erroron /tmp/bar file"
+ * [4] str = "I/O error<ESC>on /tmp/bar file"
  *     buf = "I/O error\u001bon /tmp/bar file"
  *
  */
