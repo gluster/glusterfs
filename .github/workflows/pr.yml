@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  smoke:
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
@@ -24,3 +24,22 @@ jobs:
         run: .github/ci/setup.sh
       - name: Build
         run: .github/ci/build.sh
+      - name: Fetch POSIX compliance tests
+        uses: actions/checkout@v7
+        with:
+          repository: gluster/glusterfs-patch-acceptance-tests
+          ref: 856bc9c1fd69a47e5ee62aa4a743e51270794cc6
+          path: acceptance-tests
+      - name: Smoke test
+        timeout-minutes: 10
+        run: sudo GITHUB_WORKSPACE="$GITHUB_WORKSPACE" .github/ci/smoke.sh
+      - name: Collect logs
+        if: failure()
+        run: sudo tar -czf glusterfs-logs.tar.gz /var/log/glusterfs
+      - name: Upload logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: glusterfs-logs
+          path: glusterfs-logs.tar.gz
+          retention-days: 14
