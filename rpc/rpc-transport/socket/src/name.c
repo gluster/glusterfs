@@ -21,6 +21,7 @@
 
 #include "rpc-transport.h"
 #include "socket.h"
+#include "name.h"
 
 static void
 _assign_port(struct sockaddr *sockaddr, uint16_t port)
