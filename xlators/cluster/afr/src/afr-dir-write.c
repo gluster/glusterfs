@@ -22,6 +22,7 @@
 #include <glusterfs/compat.h>
 
 #include "afr-transaction.h"
+#include "afr-dir-write.h"
 
 static void
 afr_mark_entry_pending_changelog(call_frame_t *frame, xlator_t *this);

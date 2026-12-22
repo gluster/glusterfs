@@ -27,6 +27,7 @@
 
 #include "afr-transaction.h"
 #include "afr-messages.h"
+#include "afr-inode-read.h"
 
 /*
  * Quota size xattrs are not maintained by afr. There is a
