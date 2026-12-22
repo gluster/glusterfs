@@ -38,6 +38,10 @@
 
 #define xlator_has_parent(xl) (xl->parents != NULL)
 
+static int
+glusterfs_graph_reconfigure(glusterfs_graph_t *oldgraph,
+                            glusterfs_graph_t *newgraph);
+
 #if 0
 static void
 _gf_dump_details (int argc, char **argv)
@@ -453,7 +457,7 @@ gluster_graph_set_params(xlator_t *xl, uint32_t level, uint32_t id)
     return xl->child_count + 1;
 }
 
-int
+static int
 glusterfs_graph_init(glusterfs_graph_t *graph)
 {
     xlator_t *trav = NULL;
@@ -565,7 +569,7 @@ glusterfs_graph_settop(glusterfs_graph_t *graph, char *volume_name,
     return ret;
 }
 
-int
+static int
 glusterfs_graph_parent_up(glusterfs_graph_t *graph)
 {
     xlator_t *trav = NULL;
@@ -1140,7 +1144,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterfs_graph_reconfigure(glusterfs_graph_t *oldgraph,
                             glusterfs_graph_t *newgraph)
 {
