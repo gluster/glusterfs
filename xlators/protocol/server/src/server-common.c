@@ -3,6 +3,7 @@
 #include <glusterfs/compat-errno.h>
 #include "server-messages.h"
 #include "server-helpers.h"
+#include "server-common.h"
 
 #ifdef BUILD_GNFS
 #include "xdr-nfs3.h"
