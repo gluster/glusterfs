@@ -29,14 +29,10 @@ chmod 600 $M0/file;
 
 TEST mount_nfs $H0:/$V0 $N0 nolock;
 
-grep nfsnobody /etc/passwd > /dev/null
-if [ $? -eq 1 ]; then
-usr=nobody
-grp=nobody
-else
-usr=nfsnobody
-grp=nfsnobody
-fi
+# root-squash maps root to UID/GID 65534 (RPC_NOBODY_UID/GID); the name varies
+# across distributions (nobody/nogroup on Ubuntu, nfsnobody or nobody on RHEL)
+usr=$(id -un 65534)
+grp=$(id -gn 65534)
 chown -R $usr:$grp $M0/dir;
 chown -R tmp_user:tmp_user $M0/other;
 

@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <fcntl.h>
 #include <errno.h>
@@ -31,6 +32,9 @@ do_child(char *argv[])
     else
         LOG_ERR("Invalid option:", EINVAL);
 
+    if (strcmp(argv[3], "READ") == 0)
+        open_flags |= O_DIRECT;
+
     /* Open the file */
     fd = open(fname, open_flags);
     if (fd == -1)
@@ -38,8 +42,9 @@ do_child(char *argv[])
 
     /* Perform the file operation*/
     if (strcmp(argv[3], "READ") == 0) {
-        buf = NULL;
-        err = read(fd, buf, 10);
+        static char data[4096] __attribute__((aligned(4096)));
+
+        err = read(fd, data, sizeof(data));
         if (err == -1)
             LOG_ERR("Child read", errno);
     } else if (strcmp(argv[3], "WRITE") == 0) {
@@ -72,10 +77,13 @@ main(int argc, char *argv[])
                 "<READ/WRITE/FTRUNCATE\n");
         exit(EINVAL);
     }
-    /* Create an empty lock file */
+    /* Create the lock file */
     fd = open(fname, O_CREAT | O_RDWR, 0755);
     if (fd == -1)
         LOG_ERR("Parent create", errno);
+
+    if (write(fd, "0123456789", 10) != 10)
+        LOG_ERR("Parent write", errno);
 
     /* Determine the type of lock */
     if (strcmp(argv[1], "RD_LCK") == 0)

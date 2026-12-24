@@ -25,14 +25,10 @@ TEST $GFS --volfile-id=/$V0 --volfile-server=$H0 $M0
 
 TEST mkdir $M0/dir
 TEST mkdir $M0/nobody
-grep nfsnobody /etc/passwd > /dev/null
-if [ $? -eq 1 ]; then
-usr=nobody
-grp=nobody
-else
-usr=nfsnobody
-grp=nfsnobody
-fi
+# root-squash maps root to UID/GID 65534 (RPC_NOBODY_UID/GID); the name varies
+# across distributions (nobody/nogroup on Ubuntu, nfsnobody or nobody on RHEL)
+usr=$(id -un 65534)
+grp=$(id -gn 65534)
 TEST chown $usr:$grp $M0/nobody
 TEST `echo "file" >> $M0/file`
 TEST cp $M0/file $M0/new
