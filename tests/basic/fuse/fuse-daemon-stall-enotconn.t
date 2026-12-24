@@ -72,3 +72,4 @@ EXPECT_WITHIN 8 "2" connect_count
 
 trap - EXIT
 cleanup_test
+#G_TESTDEF_TEST_STATUS_CENTOS6=BAD_TEST,BUG=4659

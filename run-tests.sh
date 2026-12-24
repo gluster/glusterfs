@@ -245,7 +245,7 @@ function match()
         shift
         local a
         local match=1
-        if [ -z "$@" ]; then
+        if [ $# -eq 0 ] || [ -z "$1" ]; then
             match=0
             return $match
         fi
