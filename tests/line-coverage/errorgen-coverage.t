@@ -1,4 +1,5 @@
 #!/bin/bash
+#G_TESTDEF_TEST_STATUS_CENTOS6=BAD_TEST,BUG=4988
 
 . $(dirname $0)/../include.rc
 
