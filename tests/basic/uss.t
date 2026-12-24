@@ -63,6 +63,7 @@ for i in {11..20} ; do echo "file" > $M0/file$i ; done
 TEST $CLI snapshot create snap2 $V0 no-timestamp;
 
 ########### Test inode numbers ###########
+EXPECT_WITHIN $CHILD_UP_TIMEOUT "1" snap_client_connected_status $V0
 s1_f1_ino=$(STAT_INO $M0/.snaps/snap1/f1)
 TEST [ $s1_f1_ino != 0 ]
 

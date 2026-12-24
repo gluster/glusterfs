@@ -54,7 +54,7 @@ EXPECT_WITHIN $PROCESS_UP_TIMEOUT 'Y' check_if_snapd_exist
 
 TEST $CLI volume set $V0 features.uss disable;
 
-SNAPD_PID=$(ps auxww | grep snapd | grep -v grep | awk '{print $2}');
+SNAPD_PID=$(get_snapd_pid);
 
 TEST ! [ $SNAPD_PID -gt 0 ];
 
@@ -64,7 +64,7 @@ EXPECT_WITHIN $PROCESS_UP_TIMEOUT 'Y' check_if_snapd_exist
 
 TEST $CLI volume stop $V0;
 
-SNAPD_PID=$(ps auxww | grep snapd | grep -v grep | awk '{print $2}');
+SNAPD_PID=$(get_snapd_pid);
 
 TEST ! [ $SNAPD_PID -gt 0 ];
 
