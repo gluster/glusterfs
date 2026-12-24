@@ -41,6 +41,7 @@ for i in {11..20} ; do echo "file" > $M0/dir/file$i ; done
 
 TEST $CLI snapshot create snap2 $V0 no-timestamp;
 
+EXPECT_WITHIN $CHILD_UP_TIMEOUT "1" snap_client_connected_status $V0
 TEST fd1=`fd_available`
 TEST fd_open $fd1 'r' $M0/.snaps/snap2/dir/file11;
 TEST fd_cat $fd1
