@@ -1,0 +1,121 @@
+name: Regression
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request &&
+       startsWith(github.event.comment.body, '/run regression') &&
+       contains(fromJSON('["OWNER","MEMBER"]'), github.event.comment.author_association))
+    runs-on: ubuntu-26.04
+    permissions:
+      pull-requests: read
+      statuses: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          USER_LOGIN: ${{ github.event.comment.user.login }}
+          PR: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$EVENT" != issue_comment ]; then
+              echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+              exit
+          fi
+          perm=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$USER_LOGIN/permission" -q .permission)
+          if [ "$perm" != admin ] && [ "$perm" != write ]; then
+              echo "::notice::$USER_LOGIN does not have write access"
+              exit
+          fi
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" -q .head.sha)
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$sha" -f context=regression \
+              -f state=pending -f target_url="$RUN_URL"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+  regression:
+    needs: prepare
+    if: needs.prepare.outputs.sha
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+    concurrency:
+      group: regression-${{ github.event.issue.number || github.ref }}-${{ matrix.shard }}
+      cancel-in-progress: true
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
+      - name: Install dependencies
+        run: .github/ci/setup.sh
+      - name: Build
+        run: .github/ci/build.sh
+      - name: Prepare test environment
+        run: .github/ci/regression-setup.sh
+      - name: Run tests
+        run: sudo GITHUB_WORKSPACE="$GITHUB_WORKSPACE" SHARDS=16 SHARD=${{ matrix.shard }} .github/ci/regression.sh
+      - name: Collect logs
+        if: always()
+        run: |
+          df -h / /d
+          ls -l /*.core || true
+          logs=()
+          for p in /var/log/glusterfs regression.log; do
+              [ -e "$p" ] && logs+=("$p")
+          done
+          if [ ${#logs[@]} -gt 0 ]; then
+              sudo tar -czf glusterfs-logs.tar.gz "${logs[@]}"
+          fi
+          cores=$(ls -tr /*.core 2>/dev/null | head -5)
+          if [ -n "$cores" ]; then
+              sudo tar -czf glusterfs-cores.tar.gz $cores /build/install
+          fi
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-logs-${{ matrix.shard }}
+          path: glusterfs-logs.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Upload core files
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-cores-${{ matrix.shard }}
+          path: glusterfs-cores.tar.gz
+          if-no-files-found: ignore
+          retention-days: 14
+
+  report:
+    needs: [prepare, regression]
+    if: >-
+      always() && github.event_name == 'issue_comment' &&
+      needs.prepare.outputs.sha && needs.regression.result != 'cancelled'
+    runs-on: ubuntu-26.04
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+          STATE: ${{ needs.regression.result == 'success' && 'success' || 'failure' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f context=regression \
+              -f state="$STATE" -f target_url="$RUN_URL"
