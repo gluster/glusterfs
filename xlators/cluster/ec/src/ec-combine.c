@@ -729,7 +729,7 @@ ec_dict_data_combine(dict_t *dict, char *key, data_t *value, void *arg)
     if ((strcmp(key, GF_XATTR_PATHINFO_KEY) == 0) ||
         (strcmp(key, GF_XATTR_USER_PATHINFO_KEY) == 0)) {
         return ec_dict_data_concat(data->cbk, data->which, key, NULL, NULL,
-                                   _gf_false, _gf_false, "(<EC:%s> { })",
+                                   _gf_false, "(<EC:%s> { })",
                                    data->cbk->fop->xl->name);
     }
 
