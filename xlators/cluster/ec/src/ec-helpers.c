@@ -206,7 +206,8 @@ ec_dict_get_array(dict_t *dict, char *key, uint64_t value[], int32_t size)
         return err;
     }
 
-    if (len > (size * sizeof(uint64_t)) || (len % sizeof(uint64_t))) {
+    if ((len <= 0) || (len > (size * sizeof(uint64_t))) ||
+        (len % sizeof(uint64_t))) {
         return -EINVAL;
     }
 
