@@ -1593,6 +1593,8 @@ unlock:
             participants[i] = 1;
     }
     ret = ec_heal_names(frame, ec, inode, participants, pending);
+    if (ret < 0)
+        goto out;
 
     if (EC_COUNT(participants, ec->nodes) <= ec->fragments)
         goto out;
@@ -1604,8 +1606,8 @@ unlock:
         }
     }
 
-    ec_adjust_versions(frame, ec, EC_DATA_TXN, inode, source, sources,
-                       healed_sinks, versions, dirty);
+    ret = ec_adjust_versions(frame, ec, EC_DATA_TXN, inode, source, sources,
+                             healed_sinks, versions, dirty);
 out:
     cluster_replies_wipe(replies, ec->nodes);
     return ret;
