@@ -80,6 +80,10 @@ ec_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, fd_t *fd, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
 {
+    int32_t idx = (int32_t)(uintptr_t)cookie;
+
+    ec_update_fd_status(fd, this, idx, op_ret);
+
     return ec_dir_write_cbk(frame, this, cookie, op_ret, op_errno, buf,
                             preparent, postparent, NULL, NULL, xdata);
 }
