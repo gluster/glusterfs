@@ -1688,9 +1688,9 @@ ec_heal_data_find_direction(ec_t *ec, default_args_cbk_t *replies,
                                            : replies[i].xattr;
 
         ret = ec_dict_get_array(dict, EC_XATTR_VERSION, xattr, EC_VERSION_SIZE);
-        if (ret == 0) {
-            data_versions[i] = xattr[EC_DATA_TXN];
-        }
+        if (ret < 0)
+            continue;
+        data_versions[i] = xattr[EC_DATA_TXN];
 
         memset(xattr, 0, sizeof(xattr));
         ret = ec_dict_get_array(dict, EC_XATTR_DIRTY, xattr, EC_VERSION_SIZE);
@@ -1698,6 +1698,8 @@ ec_heal_data_find_direction(ec_t *ec, default_args_cbk_t *replies,
             dirty[i] = xattr[EC_DATA_TXN];
         }
         ret = ec_dict_del_number(dict, EC_XATTR_SIZE, &size[i]);
+        if (ret < 0)
+            continue;
         /*Build a db of same metadata and data version and size*/
         snprintf(version_size, sizeof(version_size), "%" PRIu64 "-%" PRIu64,
                  data_versions[i], size[i]);
