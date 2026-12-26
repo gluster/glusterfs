@@ -1289,6 +1289,8 @@ ec_handle_readmask(call_frame_t *frame, xlator_t *this, loc_t *loc,
 {
     ec_t *ec = this->private;
     char *read_mask_str = NULL;
+    void *read_mask_data = NULL;
+    int32_t read_mask_len = 0;
     int32_t op_ret = -1;
     int32_t op_errno = EINVAL;
     uintptr_t read_mask = 0;
@@ -1298,10 +1300,19 @@ ec_handle_readmask(call_frame_t *frame, xlator_t *this, loc_t *loc,
         return -1;
     }
 
-    ret = dict_get_str_sizen(dict, EC_XATTR_READMASK, &read_mask_str);
-    if (ret < 0) {
+    ret = dict_get_ptr_and_len(dict, EC_XATTR_READMASK, &read_mask_data,
+                               &read_mask_len);
+    if ((ret < 0) || (read_mask_data == NULL) || (read_mask_len <= 0)) {
         goto out;
     }
+
+    read_mask_str = GF_MALLOC(read_mask_len + 1, gf_common_mt_char);
+    if (read_mask_str == NULL) {
+        op_errno = ENOMEM;
+        goto out;
+    }
+    memcpy(read_mask_str, read_mask_data, read_mask_len);
+    read_mask_str[read_mask_len] = '\0';
 
     if (strcmp(read_mask_str, EC_DEFAULT_INODE_READ_MASK) == 0) {
         ec_inode_readmask_set(loc->inode, this, read_mask);
@@ -1319,6 +1330,7 @@ ec_handle_readmask(call_frame_t *frame, xlator_t *this, loc_t *loc,
     op_ret = op_errno = 0;
 
 out:
+    GF_FREE(read_mask_str);
     STACK_UNWIND_STRICT(setxattr, frame, op_ret, op_errno, xdata);
     return 0;
 }
