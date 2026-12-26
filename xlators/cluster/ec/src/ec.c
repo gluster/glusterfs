@@ -1284,7 +1284,7 @@ ec_gf_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
 }
 
 int32_t
-ec_handle_readmask(call_frame_t *frame, xlator_t *this, loc_t *loc,
+ec_handle_readmask(call_frame_t *frame, xlator_t *this, inode_t *inode,
                    dict_t *dict, int32_t flags, dict_t *xdata)
 {
     ec_t *ec = this->private;
@@ -1315,7 +1315,7 @@ ec_handle_readmask(call_frame_t *frame, xlator_t *this, loc_t *loc,
     read_mask_str[read_mask_len] = '\0';
 
     if (strcmp(read_mask_str, EC_DEFAULT_INODE_READ_MASK) == 0) {
-        ec_inode_readmask_set(loc->inode, this, read_mask);
+        ec_inode_readmask_set(inode, this, read_mask);
         op_ret = op_errno = 0;
         goto out;
     }
@@ -1326,7 +1326,7 @@ ec_handle_readmask(call_frame_t *frame, xlator_t *this, loc_t *loc,
         op_ret = -1;
         goto out;
     }
-    ec_inode_readmask_set(loc->inode, this, read_mask);
+    ec_inode_readmask_set(inode, this, read_mask);
     op_ret = op_errno = 0;
 
 out:
@@ -1343,7 +1343,7 @@ ec_gf_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
 
     EC_INTERNAL_XATTR_OR_GOTO("", dict, error, out);
 
-    if (ec_handle_readmask(frame, this, loc, dict, flags, xdata) == 0)
+    if (ec_handle_readmask(frame, this, loc->inode, dict, flags, xdata) == 0)
         return 0;
 
     ec_setxattr(frame, this, -1, EC_MINIMUM_MIN, default_setxattr_cbk, NULL,
@@ -1362,6 +1362,10 @@ ec_gf_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     int error = 0;
 
     EC_INTERNAL_XATTR_OR_GOTO("", dict, error, out);
+
+    if ((fd != NULL) && (fd->inode != NULL) &&
+        (ec_handle_readmask(frame, this, fd->inode, dict, flags, xdata) == 0))
+        return 0;
 
     ec_fsetxattr(frame, this, -1, EC_MINIMUM_MIN, default_fsetxattr_cbk, NULL,
                  fd, dict, flags, xdata);
