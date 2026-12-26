@@ -600,7 +600,7 @@ mq_get_set_dirty(xlator_t *this, loc_t *loc, int32_t dirty, int32_t *prev_dirty)
     }
 
     ret = syncop_xattrop(FIRST_CHILD(this), loc, GF_XATTROP_GET_AND_SET, dict,
-                         NULL, NULL, &rsp_dict);
+                         NULL, &rsp_dict, NULL);
     if (ret < 0) {
         gf_log_callingfn(
             this->name,
@@ -1959,17 +1959,16 @@ out:
     if (xdata)
         dict_unref(xdata);
 
-    if (ret < 0) {
-        /* On failure clear dirty status flag.
-         * In the next lookup inspect_directory_xattr
-         * can set the status flag and fix the
-         * dirty directory
-         */
-        if (ctx)
-            mq_set_ctx_dirty_status(ctx, _gf_false);
-    } else if (dirty) {
+    if (ret >= 0 && dirty)
         mq_mark_dirty(this, loc, 0);
-    }
+
+    /* Clear dirty status flag, on success as well as on failure.
+     * In the next lookup inspect_directory_xattr
+     * can set the status flag and fix the
+     * directory if it is dirty again
+     */
+    if (ctx)
+        mq_set_ctx_dirty_status(ctx, _gf_false);
 
     if (locked)
         mq_lock(this, loc, F_UNLCK);
