@@ -14,7 +14,7 @@
 #include "protocol-common.h"
 #include <pthread.h>
 
-int
+static int
 __svs_inode_ctx_set(xlator_t *this, inode_t *inode, svs_inode_t *svs_inode)
 {
     uint64_t value = 0;
@@ -32,7 +32,7 @@ out:
     return ret;
 }
 
-svs_inode_t *
+static svs_inode_t *
 __svs_inode_ctx_get(xlator_t *this, inode_t *inode)
 {
     svs_inode_t *svs_inode = NULL;
@@ -89,7 +89,7 @@ out:
     return ret;
 }
 
-svs_inode_t *
+static svs_inode_t *
 svs_inode_new(void)
 {
     svs_inode_t *svs_inode = NULL;
@@ -128,7 +128,7 @@ out:
     return svs_inode;
 }
 
-svs_fd_t *
+static svs_fd_t *
 svs_fd_new(void)
 {
     svs_fd_t *svs_fd = NULL;
@@ -138,7 +138,7 @@ svs_fd_new(void)
     return svs_fd;
 }
 
-int
+static int
 __svs_fd_ctx_set(xlator_t *this, fd_t *fd, svs_fd_t *svs_fd)
 {
     uint64_t value = 0;
@@ -156,7 +156,7 @@ out:
     return ret;
 }
 
-svs_fd_t *
+static svs_fd_t *
 __svs_fd_ctx_get(xlator_t *this, fd_t *fd)
 {
     svs_fd_t *svs_fd = NULL;
@@ -208,7 +208,7 @@ out:
     return ret;
 }
 
-svs_fd_t *
+static svs_fd_t *
 __svs_fd_ctx_get_or_new(xlator_t *this, fd_t *fd)
 {
     svs_fd_t *svs_fd = NULL;
@@ -420,7 +420,7 @@ out:
 }
 
 /* priv->snaplist_lock should be held before calling this function */
-snap_dirent_t *
+static snap_dirent_t *
 __svs_get_snap_dirent(svs_private_t *private, const char *name)
 {
     int i = 0;
@@ -446,7 +446,7 @@ out:
     return dirent;
 }
 
-glfs_t *
+static glfs_t *
 __svs_initialise_snapshot_volume(xlator_t *this, const char *name,
                                  int32_t *op_errno)
 {
@@ -612,7 +612,7 @@ out:
     return fs;
 }
 
-snap_dirent_t *
+static snap_dirent_t *
 svs_get_latest_snap_entry(xlator_t *this)
 {
     svs_private_t *priv = NULL;

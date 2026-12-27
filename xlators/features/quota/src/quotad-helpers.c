@@ -10,7 +10,7 @@
 
 #include "quotad-helpers.h"
 
-quotad_aggregator_state_t *
+static quotad_aggregator_state_t *
 get_quotad_aggregator_state(xlator_t *this, rpcsvc_request_t *req)
 {
     quotad_aggregator_state_t *state = NULL;
@@ -53,7 +53,7 @@ quotad_aggregator_free_state(quotad_aggregator_state_t *state)
     GF_FREE(state);
 }
 
-call_frame_t *
+static call_frame_t *
 quotad_aggregator_alloc_frame(rpcsvc_request_t *req)
 {
     call_frame_t *frame = NULL;

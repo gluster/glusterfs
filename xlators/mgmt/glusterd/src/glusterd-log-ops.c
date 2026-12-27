@@ -17,7 +17,7 @@
 
 #include <signal.h>
 
-int
+static int
 __glusterd_handle_log_rotate(rpcsvc_request_t *req)
 {
     int32_t ret = -1;

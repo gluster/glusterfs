@@ -395,7 +395,7 @@ afr_arbiter_writev_wind(call_frame_t *frame, xlator_t *this, int subvol)
     return 0;
 }
 
-int
+static int
 afr_writev_wind(call_frame_t *frame, xlator_t *this, int subvol)
 {
     afr_local_t *local = NULL;
@@ -1749,7 +1749,7 @@ afr_removexattr_unwind(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 afr_removexattr_wind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2354,7 +2354,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 afr_fxattrop_wind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xattr,
                       dict_t *xdata)
@@ -2363,7 +2363,7 @@ afr_fxattrop_wind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                                  NULL, xattr, xdata);
 }
 
-int
+static int
 afr_fxattrop_wind(call_frame_t *frame, xlator_t *this, int subvol)
 {
     afr_local_t *local = NULL;
@@ -2380,7 +2380,7 @@ afr_fxattrop_wind(call_frame_t *frame, xlator_t *this, int subvol)
     return 0;
 }
 
-int
+static int
 afr_fxattrop_unwind(call_frame_t *frame, xlator_t *this)
 {
     afr_local_t *local = NULL;
@@ -2468,7 +2468,7 @@ afr_fsync_unwind(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 afr_fsync_wind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)

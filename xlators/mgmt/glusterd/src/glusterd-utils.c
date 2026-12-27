@@ -360,7 +360,7 @@ extern glusterd_all_vol_opts valid_all_vol_opts[];
 
 static glusterd_lock_t lock;
 
-int32_t
+static int32_t
 glusterd_get_lock_owner(uuid_t *uuid)
 {
     gf_uuid_copy(*uuid, lock.owner);
@@ -10108,7 +10108,7 @@ _profile_volume_add_brick_rsp(dict_t *this, char *key, data_t *value,
 
 // input-key: <replica-id>:<child-id>-*
 // output-key: <brick-id>-*
-int
+static int
 _heal_volume_add_shd_rsp(dict_t *this, char *key, data_t *value, void *data)
 {
     char new_key[256] = "";
@@ -10171,7 +10171,7 @@ out:
     return 0;
 }
 
-int
+static int
 _heal_volume_add_shd_rsp_of_statistics(dict_t *this, char *key, data_t *value,
                                        void *data)
 {
@@ -10245,7 +10245,7 @@ out:
     return 0;
 }
 
-int
+static int
 glusterd_heal_volume_brick_rsp(dict_t *req_dict, dict_t *rsp_dict,
                                dict_t *op_ctx, char **op_errstr)
 {
@@ -10291,7 +10291,7 @@ out:
     return ret;
 }
 
-int
+static int
 _status_volume_add_brick_rsp(dict_t *this, char *key, data_t *value, void *data)
 {
     char new_key[256] = "";
@@ -10308,7 +10308,7 @@ _status_volume_add_brick_rsp(dict_t *this, char *key, data_t *value, void *data)
     return 0;
 }
 
-int
+static int
 glusterd_status_volume_brick_rsp(dict_t *rsp_dict, dict_t *op_ctx,
                                  char **op_errstr)
 {
@@ -10344,7 +10344,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_status_volume_client_list(dict_t *rsp_dict, dict_t *op_ctx,
                                    char **op_errstr)
 {
@@ -10495,7 +10495,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_rebalance_rsp(dict_t *op_ctx, glusterd_rebalance_t *index, int32_t i)
 {
     int ret = 0;

@@ -11,7 +11,7 @@
 #include <glusterfs/inode.h>
 #include <glusterfs/statedump.h>
 
-int
+static int
 ga_valid_inode_loc_copy(loc_t *dst, loc_t *src, xlator_t *this)
 {
     int ret = 0;
@@ -53,7 +53,7 @@ out:
     return ret;
 }
 
-void
+static void
 ga_newfile_args_free(ga_newfile_args_t *args)
 {
     if (!args)
@@ -71,7 +71,7 @@ out:
     return;
 }
 
-void
+static void
 ga_heal_args_free(ga_heal_args_t *args)
 {
     if (!args)
@@ -84,7 +84,7 @@ out:
     return;
 }
 
-ga_newfile_args_t *
+static ga_newfile_args_t *
 ga_newfile_parse_args(xlator_t *this, data_t *data)
 {
     ga_newfile_args_t *args = NULL;
@@ -221,7 +221,7 @@ err:
     return NULL;
 }
 
-ga_heal_args_t *
+static ga_heal_args_t *
 ga_heal_parse_args(xlator_t *this, data_t *data)
 {
     ga_heal_args_t *args = NULL;
@@ -335,7 +335,7 @@ __is_gfid_access_dir(uuid_t gfid)
     return _gf_false;
 }
 
-int32_t
+static int32_t
 ga_forget(xlator_t *this, inode_t *inode)
 {
     int ret = -1;
@@ -430,7 +430,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_new_entry(call_frame_t *frame, xlator_t *this, loc_t *loc, data_t *data,
              dict_t *xdata)
 {
@@ -518,7 +518,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 ga_heal_entry(call_frame_t *frame, xlator_t *this, loc_t *loc, data_t *data,
               dict_t *xdata)
 {
@@ -578,7 +578,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 ga_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -586,7 +586,7 @@ ga_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 ga_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
             int32_t flags, dict_t *xdata)
 {
@@ -631,7 +631,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_virtual_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, inode_t *inode,
                       struct iatt *buf, dict_t *xdata, struct iatt *postparent)
@@ -725,7 +725,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *buf, dict_t *xdata,
               struct iatt *postparent)
@@ -755,7 +755,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     ga_private_t *priv = NULL;
@@ -912,7 +912,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          mode_t umask, dict_t *xdata)
 {
@@ -931,7 +931,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
           mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -950,7 +950,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
            loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -968,7 +968,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -987,7 +987,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flag,
          dict_t *xdata)
 {
@@ -1014,7 +1014,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t xflag,
           dict_t *xdata)
 {
@@ -1041,7 +1041,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -1080,7 +1080,7 @@ err:
     return 0;
 }
 
-int
+static int
 ga_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
         dict_t *xdata)
 {
@@ -1120,7 +1120,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
            dict_t *xdata)
 {
@@ -1145,7 +1145,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
             dict_t *xdata)
 {
@@ -1172,7 +1172,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int op_errno = ENOMEM;
@@ -1209,7 +1209,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
            int32_t valid, dict_t *xdata)
 {
@@ -1235,7 +1235,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 ga_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -1262,7 +1262,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -1282,7 +1282,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     ga_private_t *priv = NULL;
@@ -1332,7 +1332,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     ga_private_t *priv = NULL;
@@ -1350,7 +1350,7 @@ fini(xlator_t *this)
     return;
 }
 
-int32_t
+static int32_t
 ga_dump_inodectx(xlator_t *this, inode_t *inode)
 {
     int ret = -1;

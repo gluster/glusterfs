@@ -31,13 +31,7 @@ int32_t
 br_scrubber_handle_options(xlator_t *, br_private_t *, dict_t *);
 
 int32_t
-br_scrubber_monitor_init(xlator_t *, br_private_t *);
-
-int32_t
 br_scrubber_init(xlator_t *, br_private_t *);
-
-int32_t
-br_collect_bad_objects_from_children(xlator_t *this, dict_t *dict);
 
 void
 br_child_set_scrub_state(br_child_t *, gf_boolean_t);

@@ -536,7 +536,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_lock_cbk_fn(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -599,7 +599,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -607,7 +607,7 @@ gd_mgmt_v3_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_mgmt_v3_lock_cbk_fn);
 }
 
-int
+static int
 gd_mgmt_v3_lock(glusterd_op_t op, dict_t *op_ctx, glusterd_peerinfo_t *peerinfo,
                 struct syncargs *args, uuid_t my_uuid, uuid_t recv_uuid)
 {
@@ -755,7 +755,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_pre_validate_aggr_rsp_dict(glusterd_op_t op, dict_t *aggr, dict_t *rsp)
 {
     int32_t ret = 0;
@@ -821,7 +821,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_pre_validate_cbk_fn(struct rpc_req *req, struct iovec *iov,
                                int count, void *myframe)
 {
@@ -911,7 +911,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_pre_validate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                             void *myframe)
 {
@@ -919,7 +919,7 @@ gd_mgmt_v3_pre_validate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_mgmt_v3_pre_validate_cbk_fn);
 }
 
-int
+static int
 gd_mgmt_v3_pre_validate_req(glusterd_op_t op, dict_t *op_ctx,
                             glusterd_peerinfo_t *peerinfo,
                             struct syncargs *args, uuid_t my_uuid,
@@ -1177,7 +1177,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_brick_op_cbk_fn(struct rpc_req *req, struct iovec *iov, int count,
                            void *myframe)
 {
@@ -1274,7 +1274,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1282,7 +1282,7 @@ gd_mgmt_v3_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_mgmt_v3_brick_op_cbk_fn);
 }
 
-int
+static int
 gd_mgmt_v3_brick_op_req(glusterd_op_t op, dict_t *op_ctx,
                         glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                         uuid_t my_uuid, uuid_t recv_uuid)
@@ -1328,7 +1328,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_mgmt_v3_brick_op(glusterd_op_t op, dict_t *op_ctx, dict_t *req_dict,
                           char **op_errstr, uint32_t txn_generation)
 {
@@ -1442,7 +1442,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_commit_cbk_fn(struct rpc_req *req, struct iovec *iov, int count,
                          void *myframe)
 {
@@ -1533,7 +1533,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_commit_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -1541,7 +1541,7 @@ gd_mgmt_v3_commit_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_mgmt_v3_commit_cbk_fn);
 }
 
-int
+static int
 gd_mgmt_v3_commit_req(glusterd_op_t op, dict_t *op_ctx,
                       glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                       uuid_t my_uuid, uuid_t recv_uuid)
@@ -1722,7 +1722,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_post_commit_cbk_fn(struct rpc_req *req, struct iovec *iov, int count,
                               void *myframe)
 {
@@ -1814,7 +1814,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_post_commit_cbk(struct rpc_req *req, struct iovec *iov, int count,
                            void *myframe)
 {
@@ -1822,7 +1822,7 @@ gd_mgmt_v3_post_commit_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_mgmt_v3_post_commit_cbk_fn);
 }
 
-int
+static int
 gd_mgmt_v3_post_commit_req(glusterd_op_t op, dict_t *op_ctx,
                            glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                            uuid_t my_uuid, uuid_t recv_uuid)
@@ -1866,7 +1866,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_mgmt_v3_post_commit(glusterd_op_t op, dict_t *op_ctx, dict_t *req_dict,
                              char **op_errstr, uint32_t *op_errno,
                              uint32_t txn_generation)
@@ -1985,7 +1985,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_post_validate_cbk_fn(struct rpc_req *req, struct iovec *iov,
                                 int count, void *myframe)
 {
@@ -2043,7 +2043,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_post_validate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                              void *myframe)
 {
@@ -2051,7 +2051,7 @@ gd_mgmt_v3_post_validate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_mgmt_v3_post_validate_cbk_fn);
 }
 
-int
+static int
 gd_mgmt_v3_post_validate_req(glusterd_op_t op, int32_t op_ret, dict_t *op_ctx,
                              glusterd_peerinfo_t *peerinfo,
                              struct syncargs *args, uuid_t my_uuid,
@@ -2097,7 +2097,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_mgmt_v3_post_validate(glusterd_op_t op, int32_t op_ret, dict_t *dict,
                                dict_t *req_dict, char **op_errstr,
                                uint32_t txn_generation)
@@ -2203,7 +2203,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_unlock_cbk_fn(struct rpc_req *req, struct iovec *iov, int count,
                          void *myframe)
 {
@@ -2257,7 +2257,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_mgmt_v3_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -2265,7 +2265,7 @@ gd_mgmt_v3_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_mgmt_v3_unlock_cbk_fn);
 }
 
-int
+static int
 gd_mgmt_v3_unlock(glusterd_op_t op, dict_t *op_ctx,
                   glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                   uuid_t my_uuid, uuid_t recv_uuid)

@@ -13,6 +13,10 @@
 #include "changelog-rt.h"
 #include "changelog-mem-types.h"
 
+static int
+changelog_rt_enqueue(xlator_t *this, changelog_priv_t *priv, void *cbatch,
+                     changelog_log_data_t *cld_0, changelog_log_data_t *cld_1);
+
 int
 changelog_rt_init(xlator_t *this, changelog_dispatcher_t *cd)
 {
@@ -43,7 +47,7 @@ changelog_rt_fini(xlator_t *this, changelog_dispatcher_t *cd)
     return 0;
 }
 
-int
+static int
 changelog_rt_enqueue(xlator_t *this, changelog_priv_t *priv, void *cbatch,
                      changelog_log_data_t *cld_0, changelog_log_data_t *cld_1)
 {

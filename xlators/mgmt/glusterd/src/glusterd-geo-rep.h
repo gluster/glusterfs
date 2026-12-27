@@ -55,8 +55,6 @@ void
 glusterd_check_geo_rep_configured(glusterd_volinfo_t *volinfo,
                                   gf_boolean_t *flag);
 int
-_get_secondary_status(dict_t *dict, char *key, data_t *value, void *data);
-int
 glusterd_check_geo_rep_running(gsync_status_param_t *param, char **op_errstr);
 
 int

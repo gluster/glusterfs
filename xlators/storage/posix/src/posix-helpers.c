@@ -3004,7 +3004,7 @@ out:
     return ret;
 }
 
-gf_cs_obj_state
+static gf_cs_obj_state
 posix_cs_heal_state(xlator_t *this, const char *realpath, int *fd,
                     struct iatt *buf)
 {

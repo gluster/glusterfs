@@ -369,7 +369,7 @@ ec_dict_del_config(dict_t *dict, char *key, ec_config_t *config)
     return 0;
 }
 
-gf_boolean_t
+static gf_boolean_t
 ec_loc_gfid_check(xlator_t *xl, uuid_t dst, uuid_t src)
 {
     if (gf_uuid_is_null(src)) {
@@ -392,7 +392,7 @@ ec_loc_gfid_check(xlator_t *xl, uuid_t dst, uuid_t src)
     return _gf_true;
 }
 
-int32_t
+static int32_t
 ec_loc_setup_inode(xlator_t *xl, inode_table_t *table, loc_t *loc)
 {
     int32_t ret = -EINVAL;
@@ -415,7 +415,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 ec_loc_setup_parent(xlator_t *xl, inode_table_t *table, loc_t *loc)
 {
     char *path, *parent;
@@ -459,7 +459,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 ec_loc_setup_path(xlator_t *xl, loc_t *loc)
 {
     static uuid_t root = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};

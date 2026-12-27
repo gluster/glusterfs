@@ -78,7 +78,7 @@ default_out:
     return 0;
 }
 
-int32_t
+static int32_t
 cdc_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
           off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -97,7 +97,7 @@ cdc_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 cdc_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
            int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
            dict_t *xdata)
@@ -163,7 +163,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -183,7 +183,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int ret = -1;
@@ -273,7 +273,7 @@ err:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     cdc_priv_t *priv = this->private;

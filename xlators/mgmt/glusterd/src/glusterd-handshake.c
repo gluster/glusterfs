@@ -186,7 +186,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_get_client_per_brick_volfile(glusterd_volinfo_t *volinfo,
                                       char *filename, char *path, int path_len)
 {
@@ -529,7 +529,7 @@ out:
  * Clients of versions <= 3.3, don't send op-versions, their op-versions are
  * defaulted to 1. Also fetch brick_name.
  */
-int32_t
+static int32_t
 glusterd_get_args_from_dict(gf_getspec_req *args, peer_info_t *peerinfo,
                             char **brick_name)
 {
@@ -605,7 +605,7 @@ out:
 /* Given the missed_snapinfo and snap_opinfo take the
  * missed snapshot
  */
-int32_t
+static int32_t
 glusterd_create_missed_snap(glusterd_missed_snap_info *missed_snapinfo,
                             glusterd_snap_op_t *snap_opinfo)
 {
@@ -745,7 +745,7 @@ out:
 
 /* Look into missed_snap_list, to see it the given brick_name,
  * has any missed snap creates for the local node */
-int32_t
+static int32_t
 glusterd_take_missing_brick_snapshots(char *brick_name)
 {
     char *my_node_uuid = NULL;
@@ -863,7 +863,7 @@ _client_supports_volume(peer_info_t *peerinfo, int32_t *op_errno)
     return ret;
 }
 
-int
+static int
 __server_getspec(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1117,13 +1117,13 @@ fail:
     return 0;
 }
 
-int
+static int
 server_getspec(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __server_getspec);
 }
 
-int32_t
+static int32_t
 __server_event_notify(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1190,13 +1190,13 @@ fail:
     return 0;
 }
 
-int32_t
+static int32_t
 server_event_notify(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __server_event_notify);
 }
 
-int
+static int
 gd_validate_cluster_op_version(xlator_t *this, int cluster_op_version,
                                char *peerid)
 {
@@ -1269,7 +1269,7 @@ glusterd_have_peers(void)
  *  peer list, else
  *  - the incoming request address is matched with the peer list
  */
-gf_boolean_t
+static gf_boolean_t
 gd_validate_mgmt_hndsk_req(rpcsvc_request_t *req, dict_t *dict)
 {
     int ret = -1;
@@ -1341,7 +1341,7 @@ gd_validate_mgmt_hndsk_req(rpcsvc_request_t *req, dict_t *dict)
     return _gf_true;
 }
 
-int
+static int
 __glusterd_mgmt_hndsk_versions(rpcsvc_request_t *req)
 {
     dict_t *dict = NULL;
@@ -1437,13 +1437,13 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_mgmt_hndsk_versions(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_mgmt_hndsk_versions);
 }
 
-int
+static int
 __glusterd_mgmt_hndsk_versions_ack(rpcsvc_request_t *req)
 {
     dict_t *clnt_dict = NULL;
@@ -1516,13 +1516,13 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_mgmt_hndsk_versions_ack(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_mgmt_hndsk_versions_ack);
 }
 
-int
+static int
 __server_get_volume_info(rpcsvc_request_t *req)
 {
     int ret = -1;
@@ -1670,7 +1670,7 @@ out:
     return ret;
 }
 
-int
+static int
 server_get_volume_info(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __server_get_volume_info);
@@ -1679,7 +1679,7 @@ server_get_volume_info(rpcsvc_request_t *req)
 /*
  * glusterd function to get the list of snapshot names and uuids
  */
-int
+static int
 __server_get_snap_info(rpcsvc_request_t *req)
 {
     int ret = -1;
@@ -1778,7 +1778,7 @@ out:
     return 0;
 }
 
-int
+static int
 server_get_snap_info(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __server_get_snap_info);
@@ -1924,7 +1924,7 @@ out:
     return ret;
 }
 
-int
+static int
 gd_validate_peer_op_version(xlator_t *this, glusterd_peerinfo_t *peerinfo,
                             dict_t *dict, char **errstr)
 {
@@ -1988,7 +1988,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_mgmt_hndsk_version_ack_cbk(struct rpc_req *req, struct iovec *iov,
                                       int count, void *myframe)
 {
@@ -2080,7 +2080,7 @@ out:
     return 0;
 }
 
-int
+static int
 glusterd_mgmt_hndsk_version_ack_cbk(struct rpc_req *req, struct iovec *iov,
                                     int count, void *myframe)
 {
@@ -2088,7 +2088,7 @@ glusterd_mgmt_hndsk_version_ack_cbk(struct rpc_req *req, struct iovec *iov,
                                    __glusterd_mgmt_hndsk_version_ack_cbk);
 }
 
-int
+static int
 __glusterd_mgmt_hndsk_version_cbk(struct rpc_req *req, struct iovec *iov,
                                   int count, void *myframe)
 {
@@ -2208,7 +2208,7 @@ out:
     return 0;
 }
 
-int
+static int
 glusterd_mgmt_hndsk_version_cbk(struct rpc_req *req, struct iovec *iov,
                                 int count, void *myframe)
 {
@@ -2216,7 +2216,7 @@ glusterd_mgmt_hndsk_version_cbk(struct rpc_req *req, struct iovec *iov,
                                    __glusterd_mgmt_hndsk_version_cbk);
 }
 
-int
+static int
 glusterd_mgmt_handshake(xlator_t *this, glusterd_peerctx_t *peerctx)
 {
     call_frame_t *frame = NULL;
@@ -2288,7 +2288,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_set_clnt_mgmt_program(glusterd_peerinfo_t *peerinfo,
                                gf_prog_detail *prog)
 {
@@ -2371,7 +2371,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_peer_dump_version_cbk(struct rpc_req *req, struct iovec *iov,
                                  int count, void *myframe)
 {
@@ -2492,7 +2492,7 @@ out:
     return 0;
 }
 
-int
+static int
 glusterd_peer_dump_version_cbk(struct rpc_req *req, struct iovec *iov,
                                int count, void *myframe)
 {

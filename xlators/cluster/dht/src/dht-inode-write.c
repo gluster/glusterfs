@@ -1100,7 +1100,7 @@ out:
 }
 
 /* Keep the existing code same for all the cases other than regular file */
-int
+static int
 dht_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                 int op_errno, struct iatt *statpre, struct iatt *statpost,
                 dict_t *xdata)
@@ -1142,7 +1142,7 @@ post_unlock:
 }
 
 /* Keep the existing code same for all the cases other than regular file */
-int
+static int
 dht_non_mds_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int op_ret, int op_errno, struct iatt *statpre,
                         struct iatt *statpost, dict_t *xdata)
@@ -1180,7 +1180,7 @@ post_unlock:
     return 0;
 }
 
-int
+static int
 dht_mds_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int op_ret, int op_errno, struct iatt *statpre,
                     struct iatt *statpost, dict_t *xdata)

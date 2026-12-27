@@ -25,6 +25,9 @@
 #include "mount3.h"
 #include <string.h>
 
+static int
+nfs3_fh_resolve_entry_hard(nfs3_call_state_t *cs);
+
 extern int
 nfs3_set_root_looked_up(struct nfs3_state *nfs3, struct nfs3_fh *rootfh);
 
@@ -83,7 +86,7 @@ struct nfs3stat_strerror nfs3stat_strerror_table[] = {
 
 };
 
-uint64_t
+static uint64_t
 nfs3_iatt_gfid_to_ino(struct iatt *buf)
 {
     uint64_t ino = 0;
@@ -112,7 +115,7 @@ nfs3_map_deviceid_to_statdev(struct iatt *ia, uint64_t deviceid)
     ia->ia_dev = deviceid;
 }
 
-struct nfs3_fh
+static struct nfs3_fh
 nfs3_extract_nfs3_fh(nfs_fh3 fh)
 {
     struct nfs3_fh gfh;
@@ -259,7 +262,7 @@ nfs3_cbk_errno_status(int32_t op_ret, int32_t op_errno)
     return nfs3_errno_to_nfsstat3(op_errno);
 }
 
-void
+static void
 nfs3_fill_lookup3res_error(lookup3res *res, nfsstat3 stat, struct iatt *dirstat)
 {
     memset(res, 0, sizeof(*res));
@@ -347,7 +350,7 @@ nfs3_stat_to_fattr3(struct iatt *buf, fattr3 *fa)
     fa->mtime.nseconds = buf->ia_mtime_nsec;
 }
 
-post_op_attr
+static post_op_attr
 nfs3_stat_to_post_op_attr(struct iatt *buf)
 {
     post_op_attr attr = {
@@ -371,7 +374,7 @@ out:
     return attr;
 }
 
-pre_op_attr
+static pre_op_attr
 nfs3_stat_to_pre_op_attr(struct iatt *pre)
 {
     pre_op_attr poa = {
@@ -397,7 +400,7 @@ out:
     return poa;
 }
 
-void
+static void
 nfs3_fill_lookup3res_success(lookup3res *res, nfsstat3 stat, struct nfs3_fh *fh,
                              struct iatt *buf, struct iatt *postparent)
 {
@@ -511,7 +514,7 @@ nfs3_prep_fsinfo3args(fsinfo3args *args, struct nfs3_fh *root)
     args->fsroot.data.data_val = (void *)root;
 }
 
-char *
+static char *
 nfsstat3_strerror(int stat)
 {
     int i;
@@ -534,7 +537,7 @@ nfs3_prep_access3args(access3args *args, struct nfs3_fh *fh)
 #define POSIX_WRITE 2
 #define POSIX_EXEC 1
 
-uint32_t
+static uint32_t
 nfs3_accessbits(int32_t accbits)
 {
     uint32_t accresult = 0;
@@ -593,7 +596,7 @@ nfs3_prep_readdir3args(readdir3args *ra, struct nfs3_fh *fh)
     ra->dir.data.data_val = (void *)fh;
 }
 
-int
+static int
 nfs3_is_dot_entry(char *entry)
 {
     int ret = 0;
@@ -607,7 +610,7 @@ nfs3_is_dot_entry(char *entry)
     return ret;
 }
 
-int
+static int
 nfs3_is_parentdir_entry(char *entry)
 {
     int ret = 0;
@@ -621,7 +624,7 @@ nfs3_is_parentdir_entry(char *entry)
     return ret;
 }
 
-void
+static void
 nfs3_funge_root_dotdot_dirent(gf_dirent_t *ent, struct nfs3_fh *dfh)
 {
     if ((!ent) || (!dfh))
@@ -638,7 +641,7 @@ nfs3_funge_root_dotdot_dirent(gf_dirent_t *ent, struct nfs3_fh *dfh)
     }
 }
 
-entry3 *
+static entry3 *
 nfs3_fill_entry3(gf_dirent_t *entry, struct nfs3_fh *dfh)
 {
     entry3 *ent = NULL;
@@ -676,7 +679,7 @@ err:
     return ent;
 }
 
-void
+static void
 nfs3_fill_post_op_fh3(struct nfs3_fh *fh, post_op_fh3 *pfh)
 {
     uint32_t fhlen = 0;
@@ -690,7 +693,7 @@ nfs3_fill_post_op_fh3(struct nfs3_fh *fh, post_op_fh3 *pfh)
     pfh->post_op_fh3_u.handle.data.data_len = fhlen;
 }
 
-post_op_fh3
+static post_op_fh3
 nfs3_fh_to_post_op_fh3(struct nfs3_fh *fh)
 {
     post_op_fh3 pfh = {
@@ -712,7 +715,7 @@ nfs3_fh_to_post_op_fh3(struct nfs3_fh *fh)
     return pfh;
 }
 
-entryp3 *
+static entryp3 *
 nfs3_fill_entryp3(gf_dirent_t *entry, struct nfs3_fh *dirfh, uint64_t devid)
 {
     entryp3 *ent = NULL;
@@ -1089,7 +1092,7 @@ nfs3_sattr3_to_setattr_valid(sattr3 *sattr, struct iatt *buf, mode_t *omode)
     return valid;
 }
 
-wcc_data
+static wcc_data
 nfs3_stat_to_wcc_data(struct iatt *pre, struct iatt *post)
 {
     wcc_data wd = {
@@ -1559,7 +1562,7 @@ err:
     return ret;
 }
 
-void
+static void
 nfs3_stat_to_errstr(uint32_t xid, char *op, nfsstat3 stat, int pstat,
                     char *errstr, size_t len)
 {
@@ -1718,7 +1721,7 @@ nfs3_log_rw_call(uint32_t xid, char *op, struct nfs3_fh *fh, offset3 offt,
                      (stablewrite == UNSTABLE) ? "UNSTABLE" : "STABLE");
 }
 
-int
+static int
 nfs3_getattr_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -1820,7 +1823,7 @@ nfs3_getattr_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_setattr_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -1914,7 +1917,7 @@ nfs3_setattr_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_lookup_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2012,7 +2015,7 @@ nfs3_lookup_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_access_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2106,7 +2109,7 @@ nfs3_access_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_readlink_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2192,7 +2195,7 @@ nfs3_readlink_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_read_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2286,7 +2289,7 @@ nfs3_read_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_write_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2380,7 +2383,7 @@ nfs3_write_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_create_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2458,7 +2461,7 @@ nfs3_create_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_mkdir_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2536,7 +2539,7 @@ nfs3_mkdir_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_symlink_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2610,7 +2613,7 @@ nfs3_symlink_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_mknod_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2684,7 +2687,7 @@ nfs3_mknod_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_remove_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2758,7 +2761,7 @@ nfs3_remove_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_rmdir_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2832,7 +2835,7 @@ nfs3_rmdir_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_rename_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2910,7 +2913,7 @@ nfs3_rename_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_link_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -2976,7 +2979,7 @@ nfs3_link_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_readdir_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -3070,7 +3073,7 @@ nfs3_readdir_loglevel(nfsstat3 stat)
     return ll;
 }
 
-int
+static int
 nfs3_fsstat_loglevel(nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -3191,7 +3194,7 @@ struct nfs3op_str nfs3op_strings[] = {
     {NFS3_PATHCONF, "PATHCONF"}, {NFS3_COMMIT, "COMMIT"},
 };
 
-int
+static int
 nfs3_loglevel(int nfs_op, nfsstat3 stat)
 {
     int ll = GF_LOG_DEBUG;
@@ -3497,7 +3500,7 @@ nfs3_log_readdir_call(uint32_t xid, struct nfs3_fh *fh, count3 dircount,
                      xid, fhstr, (uint32_t)dircount, (uint32_t)maxcount);
 }
 
-int
+static int
 nfs3_fh_resolve_inode_done(nfs3_call_state_t *cs, inode_t *inode)
 {
     int ret = -EFAULT;
@@ -3519,7 +3522,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs3_fh_resolve_entry_lookup_cbk(call_frame_t *frame, void *cookie,
                                  xlator_t *this, int32_t op_ret,
                                  int32_t op_errno, inode_t *inode,
@@ -3567,7 +3570,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3_fh_resolve_inode_lookup_cbk(call_frame_t *frame, void *cookie,
                                  xlator_t *this, int32_t op_ret,
                                  int32_t op_errno, inode_t *inode,
@@ -3621,7 +3624,7 @@ err:
 /* Needs no extra argument since it knows that the fh to be resolved is in
  * resolvefh and that it needs to start looking from the root.
  */
-int
+static int
 nfs3_fh_resolve_inode_hard(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -3654,7 +3657,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3_fh_resolve_entry_hard(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -3711,7 +3714,7 @@ nfs3_fh_resolve_entry_hard(nfs3_call_state_t *cs)
     return ret;
 }
 
-int
+static int
 nfs3_fh_resolve_inode(nfs3_call_state_t *cs)
 {
     inode_t *inode = NULL;
@@ -3737,7 +3740,7 @@ nfs3_fh_resolve_inode(nfs3_call_state_t *cs)
     return ret;
 }
 
-int
+static int
 nfs3_fh_resolve_entry(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -3748,7 +3751,7 @@ nfs3_fh_resolve_entry(nfs3_call_state_t *cs)
     return nfs3_fh_resolve_entry_hard(cs);
 }
 
-int
+static int
 nfs3_fh_resolve_resume(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -3775,7 +3778,7 @@ err_resume_call:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs3_fh_resolve_root_lookup_cbk(call_frame_t *frame, void *cookie,
                                 xlator_t *this, int32_t op_ret,
                                 int32_t op_errno, inode_t *inode,
@@ -3801,7 +3804,7 @@ err:
     return 0;
 }
 
-int
+static int
 nfs3_fh_resolve_root(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;

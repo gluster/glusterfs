@@ -159,11 +159,6 @@ void
 pl_trace_flush(xlator_t *this, call_frame_t *frame, fd_t *fd);
 
 void
-entrylk_trace_in(xlator_t *this, call_frame_t *frame, const char *volume,
-                 fd_t *fd, loc_t *loc, const char *basename, entrylk_cmd cmd,
-                 entrylk_type type);
-
-void
 entrylk_trace_out(xlator_t *this, call_frame_t *frame, const char *volume,
                   fd_t *fd, loc_t *loc, const char *basename, entrylk_cmd cmd,
                   entrylk_type type, int op_ret, int op_errno);
@@ -198,8 +193,6 @@ fd_from_fdnum(posix_lock_t *lock);
 int
 pl_reserve_setlk(xlator_t *this, pl_inode_t *pl_inode, posix_lock_t *lock,
                  int can_block);
-int
-reservelks_equal(posix_lock_t *l1, posix_lock_t *l2);
 
 int
 pl_verify_reservelk(xlator_t *this, pl_inode_t *pl_inode, posix_lock_t *lock,
@@ -210,8 +203,6 @@ pl_reserve_unlock(xlator_t *this, pl_inode_t *pl_inode, posix_lock_t *reqlock);
 int32_t
 check_entrylk_on_basename(xlator_t *this, inode_t *parent, char *basename);
 
-void
-__pl_inodelk_unref(pl_inode_lock_t *lock);
 void
 __pl_entrylk_unref(pl_entry_lock_t *lock);
 
@@ -226,19 +217,11 @@ inodelk_contention_notify_check(xlator_t *xl, pl_inode_lock_t *lock,
                                 struct timespec *now,
                                 struct list_head *contend);
 
-void
-entrylk_contention_notify_check(xlator_t *xl, pl_entry_lock_t *lock,
-                                struct timespec *now,
-                                struct list_head *contend);
-
 gf_boolean_t
 pl_does_monkey_want_stuck_lock(void);
 
 gf_boolean_t
 pl_is_mandatory_locking_enabled(pl_inode_t *pl_inode);
-
-void
-pl_clean_local(pl_local_t *local);
 
 int
 pl_local_init(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd);

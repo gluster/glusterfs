@@ -355,7 +355,7 @@ sq_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int32_t
+static int32_t
 sq_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct statvfs *buf, dict_t *xdata)
 {
@@ -452,7 +452,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     frame->local = inode_ref(loc->inode->ns_inode);
@@ -482,7 +482,7 @@ sq_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -522,7 +522,7 @@ sq_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -550,7 +550,7 @@ sq_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -560,7 +560,7 @@ sq_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *preparent, struct iatt *postparent,
               dict_t *xdata)
@@ -588,7 +588,7 @@ sq_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 sq_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t xflag,
           dict_t *xdata)
 {
@@ -619,7 +619,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *preparent, struct iatt *postparent,
              dict_t *xdata)
@@ -639,7 +639,7 @@ sq_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 sq_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flag,
          dict_t *xdata)
 {
@@ -649,7 +649,7 @@ sq_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flag,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, fd_t *fd, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -668,7 +668,7 @@ sq_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
           mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -690,7 +690,7 @@ fail:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, inode_t *inode, struct iatt *buf,
              struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -710,7 +710,7 @@ sq_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          mode_t umask, dict_t *xdata)
 {
@@ -729,7 +729,7 @@ fail:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *cbk_inode, struct iatt *buf,
               dict_t *xdata, struct iatt *postparent)
@@ -784,7 +784,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     /* Only in 1 time in lookup for a directory, send namespace and quota xattr
@@ -842,7 +842,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -874,7 +874,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
             int32_t flags, dict_t *xdata)
 {
@@ -975,7 +975,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -995,7 +995,7 @@ sq_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
              off_t offset, size_t len, dict_t *xdata)
 {
@@ -1014,7 +1014,7 @@ fail:
     return 0;
 }
 
-int32_t
+static int32_t
 sq_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                struct iatt *postbuf, dict_t *xdata)
@@ -1034,7 +1034,7 @@ sq_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            size_t len, dict_t *xdata)
 {
@@ -1044,7 +1044,7 @@ sq_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *buf, struct iatt *preoldparent,
               struct iatt *postoldparent, struct iatt *prenewparent,
@@ -1073,7 +1073,7 @@ sq_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 sq_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -1104,7 +1104,7 @@ wind:
     return 0;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     sq_private_t *priv = this->private;
@@ -1115,7 +1115,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     sq_private_t *priv;
@@ -1156,7 +1156,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     sq_private_t *priv = this->private;
@@ -1172,7 +1172,7 @@ fini(xlator_t *this)
     return;
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     if (GF_EVENT_PARENT_DOWN == event) {

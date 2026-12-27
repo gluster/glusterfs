@@ -24,15 +24,6 @@ void
 glusterd_scrubsvc_build(glusterd_svc_t *svc);
 
 int
-glusterd_scrubsvc_init(glusterd_svc_t *svc);
-
-int
-glusterd_scrubsvc_manager(glusterd_svc_t *svc, void *data, int flags);
-
-int
-glusterd_scrubsvc_stop(glusterd_svc_t *svc, int sig);
-
-int
 glusterd_scrubsvc_reconfigure(void);
 
 #endif

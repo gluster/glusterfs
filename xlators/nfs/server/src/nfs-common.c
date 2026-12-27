@@ -128,7 +128,7 @@ nfs_loc_copy(loc_t *dst, loc_t *src)
     return ret;
 }
 
-int
+static int
 nfs_loc_fill(loc_t *loc, inode_t *inode, inode_t *parent, char *path)
 {
     int ret = -EFAULT;
@@ -276,7 +276,7 @@ nfs_root_loc_fill(inode_table_t *itable, loc_t *loc)
     return nfs_gfid_loc_fill(itable, rootgfid, loc, NFS_RESOLVE_EXIST);
 }
 
-int
+static int
 nfs_parent_inode_loc_fill(inode_t *parent, inode_t *entryinode, char *entry,
                           loc_t *loc)
 {

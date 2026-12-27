@@ -22,6 +22,9 @@
 #include <sys/types.h>
 #include <netinet/in.h>
 
+static int
+pmap_add_port_to_list(xlator_t *this, int port, char *brickname, void *xprt);
+
 /* Check if the provided port is free */
 
 static int
@@ -65,7 +68,7 @@ pmap_registry_new(glusterd_conf_t *priv)
 
 /* Fetch the already created pmap struct or create new one */
 
-struct pmap_registry *
+static struct pmap_registry *
 pmap_registry_get(xlator_t *this)
 {
     struct pmap_registry *pmap = NULL;
@@ -189,7 +192,7 @@ pmap_registry_search(xlator_t *this, char *brickname, gf_boolean_t destroy)
     return 0;
 }
 
-int
+static int
 pmap_registry_search_by_xprt(xlator_t *this, void *xprt)
 {
     struct pmap_registry *pmap = NULL;
@@ -271,7 +274,7 @@ port_brick_bind(xlator_t *this, int port, char *brickname, void *xprt,
 /* Allocate memory to store details about the new port i.e, port number,
  * brickname associated with that port, etc */
 
-int
+static int
 pmap_port_new(xlator_t *this, int port, char *brickname, void *xprt,
               struct pmap_ports **new_port)
 {
@@ -293,7 +296,7 @@ pmap_port_new(xlator_t *this, int port, char *brickname, void *xprt,
 
 /* Add the port details to a list in pmap */
 
-int
+static int
 pmap_add_port_to_list(xlator_t *this, int port, char *brickname, void *xprt)
 {
     struct pmap_registry *pmap = NULL;
@@ -398,7 +401,7 @@ out:
 
 /* Get port number using brickname */
 
-int
+static int
 __gluster_pmap_portbybrick(rpcsvc_request_t *req)
 {
     pmap_port_by_brick_req args = {
@@ -431,7 +434,7 @@ fail:
     return 0;
 }
 
-int
+static int
 gluster_pmap_portbybrick(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __gluster_pmap_portbybrick);
@@ -442,7 +445,7 @@ gluster_pmap_portbybrick(rpcsvc_request_t *req)
    TBD if implemented: Modify pmap_registry_search as well to search for brick
    using port */
 
-int
+static int
 __gluster_pmap_brickbyport(rpcsvc_request_t *req)
 {
     /*pmap_brick_by_port_req args = {
@@ -479,7 +482,7 @@ fail:
     return 0;
 }
 
-int
+static int
 gluster_pmap_brickbyport(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __gluster_pmap_brickbyport);
@@ -531,7 +534,7 @@ glusterd_get_brickinfo(xlator_t *this, const char *brickname, int port,
     return ret;
 }
 
-int
+static int
 __gluster_pmap_signin(rpcsvc_request_t *req)
 {
     pmap_signin_req args = {
@@ -567,13 +570,13 @@ fail:
     return 0;
 }
 
-int
+static int
 gluster_pmap_signin(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __gluster_pmap_signin);
 }
 
-int
+static int
 __gluster_pmap_signout(rpcsvc_request_t *req)
 {
     pmap_signout_req args = {
@@ -650,7 +653,7 @@ fail:
     return 0;
 }
 
-int
+static int
 gluster_pmap_signout(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __gluster_pmap_signout);

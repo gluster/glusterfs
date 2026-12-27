@@ -151,7 +151,7 @@ nfs3_fh_to_xlator(struct nfs3_state *nfs3, struct nfs3_fh *fh);
         }                                                                      \
     } while (0)
 
-void
+static void
 nlm4_prep_nlm4_testargs(nlm4_testargs *args, struct nfs3_fh *fh,
                         nlm4_lkowner_t *oh, char *cookiebytes)
 {
@@ -161,7 +161,7 @@ nlm4_prep_nlm4_testargs(nlm4_testargs *args, struct nfs3_fh *fh,
     args->cookie.nlm4_netobj_val = (void *)cookiebytes;
 }
 
-void
+static void
 nlm4_prep_nlm4_lockargs(nlm4_lockargs *args, struct nfs3_fh *fh,
                         nlm4_lkowner_t *oh, char *cookiebytes)
 {
@@ -171,7 +171,7 @@ nlm4_prep_nlm4_lockargs(nlm4_lockargs *args, struct nfs3_fh *fh,
     args->cookie.nlm4_netobj_val = (void *)cookiebytes;
 }
 
-void
+static void
 nlm4_prep_nlm4_cancargs(nlm4_cancargs *args, struct nfs3_fh *fh,
                         nlm4_lkowner_t *oh, char *cookiebytes)
 {
@@ -181,7 +181,7 @@ nlm4_prep_nlm4_cancargs(nlm4_cancargs *args, struct nfs3_fh *fh,
     args->cookie.nlm4_netobj_val = (void *)cookiebytes;
 }
 
-void
+static void
 nlm4_prep_nlm4_unlockargs(nlm4_unlockargs *args, struct nfs3_fh *fh,
                           nlm4_lkowner_t *oh, char *cookiebytes)
 {
@@ -191,7 +191,7 @@ nlm4_prep_nlm4_unlockargs(nlm4_unlockargs *args, struct nfs3_fh *fh,
     args->cookie.nlm4_netobj_val = (void *)cookiebytes;
 }
 
-void
+static void
 nlm4_prep_shareargs(nlm4_shareargs *args, struct nfs3_fh *fh,
                     nlm4_lkowner_t *oh, char *cookiebytes)
 {
@@ -201,21 +201,21 @@ nlm4_prep_shareargs(nlm4_shareargs *args, struct nfs3_fh *fh,
     args->cookie.nlm4_netobj_val = (void *)cookiebytes;
 }
 
-void
+static void
 nlm4_prep_freeallargs(nlm4_freeallargs *args, nlm4_lkowner_t *oh)
 {
     memset(args, 0, sizeof(*args));
     args->name = (void *)oh;
 }
 
-void
+static void
 nlm_copy_lkowner(gf_lkowner_t *dst, nlm4_netobj *src)
 {
     dst->len = src->nlm4_netobj_len;
     memcpy(dst->data, src->nlm4_netobj_val, dst->len);
 }
 
-int
+static int
 nlm_is_oh_same_lkowner(gf_lkowner_t *a, nlm4_netobj *b)
 {
     if (!a || !b) {
@@ -228,7 +228,7 @@ nlm_is_oh_same_lkowner(gf_lkowner_t *a, nlm4_netobj *b)
             !memcmp(a->data, b->nlm4_netobj_val, a->len));
 }
 
-nlm4_stats
+static nlm4_stats
 nlm4_errno_to_nlm4stat(int errnum)
 {
     nlm4_stats stat = nlm4_denied;
@@ -254,7 +254,7 @@ nlm4_errno_to_nlm4stat(int errnum)
     return stat;
 }
 
-nfs3_call_state_t *
+static nfs3_call_state_t *
 nlm4_call_state_init(struct nfs3_state *s, rpcsvc_request_t *req)
 {
     nfs3_call_state_t *cs = NULL;
@@ -271,7 +271,7 @@ nlm4_call_state_init(struct nfs3_state *s, rpcsvc_request_t *req)
     return cs;
 }
 
-int
+static int
 nlm_monitor(char *caller_name)
 {
     nlm_client_t *nlmclnt = NULL;
@@ -295,7 +295,7 @@ nlm_monitor(char *caller_name)
     return monitor;
 }
 
-rpc_clnt_t *
+static rpc_clnt_t *
 nlm_get_rpc_clnt(char *caller_name)
 {
     nlm_client_t *nlmclnt = NULL;
@@ -349,7 +349,7 @@ nlm_client_free(nlm_client_t *nlmclnt)
     GF_FREE(nlmclnt);
 }
 
-int
+static int
 nlm_set_rpc_clnt(rpc_clnt_t *rpc_clnt, char *caller_name)
 {
     nlm_client_t *nlmclnt = NULL;
@@ -387,7 +387,7 @@ ret:
     return ret;
 }
 
-int
+static int
 nlm_unset_rpc_clnt(rpc_clnt_t *rpc)
 {
     nlm_client_t *nlmclnt = NULL;
@@ -405,7 +405,7 @@ nlm_unset_rpc_clnt(rpc_clnt_t *rpc)
     return 0;
 }
 
-int
+static int
 nlm_add_nlmclnt(char *caller_name)
 {
     nlm_client_t *nlmclnt = NULL;
@@ -441,7 +441,7 @@ ret:
     return ret;
 }
 
-int
+static int
 nlm4svc_submit_reply(rpcsvc_request_t *req, void *arg, nlm4_serializer sfunc)
 {
     struct iovec outmsg = {
@@ -519,7 +519,7 @@ ret:
 
 typedef int (*nlm4_resume_fn_t)(void *cs);
 
-int32_t
+static int32_t
 nlm4_file_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -537,7 +537,7 @@ nlm4_file_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void *
+static void *
 nsm_monitor(void *arg)
 {
     CLIENT *clnt = NULL;
@@ -587,7 +587,7 @@ out:
     return NULL;
 }
 
-nlm_client_t *
+static nlm_client_t *
 __nlm_get_uniq(char *caller_name)
 {
     nlm_client_t *nlmclnt = NULL;
@@ -604,7 +604,7 @@ __nlm_get_uniq(char *caller_name)
     return NULL;
 }
 
-nlm_client_t *
+static nlm_client_t *
 nlm_get_uniq(char *caller_name)
 {
     nlm_client_t *nlmclnt = NULL;
@@ -616,7 +616,7 @@ nlm_get_uniq(char *caller_name)
     return nlmclnt;
 }
 
-int
+static int
 nlm4_file_open_and_resume(nfs3_call_state_t *cs, nlm4_resume_fn_t resume)
 {
     fd_t *fd = NULL;
@@ -680,7 +680,7 @@ err:
     return ret;
 }
 
-int
+static int
 nlm4_generic_reply(rpcsvc_request_t *req, nlm4_netobj cookie, nlm4_stats stat)
 {
     nlm4_res res;
@@ -694,7 +694,7 @@ nlm4_generic_reply(rpcsvc_request_t *req, nlm4_netobj cookie, nlm4_stats stat)
     return 0;
 }
 
-int
+static int
 nlm4svc_null(rpcsvc_request_t *req)
 {
     struct iovec dummyvec = {
@@ -710,7 +710,7 @@ nlm4svc_null(rpcsvc_request_t *req)
     return 0;
 }
 
-int
+static int
 nlm4_gf_flock_to_holder(nlm4_holder *holder, struct gf_flock *flock)
 {
     switch (flock->l_type) {
@@ -725,7 +725,7 @@ nlm4_gf_flock_to_holder(nlm4_holder *holder, struct gf_flock *flock)
     return 0;
 }
 
-int
+static int
 nlm4_lock_to_gf_flock(struct gf_flock *flock, nlm4_lock *lock, int excl)
 {
     flock->l_pid = lock->svid;
@@ -759,7 +759,7 @@ rpc_clnt_prog_t nlm4clntprog = {
     .procnames = nlm4_clnt_names,
 };
 
-int
+static int
 nlm4_test_reply(nfs3_call_state_t *cs, nlm4_stats stat, struct gf_flock *flock)
 {
     nlm4_testres res;
@@ -775,7 +775,7 @@ nlm4_test_reply(nfs3_call_state_t *cs, nlm4_stats stat, struct gf_flock *flock)
     return 0;
 }
 
-int
+static int
 nlm4svc_test_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct gf_flock *flock,
                  dict_t *xdata)
@@ -796,7 +796,7 @@ err:
     return 0;
 }
 
-int
+static int
 nlm4_test_fd_resume(void *carg)
 {
     int ret = -EFAULT;
@@ -824,7 +824,7 @@ nlm4_test_fd_resume(void *carg)
     return ret;
 }
 
-int
+static int
 nlm4_test_resume(void *carg)
 {
     nlm4_stats stat = nlm4_failed;
@@ -857,7 +857,7 @@ nlm4err:
     return ret;
 }
 
-int
+static int
 nlm4svc_test(rpcsvc_request_t *req)
 {
     xlator_t *vol = NULL;
@@ -965,7 +965,7 @@ out:
 static int
 nlm_handle_connect(struct rpc_clnt *rpc_clnt, struct nlm4_notify_args *ncf);
 
-int
+static int
 nlm_rpcclnt_notify(struct rpc_clnt *rpc_clnt, void *mydata, rpc_clnt_event_t fn,
                    void *data)
 {
@@ -996,7 +996,7 @@ out:
     return 0;
 }
 
-void *
+static void *
 nlm4_establish_callback(nfs3_call_state_t *cs, call_frame_t *cbk_frame)
 {
     int ret = -1;
@@ -1228,7 +1228,7 @@ ret:
     return;
 }
 
-int
+static int
 nlm_cleanup_fds(char *caller_name)
 {
     int nlmclnt_found = 0;
@@ -1252,7 +1252,7 @@ ret:
     return 0;
 }
 
-void
+static void
 nlm_search_and_delete(fd_t *fd, nlm4_lock *lk)
 {
     nlm_fde_t *fde = NULL;
@@ -1298,7 +1298,7 @@ ret:
     return;
 }
 
-int
+static int
 nlm_dec_transit_count(fd_t *fd, char *caller_name)
 {
     nlm_fde_t *fde = NULL;
@@ -1341,7 +1341,7 @@ ret:
     return transit_cnt;
 }
 
-nlm_client_t *
+static nlm_client_t *
 nlm_search_and_add(fd_t *fd, char *caller_name)
 {
     nlm_fde_t *fde = NULL;
@@ -1387,7 +1387,7 @@ ret:
     return nlmclnt;
 }
 
-int
+static int
 nlm4svc_lock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct gf_flock *flock,
                  dict_t *xdata)
@@ -1435,7 +1435,7 @@ err:
     return 0;
 }
 
-int
+static int
 nlm4_lock_fd_resume(void *carg)
 {
     nlm4_stats stat = nlm4_denied;
@@ -1485,7 +1485,7 @@ nlm4err:
     return ret;
 }
 
-int
+static int
 nlm4_lock_resume(void *carg)
 {
     nlm4_stats stat = nlm4_failed;
@@ -1513,7 +1513,7 @@ nlm4err:
     return ret;
 }
 
-int
+static int
 nlm4svc_lock_common(rpcsvc_request_t *req, int mon)
 {
     int ret = RPCSVC_ACTOR_ERROR;
@@ -1581,19 +1581,19 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nlm4svc_lock(rpcsvc_request_t *req)
 {
     return nlm4svc_lock_common(req, 1);
 }
 
-int
+static int
 nlm4svc_nm_lock(rpcsvc_request_t *req)
 {
     return nlm4svc_lock_common(req, 0);
 }
 
-int
+static int
 nlm4svc_cancel_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct gf_flock *flock,
                    dict_t *xdata)
@@ -1616,7 +1616,7 @@ err:
     return 0;
 }
 
-int
+static int
 nlm4_cancel_fd_resume(void *carg)
 {
     int ret = -EFAULT;
@@ -1645,7 +1645,7 @@ nlm4_cancel_fd_resume(void *carg)
     return ret;
 }
 
-int
+static int
 nlm4_cancel_resume(void *carg)
 {
     nlm4_stats stat = nlm4_failed;
@@ -1690,7 +1690,7 @@ nlm4err:
     return 0;
 }
 
-int
+static int
 nlm4svc_cancel(rpcsvc_request_t *req)
 {
     xlator_t *vol = NULL;
@@ -1752,7 +1752,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nlm4svc_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct gf_flock *flock,
                    dict_t *xdata)
@@ -1776,7 +1776,7 @@ err:
     return 0;
 }
 
-int
+static int
 nlm4_unlock_fd_resume(void *carg)
 {
     int ret = -EFAULT;
@@ -1803,7 +1803,7 @@ nlm4_unlock_fd_resume(void *carg)
     return ret;
 }
 
-int
+static int
 nlm4_unlock_resume(void *carg)
 {
     nlm4_stats stat = nlm4_failed;
@@ -1852,7 +1852,7 @@ nlm4err:
     return 0;
 }
 
-int
+static int
 nlm4svc_unlock(rpcsvc_request_t *req)
 {
     xlator_t *vol = NULL;
@@ -1916,7 +1916,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nlm4_share_reply(nfs3_call_state_t *cs, nlm4_stats stat)
 {
     nlm4_shareres res = {{0}, 0, 0};
@@ -1933,7 +1933,7 @@ nlm4_share_reply(nfs3_call_state_t *cs, nlm4_stats stat)
     return 0;
 }
 
-nlm_share_t *
+static nlm_share_t *
 nlm4_share_new()
 {
     nlm_share_t *share = NULL;
@@ -1948,7 +1948,7 @@ out:
     return share;
 }
 
-int
+static int
 nlm4_add_share_to_inode(nlm_share_t *share)
 {
     int ret = -1;
@@ -1997,7 +1997,7 @@ out:
     return ret;
 }
 
-int
+static int
 nlm4_approve_share_reservation(nfs3_call_state_t *cs)
 {
     int ret = -1;
@@ -2043,7 +2043,7 @@ out:
     return ret;
 }
 
-int
+static int
 nlm4_create_share_reservation(nfs3_call_state_t *cs)
 {
     int ret = -1;
@@ -2105,7 +2105,7 @@ out:
   the (non-monitored) share reservations are maintained
   at *nfs xlator level only*, in memory
 */
-int
+static int
 nlm4_share_resume(void *call_state)
 {
     int ret = -1;
@@ -2128,7 +2128,7 @@ out:
     return 0;
 }
 
-int
+static int
 nlm4svc_share(rpcsvc_request_t *req)
 {
     nlm4_stats stat = nlm4_failed;
@@ -2194,7 +2194,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nlm4_remove_share_reservation(nfs3_call_state_t *cs)
 {
     int ret = -1;
@@ -2270,7 +2270,7 @@ out:
     return ret;
 }
 
-int
+static int
 nlm4_unshare_resume(void *call_state)
 {
     int ret = -1;
@@ -2293,7 +2293,7 @@ out:
     return 0;
 }
 
-int
+static int
 nlm4svc_unshare(rpcsvc_request_t *req)
 {
     nlm4_stats stat = nlm4_failed;
@@ -2357,7 +2357,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nlm4_free_all_shares(char *caller_name)
 {
     nlm_share_t *share = NULL;
@@ -2384,7 +2384,7 @@ out:
     return 0;
 }
 
-int
+static int
 nlm4svc_free_all(rpcsvc_request_t *req)
 {
     int ret = RPCSVC_ACTOR_ERROR;
@@ -2563,7 +2563,7 @@ nlm4_init_state(xlator_t *nfsx)
 extern void *
 nsm_thread(void *argv);
 
-void
+static void
 nlm_grace_period_over(void *arg)
 {
     nlm_grace_period = 0;

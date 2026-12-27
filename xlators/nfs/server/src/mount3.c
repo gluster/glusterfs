@@ -74,7 +74,7 @@ mnt3_export_free(struct mnt3_export *exp)
 }
 
 /* Generic reply function for MOUNTv3 specific replies. */
-int
+static int
 mnt3svc_submit_reply(rpcsvc_request_t *req, void *arg, mnt3_serializer sfunc)
 {
     struct iovec outmsg = {
@@ -158,7 +158,7 @@ ret:
  *
  * Not for external use.
  */
-void
+static void
 __mountdict_insert(struct mount3_state *ms, struct mountentry *me)
 {
     char *exname = NULL;
@@ -201,7 +201,7 @@ out:
  *
  * Not for external use.
  */
-void
+static void
 __mountdict_remove(struct mount3_state *ms, struct mountentry *me)
 {
     dict_del(ms->mountdict, me->hashkey);
@@ -210,7 +210,7 @@ __mountdict_remove(struct mount3_state *ms, struct mountentry *me)
 /* Generic error reply function, just pass the err status
  * and it will do the rest, including transmission.
  */
-int
+static int
 mnt3svc_mnt_error_reply(rpcsvc_request_t *req, int mntstat)
 {
     mountres3 res;
@@ -571,7 +571,7 @@ free_sh:
  * It is fully acceptable that the ms->mountlist is not 100% correct, this is a
  * common issue for all(?) NFS-servers.
  */
-int
+static int
 mnt3svc_update_mountlist(struct mount3_state *ms, rpcsvc_request_t *req,
                          const char *expname, const char *fullpath)
 {
@@ -661,7 +661,7 @@ free_err:
     return ret;
 }
 
-int
+static int
 __mnt3_get_volume_id(struct mount3_state *ms, xlator_t *mntxl, uuid_t volumeid)
 {
     int ret = -1;
@@ -685,7 +685,7 @@ out:
     return ret;
 }
 
-int
+static int
 __mnt3_build_mountid_from_path(const char *path, uuid_t mountid)
 {
     uint32_t hashed_path = 0;
@@ -713,7 +713,7 @@ out:
     return ret;
 }
 
-int
+static int
 __mnt3_get_mount_id(xlator_t *mntxl, uuid_t mountid)
 {
     int ret = -1;
@@ -735,7 +735,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mnt3svc_lookup_mount_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, inode_t *inode,
                          struct iatt *buf, dict_t *xattr,
@@ -821,7 +821,7 @@ xmit_res:
     return 0;
 }
 
-int
+static int
 mnt3_match_dirpath_export(const char *expname, const char *dirpath,
                           gf_boolean_t export_parsing_match)
 {
@@ -870,7 +870,7 @@ mnt3_match_dirpath_export(const char *expname, const char *dirpath,
     return ret;
 }
 
-int
+static int
 mnt3svc_mount_inode(rpcsvc_request_t *req, struct mount3_state *ms,
                     xlator_t *xl, inode_t *exportinode)
 {
@@ -912,7 +912,7 @@ err:
  * and send a lookup. In the lookup callback the mount reply is send along with
  * the file handle.
  */
-int
+static int
 mnt3svc_volume_mount(rpcsvc_request_t *req, struct mount3_state *ms,
                      struct mnt3_export *exp)
 {
@@ -980,7 +980,7 @@ out:
     return subdir;
 }
 
-void
+static void
 mnt3_resolve_state_wipe(mnt3_resolve_t *mres)
 {
     if (!mres)
@@ -1019,13 +1019,13 @@ err:
     return comp;
 }
 
-int32_t
+static int32_t
 mnt3_resolve_subdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, inode_t *inode,
                         struct iatt *buf, dict_t *xattr,
                         struct iatt *postparent);
 
-int32_t
+static int32_t
 mnt3_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, const char *path,
                   struct iatt *buf, dict_t *xdata);
@@ -1033,7 +1033,7 @@ mnt3_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
 /* There are multiple components in the directory export path and each one
  * needs to be looked up one after the other.
  */
-int
+static int
 __mnt3_resolve_export_subdir_comp(mnt3_resolve_t *mres)
 {
     char dupsubdir[MNTPATHLEN];
@@ -1086,7 +1086,7 @@ err:
     return ret;
 }
 
-int
+static int
 __mnt3_resolve_subdir(mnt3_resolve_t *mres);
 
 /*
@@ -1094,7 +1094,7 @@ __mnt3_resolve_subdir(mnt3_resolve_t *mres);
  * by deleting the inode from cache and calling __mnt3_resolve_subdir
  * again.
  */
-int
+static int
 __mnt3_fresh_lookup(mnt3_resolve_t *mres)
 {
     inode_unlink(mres->resolveloc.inode, mres->resolveloc.parent,
@@ -1110,7 +1110,7 @@ __mnt3_fresh_lookup(mnt3_resolve_t *mres)
     return __mnt3_resolve_subdir(mres);
 }
 
-int32_t
+static int32_t
 mnt3_resolve_subdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, inode_t *inode,
                         struct iatt *buf, dict_t *xattr,
@@ -1375,7 +1375,7 @@ err:
  *            symlink directly.May be ,its better we change this routine
  *            similar to udp
  */
-int32_t
+static int32_t
 mnt3_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, const char *path,
                   struct iatt *buf, dict_t *xdata)
@@ -1489,7 +1489,7 @@ mnterr:
  * must resolve the file handles of every component so that the parent dir file
  * of the exported directory can be built.
  */
-int
+static int
 __mnt3_resolve_subdir(mnt3_resolve_t *mres)
 {
     char dupsubdir[MNTPATHLEN];
@@ -1565,7 +1565,7 @@ mnt3_match_subnet_v4(struct addrinfo *ai, uint32_t saddr, uint32_t mask)
  *
  * TODO: Support IPv6 subnetwork
  */
-int
+static int
 mnt3_verify_auth(struct sockaddr_in *client_addr, struct mnt3_export *export)
 {
     int retvalue = -EACCES;
@@ -1647,7 +1647,7 @@ mnt3_verify_auth(struct sockaddr_in *client_addr, struct mnt3_export *export)
     return retvalue;
 }
 
-int
+static int
 mnt3_resolve_subdir(rpcsvc_request_t *req, struct mount3_state *ms,
                     struct mnt3_export *exp, char *subdir,
                     gf_boolean_t send_reply)
@@ -1708,7 +1708,7 @@ err:
     return ret;
 }
 
-int
+static int
 mnt3_resolve_export_subdir(rpcsvc_request_t *req, struct mount3_state *ms,
                            struct mnt3_export *exp)
 {
@@ -1731,7 +1731,7 @@ err:
     return ret;
 }
 
-int
+static int
 mnt3svc_mount(rpcsvc_request_t *req, struct mount3_state *ms,
               struct mnt3_export *exp)
 {
@@ -1817,7 +1817,7 @@ err:
     return ret;
 }
 
-int
+static int
 mnt3_check_client_net_tcp(rpcsvc_request_t *req, char *volname)
 {
     rpcsvc_t *svc = NULL;
@@ -1973,7 +1973,7 @@ err:
     return ret;
 }
 
-int
+static int
 mnt3_find_export(rpcsvc_request_t *req, char *path, struct mnt3_export **e)
 {
     int ret = -EFAULT;
@@ -2019,7 +2019,7 @@ err:
  * @return: success: Pointer to an allocated string containing the peer address
  *          failure: NULL
  */
-char *
+static char *
 _mnt3_get_peer_addr(const rpcsvc_request_t *req)
 {
     rpc_transport_t *trans = NULL;
@@ -2056,7 +2056,7 @@ out:
  *          failure: NULL
  *
  */
-char *
+static char *
 _mnt3_get_host_from_peer(const char *peer_addr)
 {
     char *part = NULL;
@@ -2087,7 +2087,7 @@ out:
  * a write operation.
  *
  */
-int
+static int
 mnt3_check_cached_fh(struct mount3_state *ms, struct nfs3_fh *fh,
                      const char *host_addr, gf_boolean_t is_write_op)
 {
@@ -2115,7 +2115,7 @@ mnt3_check_cached_fh(struct mount3_state *ms, struct nfs3_fh *fh,
  *          -EACCES for completely unauthorized fop
  *          -EROFS  for unauthorized write operations (rm, mkdir, write)
  */
-int
+static int
 _mnt3_authenticate_req(struct mount3_state *ms, rpcsvc_request_t *req,
                        struct nfs3_fh *fh, const char *path,
                        char **authorized_export, char **authorized_host,
@@ -2335,7 +2335,7 @@ out:
     return auth_status_code;
 }
 
-int
+static int
 mnt3svc_mnt(rpcsvc_request_t *req)
 {
     struct iovec pvec = {
@@ -2434,7 +2434,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 mnt3svc_null(rpcsvc_request_t *req)
 {
     struct iovec dummyvec = {
@@ -2450,7 +2450,7 @@ mnt3svc_null(rpcsvc_request_t *req)
     return 0;
 }
 
-mountlist
+static mountlist
 __build_mountlist(struct mount3_state *ms, int *count)
 {
     struct mountbody *mlist = NULL;
@@ -2521,7 +2521,7 @@ free_list:
     return first;
 }
 
-mountlist
+static mountlist
 mnt3svc_build_mountlist(struct mount3_state *ms, int *count)
 {
     struct mountbody *first = NULL;
@@ -2535,7 +2535,7 @@ mnt3svc_build_mountlist(struct mount3_state *ms, int *count)
     return first;
 }
 
-int
+static int
 mnt3svc_dump(rpcsvc_request_t *req)
 {
     int ret = -1;
@@ -2578,7 +2578,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 mnt3svc_umount(struct mount3_state *ms, char *dirpath, char *hostname)
 {
     struct mountentry *me = NULL;
@@ -2653,7 +2653,7 @@ out_free:
     return ret;
 }
 
-int
+static int
 mnt3svc_umnt(rpcsvc_request_t *req)
 {
     char hostname[MNTPATHLEN];
@@ -2718,7 +2718,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 __mnt3svc_umountall(struct mount3_state *ms)
 {
     struct mountentry *me = NULL;
@@ -2740,7 +2740,7 @@ __mnt3svc_umountall(struct mount3_state *ms)
     return 0;
 }
 
-int
+static int
 mnt3svc_umountall(struct mount3_state *ms)
 {
     int ret = -1;
@@ -2756,7 +2756,7 @@ mnt3svc_umountall(struct mount3_state *ms)
     return ret;
 }
 
-int
+static int
 mnt3svc_umntall(rpcsvc_request_t *req)
 {
     int ret = RPCSVC_ACTOR_ERROR;
@@ -2783,7 +2783,7 @@ rpcerr:
     return ret;
 }
 
-exports
+static exports
 mnt3_xlchildren_to_exports(rpcsvc_t *svc, struct mount3_state *ms)
 {
     struct exportnode *elist = NULL;
@@ -2918,7 +2918,7 @@ free_list:
     return first;
 }
 
-int
+static int
 mnt3svc_export(rpcsvc_request_t *req)
 {
     struct mount3_state *ms = NULL;
@@ -2978,16 +2978,6 @@ __mnt3udp_get_mstate(xlator_t *nfsx)
     ms = (struct mount3_state *)nfs->mstate;
     return ms;
 }
-
-extern int
-glfs_resolve_at(struct glfs *, xlator_t *, inode_t *, const char *, loc_t *,
-                struct iatt *, int, int);
-
-extern struct glfs *
-glfs_new_from_ctx(glusterfs_ctx_t *);
-
-extern void
-glfs_free_from_ctx(struct glfs *);
 
 static inode_t *
 __mnt3udp_get_export_subdir_inode(struct svc_req *req, char *subdir,
@@ -3261,7 +3251,7 @@ mount3udp_delete_mountlist(xlator_t *nfsx, char *hostname, char *export)
  *
  * NB: This does not support IPv6 currently.
  */
-int
+static int
 mnt3_export_fill_hostspec(struct host_auth_spec *hostspec, const char *hostip)
 {
     char *ipdupstr = NULL;
@@ -3356,7 +3346,7 @@ err:
  *
  * @return This function will return 0 on success and -1 on failure.
  */
-int
+static int
 mnt3_export_parse_auth_param(struct mnt3_export *exp, char *exportpath)
 {
     char *token = NULL;
@@ -3439,7 +3429,7 @@ err:
  * hostname) mentioned.
  * exportpath format: <abspath>[(hostdesc[|hostspec|...])]
  */
-struct mnt3_export *
+static struct mnt3_export *
 mnt3_init_export_ent(struct mount3_state *ms, xlator_t *xl, char *exportpath,
                      uuid_t volumeid)
 {
@@ -3517,7 +3507,7 @@ err:
     return exp;
 }
 
-int
+static int
 __mnt3_init_volume_direxports(struct mount3_state *ms, xlator_t *xlator,
                               char *optstr, uuid_t volumeid)
 {
@@ -3553,7 +3543,7 @@ err:
     return ret;
 }
 
-int
+static int
 __mnt3_init_volume(struct mount3_state *ms, dict_t *opts, xlator_t *xlator)
 {
     struct mnt3_export *newexp = NULL;
@@ -3654,7 +3644,7 @@ err:
     return ret;
 }
 
-int
+static int
 __mnt3_init_volume_export(struct mount3_state *ms, dict_t *opts)
 {
     int ret = -1;
@@ -3695,7 +3685,7 @@ err:
     return ret;
 }
 
-int
+static int
 __mnt3_init_dir_export(struct mount3_state *ms, dict_t *opts)
 {
     int ret = -1;
@@ -3737,7 +3727,7 @@ err:
     return ret;
 }
 
-int
+static int
 mnt3_init_options(struct mount3_state *ms, dict_t *options)
 {
     xlator_list_t *volentry = NULL;
@@ -3767,7 +3757,7 @@ err:
     return ret;
 }
 
-struct mount3_state *
+static struct mount3_state *
 mnt3_init_state(xlator_t *nfsx)
 {
     struct mount3_state *ms = NULL;
@@ -3861,7 +3851,7 @@ static rpcsvc_program_t mnt3prog = {
  * @tmp : Additional params (pointer to an auth params struct passed here)
  *
  */
-int
+static int
 __mnt3_mounted_exports_walk(dict_t *dict, char *key, data_t *val, void *tmp)
 {
     char *path = NULL;
@@ -3948,7 +3938,7 @@ out:
  * @ms: The mountstate for this service that holds all the information we need
  *
  */
-void
+static void
 _mnt3_invalidate_old_mounts(struct mount3_state *ms)
 {
     gf_msg_debug(GF_MNT, 0, "Invalidating old mounts ...");
@@ -3996,7 +3986,7 @@ out:
  *          otherwise   : FALSE
  *
  */
-gf_boolean_t
+static gf_boolean_t
 _mnt3_has_file_changed(const char *path, time_t *oldmtime)
 {
     gf_boolean_t changed = _gf_false;
@@ -4027,7 +4017,7 @@ out:
  * @argv: Unused argument
  * @return: Always returns NULL
  */
-void *
+static void *
 _mnt3_auth_param_refresh_thread(void *argv)
 {
     struct mount3_state *mstate = (struct mount3_state *)argv;
@@ -4118,7 +4108,7 @@ _mnt3_auth_param_refresh_thread(void *argv)
  *                    for other errors (parsing the files, etc.) These are
  *                    bubbled up from the functions we call to set the params.
  */
-int
+static int
 _mnt3_init_auth_params(struct mount3_state *mstate)
 {
     int ret = -EINVAL;

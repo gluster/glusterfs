@@ -192,7 +192,7 @@ out:
  * if it exists, then cache the hash if possible. Then just return to the
  * default stub that we provide in the local, since there's nothing else to do
  * once we've gotten the namespace hash. */
-int32_t
+static int32_t
 get_path_resume_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *dict,
                     dict_t *xdata)
@@ -445,7 +445,7 @@ set_ns_from_fd(const char *fn, call_frame_t *frame, xlator_t *this, fd_t *fd)
                    GET_ANCESTRY_PATH_KEY, NULL);                               \
     } while (0)
 
-int32_t
+static int32_t
 ns_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
          dict_t *xdata)
 {
@@ -461,7 +461,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
           dict_t *xdata)
 {
@@ -477,7 +477,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -494,7 +494,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
         dict_t *xdata)
 {
@@ -511,7 +511,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          mode_t umask, dict_t *xdata)
 {
@@ -527,7 +527,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
            loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -544,7 +544,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          dev_t dev, mode_t umask, dict_t *xdata)
 {
@@ -560,7 +560,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
           mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -577,7 +577,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
@@ -593,7 +593,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
            int32_t valid, dict_t *xdata)
 {
@@ -609,7 +609,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -625,7 +625,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -641,7 +641,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
             int32_t flags, dict_t *xdata)
 {
@@ -657,7 +657,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
              int32_t flags, dict_t *xdata)
 {
@@ -673,7 +673,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -689,7 +689,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -705,7 +705,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -724,7 +724,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
@@ -739,7 +739,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
@@ -754,7 +754,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
@@ -769,7 +769,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
             dict_t *xdata)
 {
@@ -785,7 +785,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
           dict_t *xdata)
 {
@@ -801,7 +801,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
         fd_t *fd, dict_t *xdata)
 {
@@ -817,7 +817,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -834,7 +834,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
@@ -849,7 +849,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
          dict_t *xdata)
 {
@@ -865,7 +865,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
            dict_t *xdata)
 {
@@ -881,7 +881,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
             dict_t *xdata)
 
@@ -898,7 +898,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              int32_t len, dict_t *xdata)
 {
@@ -914,7 +914,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
@@ -929,7 +929,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
            int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -947,7 +947,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_finodelk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -965,7 +965,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
            const char *basename, entrylk_cmd cmd, entrylk_type type,
            dict_t *xdata)
@@ -984,7 +984,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             const char *basename, entrylk_cmd cmd, entrylk_type type,
             dict_t *xdata)
@@ -1003,7 +1003,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
              dict_t *xdata)
 {
@@ -1019,7 +1019,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
             dict_t *xdata)
 {
@@ -1035,7 +1035,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
       struct gf_flock *flock, dict_t *xdata)
 {
@@ -1051,7 +1051,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
            off_t offset, dict_t *xdata)
 {
@@ -1068,7 +1068,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, dict_t *dict)
 {
@@ -1084,7 +1084,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
            gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1101,7 +1101,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
             gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1118,7 +1118,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_getspec(call_frame_t *frame, xlator_t *this, const char *key, int32_t flag)
 {
     STACK_WIND(frame, default_getspec_cbk, FIRST_CHILD(this),
@@ -1126,7 +1126,7 @@ ns_getspec(call_frame_t *frame, xlator_t *this, const char *key, int32_t flag)
     return 0;
 }
 
-int32_t
+static int32_t
 ns_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
              off_t offset, size_t len, dict_t *xdata)
 {
@@ -1144,7 +1144,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            size_t len, dict_t *xdata)
 {
@@ -1160,7 +1160,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 ns_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             off_t len, dict_t *xdata)
 {
@@ -1176,7 +1176,7 @@ wind:
     return 0;
 }
 
-int
+static int
 ns_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t ns_as_64 = 0;
@@ -1194,7 +1194,7 @@ ns_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -1235,13 +1235,13 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     GF_FREE(this->private);
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int ret = -1;

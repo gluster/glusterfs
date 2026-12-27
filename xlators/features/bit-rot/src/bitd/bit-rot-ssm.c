@@ -12,7 +12,7 @@
 #include "bit-rot-scrub.h"
 #include "bit-rot-bitd-messages.h"
 
-int
+static int
 br_scrub_ssm_noop(xlator_t *this)
 {
     return 0;
@@ -33,7 +33,7 @@ br_scrub_ssm_state_pause(xlator_t *this)
     return 0;
 }
 
-int
+static int
 br_scrub_ssm_state_ipause(xlator_t *this)
 {
     br_private_t *priv = NULL;
@@ -48,7 +48,7 @@ br_scrub_ssm_state_ipause(xlator_t *this)
     return 0;
 }
 
-int
+static int
 br_scrub_ssm_state_active(xlator_t *this)
 {
     br_private_t *priv = NULL;
@@ -68,7 +68,7 @@ br_scrub_ssm_state_active(xlator_t *this)
     return 0;
 }
 
-int
+static int
 br_scrub_ssm_state_stall(xlator_t *this)
 {
     br_private_t *priv = NULL;

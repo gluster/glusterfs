@@ -180,7 +180,7 @@ be converted to "0" in dht_migrate_file.
 
 */
 
-int32_t
+static int32_t
 gf_defrag_handle_hardlink(xlator_t *this, loc_t *loc, int *fop_errno)
 {
     int32_t ret = -1;
@@ -2932,7 +2932,7 @@ out:
     return ret;
 }
 
-void *
+static void *
 gf_defrag_task(void *opaque)
 {
     xlator_t *this = NULL;
@@ -3270,7 +3270,7 @@ out:
     return ret;
 }
 
-int
+static int
 gf_defrag_process_dir(xlator_t *this, gf_defrag_info_t *defrag, loc_t *loc,
                       dict_t *migrate_data, int *perrno)
 {
@@ -4061,7 +4061,7 @@ gf_defrag_estimates_cleanup(xlator_t *this, gf_defrag_info_t *defrag,
     return ret;
 }
 
-int
+static int
 gf_defrag_estimates_init(xlator_t *this, loc_t *loc, pthread_t *filecnt_thread)
 {
     int ret = -1;

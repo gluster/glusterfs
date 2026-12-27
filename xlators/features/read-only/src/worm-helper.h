@@ -22,16 +22,6 @@ int32_t
 worm_get_state(xlator_t *this, gf_boolean_t fop_with_fd, void *file_ptr,
                worm_reten_state_t *reten_state);
 
-void
-gf_worm_state_lookup(xlator_t *this, gf_boolean_t fop_with_fd, void *file_ptr,
-                     worm_reten_state_t *reten_state, struct iatt *stbuf);
-
-void
-gf_worm_serialize_state(worm_reten_state_t *reten_state, char *val);
-
-void
-gf_worm_deserialize_state(char *val, worm_reten_state_t *reten_state);
-
 int32_t
 gf_worm_set_xattr(xlator_t *this, worm_reten_state_t *reten_state,
                   gf_boolean_t fop_with_fd, void *file_ptr);

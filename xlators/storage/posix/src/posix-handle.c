@@ -27,7 +27,7 @@
 static int
 posix_handle_mkdir_hashes(xlator_t *this, int dfd, char *d2, uuid_t gfid);
 
-inode_t *
+static inode_t *
 posix_resolve(xlator_t *this, inode_table_t *itable, inode_t *parent,
               char *bname, struct iatt *iabuf)
 {
@@ -256,7 +256,7 @@ out:
     return ret;
 }
 
-int
+static int
 posix_handle_relpath(xlator_t *this, uuid_t gfid, const char *basename,
                      char *buf, size_t buflen)
 {

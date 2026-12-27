@@ -18,7 +18,7 @@
 
 /* FOP: access */
 
-int32_t
+static int32_t
 ec_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, dict_t *xdata)
 {
@@ -52,7 +52,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_access(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -62,7 +62,7 @@ ec_wind_access(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->int32, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_access(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk = NULL;
@@ -185,7 +185,7 @@ out:
 
 /* FOP: getxattr */
 
-int32_t
+static int32_t
 ec_combine_getxattr(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
 {
     if (!ec_dict_compare(dst->dict, src->dict)) {
@@ -199,7 +199,7 @@ ec_combine_getxattr(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-int32_t
+static int32_t
 ec_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -254,7 +254,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_getxattr(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -264,7 +264,7 @@ ec_wind_getxattr(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->str[0], fop->xdata);
 }
 
-void
+static void
 ec_handle_special_xattrs(ec_fop_data_t *fop)
 {
     ec_cbk_data_t *cbk = NULL;
@@ -283,7 +283,7 @@ ec_handle_special_xattrs(ec_fop_data_t *fop)
     }
 }
 
-int32_t
+static int32_t
 ec_manager_getxattr(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -387,7 +387,7 @@ ec_manager_getxattr(ec_fop_data_t *fop, int32_t state)
     }
 }
 
-int32_t
+static int32_t
 ec_getxattr_heal_cbk(call_frame_t *frame, void *cookie, xlator_t *xl,
                      int32_t op_ret, int32_t op_errno, uintptr_t mask,
                      uintptr_t good, uintptr_t bad, uint32_t pending,
@@ -540,7 +540,7 @@ out:
 
 /* FOP: fgetxattr */
 
-int32_t
+static int32_t
 ec_fgetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -595,7 +595,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_fgetxattr(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -671,7 +671,7 @@ out:
 
 /* FOP: open */
 
-int32_t
+static int32_t
 ec_combine_open(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
 {
     if (dst->fd != src->fd) {
@@ -686,7 +686,7 @@ ec_combine_open(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-int32_t
+static int32_t
 ec_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -744,7 +744,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_open(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -754,7 +754,7 @@ ec_wind_open(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->int32, fop->fd, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_open_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -774,7 +774,7 @@ ec_open_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_manager_open(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -968,7 +968,7 @@ ec_combine_readlink(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-int32_t
+static int32_t
 ec_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, const char *path,
                 struct iatt *buf, dict_t *xdata)
@@ -1010,7 +1010,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_readlink(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -1020,7 +1020,7 @@ ec_wind_readlink(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->size, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_readlink(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk = NULL;
@@ -1145,7 +1145,7 @@ out:
 
 /* FOP: readv */
 
-int32_t
+static int32_t
 ec_readv_rebuild(ec_t *ec, ec_fop_data_t *fop, ec_cbk_data_t *cbk)
 {
     struct iovec vector[1];
@@ -1239,7 +1239,7 @@ out:
     return err;
 }
 
-int32_t
+static int32_t
 ec_combine_readv(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
 {
     if (!ec_vector_compare(dst->vector, dst->int32, src->vector, src->int32)) {
@@ -1261,7 +1261,7 @@ ec_combine_readv(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-int32_t
+static int32_t
 ec_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iovec *vector, int32_t count,
              struct iatt *stbuf, struct iobref *iobref, dict_t *xdata)
@@ -1338,7 +1338,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_readv(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -1348,7 +1348,7 @@ ec_wind_readv(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->size, fop->offset, fop->uint32, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_readv(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -1508,7 +1508,7 @@ out:
 
 /* FOP: seek */
 
-int32_t
+static int32_t
 ec_seek_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, off_t offset, dict_t *xdata)
 {
@@ -1553,7 +1553,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_seek(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -1563,7 +1563,7 @@ ec_wind_seek(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->offset, fop->seek, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_seek(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -1713,7 +1713,7 @@ out:
 
 /* FOP: stat */
 
-int32_t
+static int32_t
 ec_combine_stat(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
 {
     if (!ec_iatt_combine(fop, dst->iatt, src->iatt, 1)) {
@@ -1727,7 +1727,7 @@ ec_combine_stat(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-int32_t
+static int32_t
 ec_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -1775,7 +1775,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_stat(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -1785,7 +1785,7 @@ ec_wind_stat(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_stat(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -1938,7 +1938,7 @@ out:
 
 /* FOP: fstat */
 
-int32_t
+static int32_t
 ec_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -1986,7 +1986,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_fstat(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);

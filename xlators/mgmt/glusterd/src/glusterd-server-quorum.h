@@ -30,9 +30,6 @@ gf_boolean_t
 glusterd_is_quorum_option(char *option);
 
 gf_boolean_t
-glusterd_is_volume_in_server_quorum(glusterd_volinfo_t *volinfo);
-
-gf_boolean_t
 glusterd_is_any_volume_in_server_quorum(xlator_t *this);
 
 gf_boolean_t

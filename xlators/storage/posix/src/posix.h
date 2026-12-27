@@ -575,15 +575,6 @@ int32_t
 posix_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                int flags, dict_t *xdata);
 
-int
-posix_get_ancestry_non_directory(xlator_t *this, inode_t *leaf_inode,
-                                 gf_dirent_t *head, char **path, int type,
-                                 int32_t *op_errno, dict_t *xdata);
-
-int
-posix_get_ancestry(xlator_t *this, inode_t *leaf_inode, gf_dirent_t *head,
-                   char **path, int type, int32_t *op_errno, dict_t *xdata);
-
 int32_t
 posix_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata);
@@ -687,9 +678,6 @@ int
 posix_cs_set_state(xlator_t *this, dict_t **rsp, gf_cs_obj_state state,
                    char const *path, int *fd);
 
-gf_cs_obj_state
-posix_cs_heal_state(xlator_t *this, const char *path, int *fd,
-                    struct iatt *stbuf);
 int
 posix_cs_maintenance(xlator_t *this, fd_t *fd, loc_t *loc, int *pfd,
                      struct iatt *buf, const char *realpath,

@@ -61,7 +61,7 @@
         }                                                                      \
     } while (0)
 
-struct nfs3_export *
+static struct nfs3_export *
 __nfs3_get_export_by_index(struct nfs3_state *nfs3, uuid_t exportid)
 {
     struct nfs3_export *exp = NULL;
@@ -84,7 +84,7 @@ found:
     return exp;
 }
 
-struct nfs3_export *
+static struct nfs3_export *
 __nfs3_get_export_by_volumeid(struct nfs3_state *nfs3, uuid_t exportid)
 {
     struct nfs3_export *exp = NULL;
@@ -100,7 +100,7 @@ found:
     return exp;
 }
 
-struct nfs3_export *
+static struct nfs3_export *
 __nfs3_get_export_by_exportid(struct nfs3_state *nfs3, uuid_t exportid)
 {
     struct nfs3_export *exp = NULL;
@@ -116,7 +116,7 @@ __nfs3_get_export_by_exportid(struct nfs3_state *nfs3, uuid_t exportid)
     return exp;
 }
 
-int
+static int
 nfs3_export_access(struct nfs3_state *nfs3, uuid_t exportid)
 {
     int ret = GF_NFS3_VOLACCESS_RO;
@@ -304,7 +304,7 @@ out:
         }                                                                      \
     } while (0)
 
-int
+static int
 __nfs3_get_volume_id(struct nfs3_state *nfs3, xlator_t *xl, uuid_t volumeid)
 {
     int ret = -1;
@@ -432,7 +432,7 @@ out:
         }                                                                      \
     } while (0)
 
-void
+static void
 nfs3_disconnect_transport(rpc_transport_t *transport)
 {
     int ret = 0;
@@ -452,7 +452,7 @@ out:
     return;
 }
 
-int
+static int
 nfs3_export_sync_trusted(struct nfs3_state *nfs3, uuid_t exportid)
 {
     struct nfs3_export *exp = NULL;
@@ -486,7 +486,7 @@ err:
     return ret;
 }
 
-int
+static int
 nfs3_solaris_zerolen_fh(struct nfs3_fh *fh, int fhlen)
 {
     if (!fh)
@@ -590,7 +590,7 @@ nfs3_call_state_wipe(nfs3_call_state_t *cs)
         }                                                                      \
     } while (0)
 
-struct iobuf *
+static struct iobuf *
 nfs3_serialize_reply(rpcsvc_request_t *req, void *arg, nfs3_serializer sfunc,
                      struct iovec *outmsg)
 {
@@ -642,7 +642,7 @@ ret:
 }
 
 /* Generic reply function for NFSv3 specific replies. */
-int
+static int
 nfs3svc_submit_reply(rpcsvc_request_t *req, void *arg, nfs3_serializer sfunc)
 {
     struct iovec outmsg = {
@@ -693,7 +693,7 @@ ret:
     return ret;
 }
 
-int
+static int
 nfs3svc_submit_vector_reply(rpcsvc_request_t *req, void *arg,
                             nfs3_serializer sfunc, struct iovec *payload,
                             int vcount, struct iobref *iobref)
@@ -773,7 +773,7 @@ nfs3_request_xlator_deviceid(rpcsvc_request_t *rq)
     return devid;
 }
 
-int
+static int
 nfs3svc_null(rpcsvc_request_t *req)
 {
     struct iovec dummyvec = {
@@ -785,7 +785,7 @@ nfs3svc_null(rpcsvc_request_t *req)
     return RPCSVC_ACTOR_SUCCESS;
 }
 
-int
+static int
 nfs3_getattr_reply(rpcsvc_request_t *req, nfsstat3 status, struct iatt *buf)
 {
     getattr3res res;
@@ -798,7 +798,7 @@ nfs3_getattr_reply(rpcsvc_request_t *req, nfsstat3 status, struct iatt *buf)
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_getattr_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                            int32_t op_ret, int32_t op_errno, inode_t *inode,
                            struct iatt *buf, dict_t *xattr,
@@ -830,7 +830,7 @@ nfs3svc_getattr_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_getattr_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, struct iatt *buf,
                          dict_t *xdata)
@@ -859,7 +859,7 @@ nfs3svc_getattr_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_getattr_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -937,7 +937,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_getattr(rpcsvc_request_t *req, struct nfs3_fh *fh)
 {
     xlator_t *vol = NULL;
@@ -972,7 +972,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_getattr(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -1004,7 +1004,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_setattr_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *preop,
                    struct iatt *postop)
 {
@@ -1020,7 +1020,7 @@ nfs3_setattr_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *preop,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -1054,7 +1054,7 @@ nfs3err:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *preop,
                     struct iatt *postop, dict_t *xdata)
@@ -1150,7 +1150,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_setattr_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -1183,7 +1183,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_setattr(rpcsvc_request_t *req, struct nfs3_fh *fh, sattr3 *sattr,
              sattrguard3 *guard)
 {
@@ -1243,7 +1243,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_setattr(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -1274,7 +1274,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_lookup_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *newfh,
                   struct iatt *stbuf, struct iatt *postparent)
 {
@@ -1289,10 +1289,10 @@ nfs3_lookup_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *newfh,
                                 (nfs3_serializer)xdr_serialize_lookup3res);
 }
 
-int
+static int
 nfs3_lookup_resume(void *carg);
 
-int
+static int
 nfs3_fresh_lookup(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -1319,7 +1319,7 @@ err:
     return ret;
 }
 
-int
+static int
 nfs3svc_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, dict_t *xattr, struct iatt *postparent)
@@ -1359,7 +1359,7 @@ out:
     return 0;
 }
 
-int
+static int
 nfs3svc_lookup_parentdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                              int32_t op_ret, int32_t op_errno, inode_t *inode,
                              struct iatt *buf, dict_t *xattr,
@@ -1487,7 +1487,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_lookup_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -1534,7 +1534,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_lookup(rpcsvc_request_t *req, struct nfs3_fh *fh, int fhlen, char *name)
 {
     xlator_t *vol = NULL;
@@ -1588,7 +1588,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_lookup(rpcsvc_request_t *req)
 {
     char name[NFS_PATH_MAX];
@@ -1620,7 +1620,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_access_reply(rpcsvc_request_t *req, nfsstat3 status, int32_t accbits,
                   int32_t reqaccbits)
 {
@@ -1631,7 +1631,7 @@ nfs3_access_reply(rpcsvc_request_t *req, nfsstat3 status, int32_t accbits,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1652,7 +1652,7 @@ nfs3svc_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_access_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -1701,7 +1701,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_access(rpcsvc_request_t *req, struct nfs3_fh *fh, uint32_t accbits)
 {
     xlator_t *vol = NULL;
@@ -1736,7 +1736,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_access(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -1768,7 +1768,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_readlink_reply(rpcsvc_request_t *req, nfsstat3 stat, char *path,
                     struct iatt *buf)
 {
@@ -1785,7 +1785,7 @@ nfs3_readlink_reply(rpcsvc_request_t *req, nfsstat3 stat, char *path,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, const char *path,
                      struct iatt *buf, dict_t *xdata)
@@ -1810,7 +1810,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_readlink_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -1843,7 +1843,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_readlink(rpcsvc_request_t *req, struct nfs3_fh *fh)
 {
     xlator_t *vol = NULL;
@@ -1884,7 +1884,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_readlink(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -1916,7 +1916,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_read_reply(rpcsvc_request_t *req, nfsstat3 stat, count3 count,
                 struct iovec *vec, int vcount, struct iobref *iobref,
                 struct iatt *poststat, int is_eof)
@@ -1951,7 +1951,7 @@ nfs3_read_reply(rpcsvc_request_t *req, nfsstat3 stat, count3 count,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_read_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iovec *vector,
                  int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -1981,7 +1981,7 @@ err:
     return 0;
 }
 
-int
+static int
 nfs3_read_fd_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -2012,7 +2012,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_read_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -2047,7 +2047,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_read(rpcsvc_request_t *req, struct nfs3_fh *fh, offset3 offset,
           count3 count)
 {
@@ -2088,7 +2088,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_read(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -2120,7 +2120,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_write_reply(rpcsvc_request_t *req, nfsstat3 stat, count3 count,
                  stable_how stable, uint64_t wverf, struct iatt *prestat,
                  struct iatt *poststat)
@@ -2196,7 +2196,7 @@ nfs3svc_write_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  *
  *
  */
-int32_t
+static int32_t
 nfs3svc_write_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -2226,7 +2226,7 @@ err:
     return 0;
 }
 
-int
+static int
 __nfs3_write_resume(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -2256,7 +2256,7 @@ __nfs3_write_resume(nfs3_call_state_t *cs)
     return ret;
 }
 
-int
+static int
 nfs3_write_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -2292,7 +2292,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_write(rpcsvc_request_t *req, struct nfs3_fh *fh, offset3 offset,
            count3 count, stable_how stable, struct iovec payload,
            struct iobref *iobref)
@@ -2345,7 +2345,7 @@ out:
 
 #define NFS3_WRITE_POSTFH_SIZE 20
 
-int
+static int
 nfs3svc_write_vecsizer(int state, ssize_t *readsize, char *base_addr,
                        char *curr_addr)
 {
@@ -2373,7 +2373,7 @@ nfs3svc_write_vecsizer(int state, ssize_t *readsize, char *base_addr,
     return ret;
 }
 
-int
+static int
 nfs3svc_write(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -2411,7 +2411,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_create_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *newfh,
                   struct iatt *newbuf, struct iatt *preparent,
                   struct iatt *postparent)
@@ -2429,7 +2429,7 @@ nfs3_create_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *newfh,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_create_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                            int32_t op_ret, int32_t op_errno, struct iatt *preop,
                            struct iatt *postop, dict_t *xdata)
@@ -2454,7 +2454,7 @@ nfs3err:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                    struct iatt *buf, struct iatt *preparent,
@@ -2510,7 +2510,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_create_common(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -2557,7 +2557,7 @@ nfs3_create_common(nfs3_call_state_t *cs)
     return ret;
 }
 
-int32_t
+static int32_t
 nfs3svc_create_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, struct iatt *buf,
                         dict_t *xdata)
@@ -2604,7 +2604,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_create_exclusive(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -2641,7 +2641,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_create_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -2674,7 +2674,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_create(rpcsvc_request_t *req, struct nfs3_fh *dirfh, char *name,
             createmode3 mode, sattr3 *sattr, uint64_t cverf)
 {
@@ -2721,7 +2721,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_create(rpcsvc_request_t *req)
 {
     char name[NFS_PATH_MAX];
@@ -2760,7 +2760,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_mkdir_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *fh,
                  struct iatt *buf, struct iatt *preparent,
                  struct iatt *postparent)
@@ -2776,7 +2776,7 @@ nfs3_mkdir_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *fh,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_mkdir_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *preop,
                           struct iatt *postop, dict_t *xdata)
@@ -2801,7 +2801,7 @@ nfs3err:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -2847,7 +2847,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_mkdir_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -2886,7 +2886,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_mkdir(rpcsvc_request_t *req, struct nfs3_fh *dirfh, char *name,
            sattr3 *sattr)
 {
@@ -2930,7 +2930,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_mkdir(rpcsvc_request_t *req)
 {
     char name[NFS_PATH_MAX];
@@ -2962,7 +2962,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_symlink_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *fh,
                    struct iatt *buf, struct iatt *preparent,
                    struct iatt *postparent)
@@ -2980,7 +2980,7 @@ nfs3_symlink_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *fh,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -3006,7 +3006,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_symlink_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -3038,7 +3038,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_symlink(rpcsvc_request_t *req, struct nfs3_fh *dirfh, char *name,
              char *target, sattr3 *sattr)
 {
@@ -3090,7 +3090,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_symlink(rpcsvc_request_t *req)
 {
     char name[NFS_PATH_MAX];
@@ -3142,7 +3142,7 @@ nfs3_mknod_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *fh,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_mknod_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *preop,
                           struct iatt *postop, dict_t *xdata)
@@ -3166,7 +3166,7 @@ nfs3err:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -3310,7 +3310,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_mknod(rpcsvc_request_t *req, struct nfs3_fh *fh, char *name,
            mknoddata3 *nodedata)
 {
@@ -3376,7 +3376,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_mknod(rpcsvc_request_t *req)
 {
     char name[NFS_PATH_MAX];
@@ -3408,7 +3408,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_remove_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *preparent,
                   struct iatt *postparent)
 {
@@ -3424,7 +3424,7 @@ nfs3_remove_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *preparent,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_remove_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                    struct iatt *postparent, dict_t *xdata)
@@ -3448,7 +3448,7 @@ nfs3svc_remove_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 __nfs3_remove(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -3471,7 +3471,7 @@ __nfs3_remove(nfs3_call_state_t *cs)
     return ret;
 }
 
-int
+static int
 nfs3_remove_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -3498,7 +3498,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_remove(rpcsvc_request_t *req, struct nfs3_fh *fh, char *name)
 {
     xlator_t *vol = NULL;
@@ -3541,7 +3541,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_remove(rpcsvc_request_t *req)
 {
     char name[NFS_PATH_MAX];
@@ -3573,7 +3573,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_rmdir_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *preparent,
                  struct iatt *postparent)
 {
@@ -3589,7 +3589,7 @@ nfs3_rmdir_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *preparent,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                   struct iatt *postparent, dict_t *xdata)
@@ -3615,7 +3615,7 @@ nfs3svc_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_rmdir_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -3647,7 +3647,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_rmdir(rpcsvc_request_t *req, struct nfs3_fh *fh, char *name)
 {
     xlator_t *vol = NULL;
@@ -3690,7 +3690,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_rmdir(rpcsvc_request_t *req)
 {
     char name[NFS_PATH_MAX];
@@ -3722,7 +3722,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_rename_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *buf,
                   struct iatt *preoldparent, struct iatt *postoldparent,
                   struct iatt *prenewparent, struct iatt *postnewparent)
@@ -3742,7 +3742,7 @@ nfs3_rename_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *buf,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *buf,
                    struct iatt *preoldparent, struct iatt *postoldparent,
@@ -3769,7 +3769,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_rename_resume_dst(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -3802,7 +3802,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_rename_resume_src(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -3837,7 +3837,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_rename(rpcsvc_request_t *req, struct nfs3_fh *olddirfh, char *oldname,
             struct nfs3_fh *newdirfh, char *newname)
 {
@@ -3896,7 +3896,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_rename(rpcsvc_request_t *req)
 {
     char newname[NFS_PATH_MAX];
@@ -3932,7 +3932,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_link_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *buf,
                 struct iatt *preparent, struct iatt *postparent)
 {
@@ -3949,7 +3949,7 @@ nfs3_link_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *buf,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *buf, struct iatt *preparent,
@@ -3972,7 +3972,7 @@ nfs3svc_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_link_resume_lnk(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -4004,7 +4004,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_link_resume_tgt(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -4035,7 +4035,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_link(rpcsvc_request_t *req, struct nfs3_fh *targetfh,
           struct nfs3_fh *dirfh, char *newname)
 {
@@ -4087,7 +4087,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_link(rpcsvc_request_t *req)
 {
     char newpath[NFS_PATH_MAX];
@@ -4122,7 +4122,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_readdirp_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *dirfh,
                     uint64_t cverf, struct iatt *dirstat, gf_dirent_t *entries,
                     count3 dircount, count3 maxcount, int is_eof)
@@ -4142,7 +4142,7 @@ nfs3_readdirp_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *dirfh,
     return 0;
 }
 
-int
+static int
 nfs3_readdir_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *dirfh,
                    uint64_t cverf, struct iatt *dirstat, gf_dirent_t *entries,
                    count3 count, int is_eof)
@@ -4162,7 +4162,7 @@ nfs3_readdir_reply(rpcsvc_request_t *req, nfsstat3 stat, struct nfs3_fh *dirfh,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_readdir_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *buf,
                           dict_t *xdata)
@@ -4213,7 +4213,7 @@ nfs3err:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                     dict_t *xdata)
@@ -4265,7 +4265,7 @@ ret:
     return 0;
 }
 
-int
+static int
 nfs3_readdir_process(nfs3_call_state_t *cs)
 {
     int ret = -EFAULT;
@@ -4282,7 +4282,7 @@ nfs3_readdir_process(nfs3_call_state_t *cs)
     return ret;
 }
 
-int
+static int
 nfs3_readdir_read_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -4321,7 +4321,7 @@ nfs3err:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_readdir_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                             int32_t op_ret, int32_t op_errno, fd_t *fd,
                             dict_t *xdata)
@@ -4337,7 +4337,7 @@ nfs3svc_readdir_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_readdir_open_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -4397,7 +4397,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_readdir(rpcsvc_request_t *req, struct nfs3_fh *fh, cookie3 cookie,
              uint64_t cverf, count3 dircount, count3 maxcount)
 {
@@ -4459,7 +4459,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_readdir(rpcsvc_request_t *req)
 {
     readdir3args ra;
@@ -4494,7 +4494,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3svc_readdirp(rpcsvc_request_t *req)
 {
     readdirp3args ra;
@@ -4529,7 +4529,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_fsstat_reply(rpcsvc_request_t *req, nfsstat3 stat, struct statvfs *fsbuf,
                   struct iatt *postbuf)
 {
@@ -4544,7 +4544,7 @@ nfs3_fsstat_reply(rpcsvc_request_t *req, nfsstat3 stat, struct statvfs *fsbuf,
                                 (nfs3_serializer)xdr_serialize_fsstat3res);
 }
 
-int32_t
+static int32_t
 nfs3_fsstat_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *buf,
                      dict_t *xdata)
@@ -4565,7 +4565,7 @@ nfs3_fsstat_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3_fsstat_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                        dict_t *xdata)
@@ -4605,7 +4605,7 @@ err:
     return 0;
 }
 
-int
+static int
 nfs3_fsstat_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -4638,7 +4638,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_fsstat(rpcsvc_request_t *req, struct nfs3_fh *fh)
 {
     xlator_t *vol = NULL;
@@ -4679,7 +4679,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_fsstat(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -4710,7 +4710,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_fsinfo_reply(rpcsvc_request_t *req, nfsstat3 status, struct iatt *fsroot)
 {
     fsinfo3res res;
@@ -4725,7 +4725,7 @@ nfs3_fsinfo_reply(rpcsvc_request_t *req, nfsstat3 status, struct iatt *fsroot)
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_fsinfo_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *buf,
                    dict_t *xdata)
@@ -4749,7 +4749,7 @@ nfs3svc_fsinfo_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_fsinfo_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -4782,7 +4782,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_fsinfo(rpcsvc_request_t *req, struct nfs3_fh *fh)
 {
     xlator_t *vol = NULL;
@@ -4820,7 +4820,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_fsinfo(rpcsvc_request_t *req)
 {
     int ret = RPCSVC_ACTOR_ERROR;
@@ -4852,7 +4852,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_pathconf_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *buf)
 {
     pathconf3res res = {
@@ -4867,7 +4867,7 @@ nfs3_pathconf_reply(rpcsvc_request_t *req, nfsstat3 stat, struct iatt *buf)
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_pathconf_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *buf,
                      dict_t *xdata)
@@ -4895,7 +4895,7 @@ nfs3svc_pathconf_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_pathconf_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -4926,7 +4926,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_pathconf(rpcsvc_request_t *req, struct nfs3_fh *fh)
 {
     xlator_t *vol = NULL;
@@ -4967,7 +4967,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_pathconf(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -4998,7 +4998,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 nfs3_commit_reply(rpcsvc_request_t *req, nfsstat3 stat, uint64_t wverf,
                   struct iatt *prestat, struct iatt *poststat)
 {
@@ -5015,7 +5015,7 @@ nfs3_commit_reply(rpcsvc_request_t *req, nfsstat3 stat, uint64_t wverf,
     return 0;
 }
 
-int32_t
+static int32_t
 nfs3svc_commit_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -5038,7 +5038,7 @@ nfs3svc_commit_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 nfs3_commit_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -5078,7 +5078,7 @@ nfs3err:
     return 0;
 }
 
-int
+static int
 nfs3_commit_open_resume(void *carg)
 {
     nfsstat3 stat = NFS3ERR_SERVERFAULT;
@@ -5111,7 +5111,7 @@ nfs3err:
     return ret;
 }
 
-int
+static int
 nfs3_commit(rpcsvc_request_t *req, struct nfs3_fh *fh, offset3 offset,
             count3 count)
 {
@@ -5153,7 +5153,7 @@ out:
     return ret;
 }
 
-int
+static int
 nfs3svc_commit(rpcsvc_request_t *req)
 {
     struct nfs3_fh fh = {
@@ -5227,7 +5227,7 @@ static rpcsvc_program_t nfs3prog = {
  * supported I/O size limits are 4KB (GF_NFS3_FILE_IO_SIZE_MIN) and
  * 1MB (GF_NFS3_FILE_IO_SIZE_MAX).
  */
-void
+static void
 nfs3_iosize_roundup_4KB(uint64_t *ioszptr)
 {
     uint64_t iosize;
@@ -5250,7 +5250,7 @@ nfs3_iosize_roundup_4KB(uint64_t *ioszptr)
     *ioszptr = iosize;
 }
 
-int
+static int
 nfs3_init_options(struct nfs3_state *nfs3, dict_t *options)
 {
     int ret = -1;
@@ -5346,7 +5346,7 @@ err:
     return ret;
 }
 
-int
+static int
 nfs3_init_subvolume_options(xlator_t *nfsx, struct nfs3_export *exp,
                             dict_t *options)
 {
@@ -5533,7 +5533,7 @@ err:
     return ret;
 }
 
-struct nfs3_export *
+static struct nfs3_export *
 nfs3_init_subvolume(struct nfs3_state *nfs3, xlator_t *subvol)
 {
     int ret = -1;
@@ -5564,7 +5564,7 @@ exp_free:
     return exp;
 }
 
-int
+static int
 nfs3_init_subvolumes(struct nfs3_state *nfs3)
 {
     int ret = -1;
@@ -5594,7 +5594,7 @@ err:
     return ret;
 }
 
-struct nfs3_state *
+static struct nfs3_state *
 nfs3_init_state(xlator_t *nfsx)
 {
     struct nfs3_state *nfs3 = NULL;

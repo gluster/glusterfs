@@ -28,7 +28,7 @@ rpcsvc_cbk_program_t server_cbk_prog = {
     .progver = GLUSTER_CBK_VERSION,
 };
 
-struct iobuf *
+static struct iobuf *
 gfs_serialize_reply(rpcsvc_request_t *req, void *arg, struct iovec *outmsg,
                     xdrproc_t xdrproc)
 {
@@ -153,7 +153,7 @@ ret:
     return ret;
 }
 
-int
+static int
 server_priv_to_dict(xlator_t *this, dict_t *dict, char *brickname)
 {
     server_conf_t *conf = NULL;
@@ -223,7 +223,7 @@ out:
     return ret;
 }
 
-int
+static int
 server_priv(xlator_t *this)
 {
     server_conf_t *conf = NULL;
@@ -317,7 +317,7 @@ out:
     return 0;
 }
 
-int
+static int
 _check_for_auth_option(dict_t *d, char *k, data_t *v, void *tmp)
 {
     int ret = 0;
@@ -361,7 +361,7 @@ out:
     return ret;
 }
 
-int
+static int
 validate_auth_options(xlator_t *this, dict_t *dict)
 {
     int error = -1;
@@ -386,7 +386,7 @@ out:
     return error;
 }
 
-void
+static void
 server_call_xlator_mem_cleanup(xlator_t *this, char *victim_name)
 {
     pthread_t th_id = {
@@ -423,7 +423,7 @@ server_call_xlator_mem_cleanup(xlator_t *this, char *victim_name)
     }
 }
 
-int
+static int
 server_rpc_notify(rpcsvc_t *rpc, void *xl, rpcsvc_event_t event, void *data)
 {
     gf_boolean_t detached = _gf_false;
@@ -569,7 +569,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterfs_ctx_pool_destroy(glusterfs_ctx_t *ctx)
 {
     call_pool_t *pool = NULL;
@@ -706,7 +706,7 @@ out:
     return NULL;
 }
 
-int32_t
+static int32_t
 server_mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -759,7 +759,7 @@ _copy_auth_opt(dict_t *unused, char *key, data_t *value, void *xl_dict)
     return 0;
 }
 
-int
+static int
 server_check_event_threads(xlator_t *this, server_conf_t *conf, int32_t new)
 {
     struct event_pool *pool = this->ctx->event_pool;
@@ -775,7 +775,7 @@ server_check_event_threads(xlator_t *this, server_conf_t *conf, int32_t new)
     return gf_event_reconfigure_threads(pool, target);
 }
 
-int
+static int
 server_reconfigure(xlator_t *this, dict_t *options)
 {
     server_conf_t *conf = NULL;
@@ -1039,7 +1039,7 @@ client_destroy_cbk(xlator_t *this, client_t *client)
     return 0;
 }
 
-int32_t
+static int32_t
 server_dump_metrics(xlator_t *this, int fd)
 {
     rpc_transport_t *xprt = NULL;
@@ -1115,7 +1115,7 @@ server_cleanup(xlator_t *this, server_conf_t *conf)
     this->private = NULL;
 }
 
-int
+static int
 server_init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -1334,7 +1334,7 @@ err:
     return -1;
 }
 
-void
+static void
 server_fini(xlator_t *this)
 {
 #if 0
@@ -1505,7 +1505,7 @@ out:
     return ret;
 }
 
-int
+static int
 server_process_child_event(xlator_t *this, int32_t event, void *data,
                            enum gf_cbk_procnum cbk_procnum)
 {
@@ -1578,7 +1578,7 @@ out:
     return ret;
 }
 
-int
+static int
 server_notify(xlator_t *this, int32_t event, void *data, ...)
 {
     int ret = -1;

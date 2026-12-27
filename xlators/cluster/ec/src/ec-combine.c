@@ -93,7 +93,7 @@ ec_combine_write(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-void
+static void
 ec_iatt_time_merge(int64_t *dst_sec, uint32_t *dst_nsec, int64_t src_sec,
                    uint32_t src_nsec)
 {
@@ -220,7 +220,7 @@ ec_iatt_rebuild(ec_t *ec, struct iatt *iatt, int32_t count, int32_t answers)
     }
 }
 
-gf_boolean_t
+static gf_boolean_t
 ec_xattr_match(dict_t *dict, char *key, data_t *value, void *arg)
 {
     if ((fnmatch(GF_XATTR_STIME_PATTERN, key, 0) == 0) ||
@@ -234,7 +234,7 @@ ec_xattr_match(dict_t *dict, char *key, data_t *value, void *arg)
     return _gf_true;
 }
 
-gf_boolean_t
+static gf_boolean_t
 ec_value_ignore(char *key)
 {
     if ((strcmp(key, GF_CONTENT_KEY) == 0) ||
@@ -305,7 +305,7 @@ ec_dict_list(data_t **list, ec_cbk_data_t *cbk, int32_t which, char *key,
     return count;
 }
 
-int32_t
+static int32_t
 ec_concat_prepare(xlator_t *xl, char **str, char **sep, char **post,
                   const char *fmt, va_list args)
 {
@@ -441,7 +441,7 @@ out:
     return err;
 }
 
-int32_t
+static int32_t
 ec_dict_data_merge(ec_cbk_data_t *cbk, int32_t which, char *key)
 {
     ec_t *ec = cbk->fop->xl->private;
@@ -508,7 +508,7 @@ out:
     return err;
 }
 
-int32_t
+static int32_t
 ec_dict_data_uuid(ec_cbk_data_t *cbk, int32_t which, char *key)
 {
     ec_cbk_data_t *ans, *min;
@@ -538,7 +538,7 @@ ec_dict_data_uuid(ec_cbk_data_t *cbk, int32_t which, char *key)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_dict_data_iatt(ec_cbk_data_t *cbk, int32_t which, char *key)
 {
     ec_t *ec = cbk->fop->xl->private;
@@ -597,7 +597,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 ec_dict_data_max32(ec_cbk_data_t *cbk, int32_t which, char *key)
 {
     ec_t *ec = cbk->fop->xl->private;
@@ -624,7 +624,7 @@ ec_dict_data_max32(ec_cbk_data_t *cbk, int32_t which, char *key)
     return dict_set_uint32(dict, key, max);
 }
 
-int32_t
+static int32_t
 ec_dict_data_max64(ec_cbk_data_t *cbk, int32_t which, char *key)
 {
     ec_t *ec = cbk->fop->xl->private;
@@ -651,7 +651,7 @@ ec_dict_data_max64(ec_cbk_data_t *cbk, int32_t which, char *key)
     return dict_set_uint64(dict, key, max);
 }
 
-int32_t
+static int32_t
 ec_dict_data_quota(ec_cbk_data_t *cbk, int32_t which, char *key)
 {
     ec_t *ec = cbk->fop->xl->private;
@@ -694,7 +694,7 @@ ec_dict_data_quota(ec_cbk_data_t *cbk, int32_t which, char *key)
     return quota_dict_set_meta(dict, key, &max_size, IA_IFDIR);
 }
 
-int32_t
+static int32_t
 ec_dict_data_stime(ec_cbk_data_t *cbk, int32_t which, char *key)
 {
     ec_t *ec = cbk->fop->xl->private;
@@ -721,7 +721,7 @@ ec_dict_data_stime(ec_cbk_data_t *cbk, int32_t which, char *key)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_dict_data_combine(dict_t *dict, char *key, data_t *value, void *arg)
 {
     ec_dict_combine_t *data = arg;
@@ -901,7 +901,7 @@ ec_statvfs_combine(struct statvfs *dst, struct statvfs *src)
     dst->f_flag &= src->f_flag;
 }
 
-int32_t
+static int32_t
 ec_combine_check(ec_cbk_data_t *dst, ec_cbk_data_t *src, ec_combine_f combine)
 {
     ec_fop_data_t *fop = dst->fop;

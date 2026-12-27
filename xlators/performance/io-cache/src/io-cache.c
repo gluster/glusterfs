@@ -20,7 +20,7 @@
 #include "io-cache-messages.h"
 int ioc_log2_page_size;
 
-uint32_t
+static uint32_t
 ioc_get_priority(ioc_table_t *table, const char *path);
 
 struct volume_options options[];
@@ -77,7 +77,7 @@ ioc_get_inode (dict_t *dict, char *name)
 }
 */
 
-int
+static int
 ioc_update_pages(call_frame_t *frame, ioc_inode_t *ioc_inode,
                  struct iovec *vector, int32_t count, int op_ret, off_t offset)
 {
@@ -192,7 +192,7 @@ ioc_inode_flush(ioc_inode_t *ioc_inode)
     return;
 }
 
-int32_t
+static int32_t
 ioc_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *preop,
                 struct iatt *postop, dict_t *xdata)
@@ -201,7 +201,7 @@ ioc_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
@@ -219,7 +219,7 @@ ioc_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_inode_update(xlator_t *this, inode_t *inode, char *path, struct iatt *iabuf)
 {
     ioc_table_t *table = NULL;
@@ -276,7 +276,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *stbuf, dict_t *xdata, struct iatt *postparent)
@@ -312,7 +312,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     ioc_local_t *local = NULL;
@@ -358,7 +358,7 @@ unwind:
  * @inode:
  *
  */
-int32_t
+static int32_t
 ioc_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t ioc_inode = 0;
@@ -395,7 +395,7 @@ ioc_invalidate(xlator_t *this, inode_t *inode)
  * @buf
  *
  */
-int32_t
+static int32_t
 ioc_cache_validate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                        dict_t *xdata)
@@ -460,7 +460,7 @@ ioc_cache_validate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_wait_on_inode(ioc_inode_t *ioc_inode, ioc_page_t *page)
 {
     ioc_waitq_t *waiter = NULL, *trav = NULL;
@@ -503,7 +503,7 @@ out:
  * @fd:
  *
  */
-int32_t
+static int32_t
 ioc_cache_validate(call_frame_t *frame, ioc_inode_t *ioc_inode, fd_t *fd,
                    ioc_page_t *page)
 {
@@ -558,7 +558,7 @@ is_match(const char *path, const char *pattern)
     return (ret == 0);
 }
 
-uint32_t
+static uint32_t
 ioc_get_priority(ioc_table_t *table, const char *path)
 {
     uint32_t priority = 1;
@@ -588,7 +588,7 @@ ioc_get_priority(ioc_table_t *table, const char *path)
  * @fd:
  *
  */
-int32_t
+static int32_t
 ioc_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -666,7 +666,7 @@ out:
  * @buf:
  *
  */
-int32_t
+static int32_t
 ioc_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                struct iatt *buf, struct iatt *preparent,
@@ -748,7 +748,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -797,7 +797,7 @@ out:
     return 0;
 }
 
-int
+static int
 ioc_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
           dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -844,7 +844,7 @@ unwind:
  * @flags:
  *
  */
-int32_t
+static int32_t
 ioc_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
          fd_t *fd, dict_t *xdata)
 {
@@ -879,7 +879,7 @@ ioc_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
  * @mode:
  *
  */
-int32_t
+static int32_t
 ioc_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
            mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -912,7 +912,7 @@ ioc_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
  * @fd:
  *
  */
-int32_t
+static int32_t
 ioc_release(xlator_t *this, fd_t *fd)
 {
     return 0;
@@ -943,7 +943,7 @@ ioc_need_prune(ioc_table_t *table)
  *
  *
  */
-void
+static void
 ioc_dispatch_requests(call_frame_t *frame, ioc_inode_t *ioc_inode, fd_t *fd,
                       off_t offset, size_t size)
 {
@@ -1099,7 +1099,7 @@ out:
  * @offset:
  *
  */
-int32_t
+static int32_t
 ioc_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
           off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -1216,7 +1216,7 @@ out:
  * @op_errno:
  *
  */
-int32_t
+static int32_t
 ioc_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                struct iatt *postbuf, dict_t *xdata)
@@ -1255,7 +1255,7 @@ ioc_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * @offset:
  *
  */
-int32_t
+static int32_t
 ioc_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
            int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
            dict_t *xdata)
@@ -1301,7 +1301,7 @@ ioc_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
  * @buf:
  *
  */
-int32_t
+static int32_t
 ioc_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -1322,7 +1322,7 @@ ioc_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * @buf:
  *
  */
-int32_t
+static int32_t
 ioc_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -1341,7 +1341,7 @@ ioc_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * @offset:
  *
  */
-int32_t
+static int32_t
 ioc_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
              dict_t *xdata)
 {
@@ -1366,7 +1366,7 @@ ioc_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
  * @offset:
  *
  */
-int32_t
+static int32_t
 ioc_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
               dict_t *xdata)
 {
@@ -1382,7 +1382,7 @@ ioc_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
            int32_t op_errno, struct gf_flock *lock, dict_t *xdata)
 {
@@ -1390,7 +1390,7 @@ ioc_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
        struct gf_flock *lock, dict_t *xdata)
 {
@@ -1418,7 +1418,7 @@ ioc_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int
+static int
 ioc_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                  int op_errno, gf_dirent_t *entries, dict_t *xdata)
 {
@@ -1446,7 +1446,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ioc_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
              off_t offset, dict_t *dict)
 {
@@ -1508,7 +1508,7 @@ ioc_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ioc_get_priority_list(const char *opt_str, struct list_head *first)
 {
     int32_t max_pri = 1;
@@ -1602,7 +1602,7 @@ out:
     return max_pri;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -1657,7 +1657,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     data_t *data = NULL;
@@ -1729,7 +1729,7 @@ out:
  * @this:
  *
  */
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     ioc_table_t *table = NULL;
@@ -1849,7 +1849,7 @@ out:
     return ret;
 }
 
-void
+static void
 ioc_page_waitq_dump(ioc_page_t *page, char *prefix)
 {
     ioc_waitq_t *trav = NULL;
@@ -1870,7 +1870,7 @@ ioc_page_waitq_dump(ioc_page_t *page, char *prefix)
     }
 }
 
-void
+static void
 __ioc_inode_waitq_dump(ioc_inode_t *ioc_inode, char *prefix)
 {
     ioc_waitq_t *trav = NULL;
@@ -1892,7 +1892,7 @@ __ioc_inode_waitq_dump(ioc_inode_t *ioc_inode, char *prefix)
     }
 }
 
-void
+static void
 __ioc_page_dump(ioc_page_t *page, char *prefix)
 {
     int ret = -1;
@@ -1922,7 +1922,7 @@ out:
     return;
 }
 
-void
+static void
 __ioc_cache_dump(ioc_inode_t *ioc_inode, char *prefix)
 {
     off_t offset = 0;
@@ -1962,7 +1962,7 @@ out:
     return;
 }
 
-int
+static int
 ioc_inode_dump(xlator_t *this, inode_t *inode)
 {
     char *path = NULL;
@@ -2030,7 +2030,7 @@ out:
     return ret;
 }
 
-int
+static int
 ioc_priv_dump(xlator_t *this)
 {
     ioc_table_t *priv = NULL;
@@ -2088,7 +2088,7 @@ out:
  * @this:
  *
  */
-void
+static void
 fini(xlator_t *this)
 {
     ioc_table_t *table = NULL;

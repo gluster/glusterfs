@@ -161,7 +161,7 @@ out:
     return ret;
 }
 
-int
+static int
 svs_mgmt_submit_request(void *req, call_frame_t *frame, glusterfs_ctx_t *ctx,
                         rpc_clnt_prog_t *prog, int procnum, fop_cbk_fn_t cbkfn,
                         xdrproc_t xdrproc)
@@ -226,7 +226,7 @@ out:
     return ret;
 }
 
-int
+static int
 mgmt_get_snapinfo_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {

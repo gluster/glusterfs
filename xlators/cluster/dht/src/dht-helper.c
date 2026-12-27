@@ -12,6 +12,9 @@
 #include "dht-lock.h"
 #include "glusterfs/compat-errno.h"  // for ENODATA on BSD
 
+static int
+dht_inode_ctx_set(inode_t *inode, xlator_t *this, dht_inode_ctx_t *ctx);
+
 static void
 dht_free_fd_ctx(dht_fd_ctx_t *fd_ctx)
 {
@@ -143,7 +146,7 @@ dht_fd_open_on_dst(xlator_t *this, fd_t *fd, xlator_t *dst)
     return opened;
 }
 
-void
+static void
 dht_free_mig_info(void *data)
 {
     dht_migrate_info_t *miginfo = NULL;
@@ -1918,7 +1921,7 @@ out:
     return ret;
 }
 
-int
+static int
 dht_inode_ctx_set(inode_t *inode, xlator_t *this, dht_inode_ctx_t *ctx)
 {
     int ret = -1;
@@ -1947,7 +1950,7 @@ dht_subvol_status(dht_conf_t *conf, xlator_t *subvol)
     return 0;
 }
 
-inode_t *
+static inode_t *
 dht_heal_path(xlator_t *this, char *path, inode_table_t *itable)
 {
     int ret = -1;
@@ -2136,7 +2139,7 @@ dht_heal_full_path_done(int op_ret, call_frame_t *heal_frame, void *data)
 }
 
 /* This function must be called inside an inode lock */
-int
+static int
 __dht_lock_subvol_set(inode_t *inode, xlator_t *this, xlator_t *lock_subvol)
 {
     dht_inode_ctx_t *ctx = NULL;

@@ -21,6 +21,9 @@
 #include <pthread.h>
 #include <time.h>
 
+static int
+changelog_snap_write_change(changelog_priv_t *priv, char *buffer, size_t len);
+
 static void
 changelog_cleanup_free_mutex(void *arg_mutex)
 {
@@ -221,7 +224,7 @@ changelog_local_cleanup(xlator_t *xl, changelog_local_t *local)
     mem_put(local);
 }
 
-int
+static int
 changelog_write(int fd, char *buffer, size_t len)
 {
     ssize_t size = 0;
@@ -238,7 +241,7 @@ changelog_write(int fd, char *buffer, size_t len)
     return (written != len);
 }
 
-int
+static int
 htime_update(xlator_t *this, changelog_priv_t *priv, time_t ts, char *buffer)
 {
     char changelog_path[PATH_MAX + 1] = {
@@ -304,7 +307,7 @@ out:
  * 1 : If found empty, changed path from "CHANGELOG.<TS>" to "changelog.<TS>"
  * 0 : If NOT empty, proceed usual.
  */
-int
+static int
 cl_is_empty(xlator_t *this, int fd)
 {
     int ret = -1;
@@ -354,7 +357,7 @@ out:
  * 0  : Success
  * -1 : Error
  */
-int
+static int
 update_path(xlator_t *this, char *cl_path)
 {
     const char low_cl[] = "changelog";
@@ -511,7 +514,7 @@ out:
     return ret;
 }
 
-int
+static int
 filter_cur_par_dirs(const struct dirent *entry)
 {
     if (entry == NULL)
@@ -532,7 +535,7 @@ filter_cur_par_dirs(const struct dirent *entry)
  *           ret: Number of directory entries;
  */
 
-int
+static int
 find_current_htime(int ht_dir_fd, const char *ht_dir_path, char *ht_file_bname)
 {
     struct dirent **namelist = NULL;
@@ -821,7 +824,7 @@ out:
  *       0  : On success.
  *      -1  : On failure.
  */
-int
+static int
 changelog_snap_open(xlator_t *this, changelog_priv_t *priv)
 {
     int fd = -1;
@@ -911,7 +914,7 @@ changelog_snap_logging_stop(xlator_t *this, changelog_priv_t *priv)
     return ret;
 }
 
-int
+static int
 changelog_open_journal(xlator_t *this, changelog_priv_t *priv)
 {
     int fd = 0;
@@ -955,7 +958,7 @@ out:
     return ret;
 }
 
-int
+static int
 changelog_start_next_change(xlator_t *this, changelog_priv_t *priv, time_t ts,
                             gf_boolean_t finale)
 {
@@ -986,7 +989,7 @@ changelog_fill_rollover_data(changelog_log_data_t *cld, gf_boolean_t is_last)
     cld->cld_finale = is_last;
 }
 
-int
+static int
 changelog_snap_write_change(changelog_priv_t *priv, char *buffer, size_t len)
 {
     return changelog_write(priv->c_snap_fd, buffer, len);
@@ -1163,7 +1166,7 @@ changelog_inject_single_event(xlator_t *this, changelog_priv_t *priv,
 }
 
 /* Wait till all the black fops are drained */
-void
+static void
 changelog_drain_black_fops(xlator_t *this, changelog_priv_t *priv)
 {
     int ret = 0;
@@ -1199,7 +1202,7 @@ changelog_drain_black_fops(xlator_t *this, changelog_priv_t *priv)
 }
 
 /* Wait till all the white  fops are drained */
-void
+static void
 changelog_drain_white_fops(xlator_t *this, changelog_priv_t *priv)
 {
     int ret = 0;
@@ -1433,7 +1436,7 @@ __changelog_inode_ctx_set(xlator_t *this, inode_t *inode,
  * one shot routine to get the address and the value of a inode version
  * for a particular type.
  */
-changelog_inode_ctx_t *
+static changelog_inode_ctx_t *
 __changelog_inode_ctx_get(xlator_t *this, inode_t *inode, unsigned long **iver,
                           unsigned long *version, changelog_log_type type)
 {

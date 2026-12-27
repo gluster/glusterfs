@@ -126,7 +126,7 @@ glusterd_cleanup_snaps_for_volume(glusterd_volinfo_t *volinfo)
     return op_ret;
 }
 
-int
+static int
 glusterd_snap_geo_rep_restore(glusterd_volinfo_t *snap_volinfo,
                               glusterd_volinfo_t *new_volinfo)
 {
@@ -751,7 +751,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_add_snap_to_dict(glusterd_snap_t *snap, dict_t *peer_data,
                           int32_t snap_count)
 {
@@ -1091,7 +1091,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_perform_missed_op(glusterd_snap_t *snap, int32_t op)
 {
     dict_t *dict = NULL;
@@ -1242,7 +1242,7 @@ out:
 }
 
 /* Perform missed deletes and restores on this node */
-int32_t
+static int32_t
 glusterd_perform_missed_snap_ops(void)
 {
     int32_t ret = -1;
@@ -1373,7 +1373,7 @@ out:
  * has a version greater than snap version of local node. Otherwise
  * boolean "conflict" will be set to false.
  */
-int
+static int
 glusterd_check_peer_has_higher_snap_version(dict_t *peer_data,
                                             char *peer_snap_name, int volcount,
                                             gf_boolean_t *conflict,
@@ -1439,7 +1439,7 @@ glusterd_check_peer_has_higher_snap_version(dict_t *peer_data,
  * peer_snap_name, then there is no conflict. Set conflict as _gf_false
  * and snap to NULL.
  */
-void
+static void
 glusterd_is_peer_snap_conflicting(char *peer_snap_name, char *peer_snap_id,
                                   gf_boolean_t *conflict,
                                   glusterd_snap_t **snap, char *hostname)
@@ -1487,7 +1487,7 @@ glusterd_is_peer_snap_conflicting(char *peer_snap_name, char *peer_snap_id,
 }
 
 /* Check if the local node is hosting any bricks for the given snapshot */
-gf_boolean_t
+static gf_boolean_t
 glusterd_are_snap_bricks_local(glusterd_snap_t *snap)
 {
     gf_boolean_t is_local = _gf_false;
@@ -1515,7 +1515,7 @@ out:
 /* Check if the peer has missed any snap delete
  * or restore for the given snap_id
  */
-gf_boolean_t
+static gf_boolean_t
 glusterd_peer_has_missed_snap_delete(uuid_t peerid, char *peer_snap_id)
 {
     char *peer_uuid = NULL;
@@ -1561,7 +1561,7 @@ out:
 }
 
 /* Generate and store snap volfiles for imported snap object */
-int32_t
+static int32_t
 glusterd_gen_snap_volfiles(glusterd_volinfo_t *snap_vol, char *peer_snap_name)
 {
     int32_t ret = -1;
@@ -1630,7 +1630,7 @@ out:
 }
 
 /* Import snapshot info from peer_data and add it to priv */
-int32_t
+static int32_t
 glusterd_import_friend_snap(dict_t *peer_data, int32_t snap_count,
                             char *peer_snap_name, char *peer_snap_id)
 {
@@ -1866,7 +1866,7 @@ out:
  * Step 11: Stop
  *
  */
-int32_t
+static int32_t
 glusterd_compare_snap(dict_t *peer_data, int32_t snap_count, char *peername,
                       uuid_t peerid)
 {
@@ -2051,7 +2051,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_update_snaps_synctask(void *opaque)
 {
     int32_t ret = -1;
@@ -2310,7 +2310,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snap_config_use_rsp_dict(dict_t *dst, dict_t *src)
 {
     char buf[PATH_MAX] = "";
@@ -2457,7 +2457,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_merge_brick_status(dict_t *dst, dict_t *src)
 {
     int64_t volume_count = 0;
@@ -2577,7 +2577,7 @@ out:
 
 /* Aggregate missed_snap_counts from different nodes and save it *
  * in the req_dict of the originator node */
-int
+static int
 glusterd_snap_create_use_rsp_dict(dict_t *dst, dict_t *src)
 {
     char *buf = NULL;
@@ -3436,7 +3436,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_copy_folder(const char *source, const char *destination)
 {
     int32_t ret = -1;

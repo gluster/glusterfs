@@ -42,6 +42,9 @@
 #include "mntent_compat.h"
 #endif
 
+static int
+glusterd_store_retrieve_quota_version(glusterd_volinfo_t *volinfo);
+
 #define GLUSTERD_GET_BRICK_DIR(path, volinfo, priv)                            \
     do {                                                                       \
         int32_t _brick_len;                                                    \
@@ -59,7 +62,7 @@
         }                                                                      \
     } while (0)
 
-void
+static void
 glusterd_replace_slash_with_hyphen(char *str)
 {
     char *ptr = NULL;
@@ -72,7 +75,7 @@ glusterd_replace_slash_with_hyphen(char *str)
     }
 }
 
-int32_t
+static int32_t
 glusterd_store_create_brick_dir(glusterd_volinfo_t *volinfo)
 {
     int32_t ret = -1;
@@ -255,7 +258,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_volinfo_brick_fname_write(int vol_fd,
                                          glusterd_brickinfo_t *brickinfo,
                                          int32_t brick_count,
@@ -284,7 +287,7 @@ glusterd_store_volinfo_brick_fname_write(int vol_fd,
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_create_brick_shandle_on_absence(glusterd_volinfo_t *volinfo,
                                                glusterd_brickinfo_t *brickinfo)
 {
@@ -304,7 +307,7 @@ glusterd_store_create_brick_shandle_on_absence(glusterd_volinfo_t *volinfo,
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_create_snapd_shandle_on_absence(glusterd_volinfo_t *volinfo)
 {
     char snapd_path[PATH_MAX] = {
@@ -463,7 +466,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_snapd_write(int fd, glusterd_volinfo_t *volinfo)
 {
     char value[64] = {
@@ -511,7 +514,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_perform_snapd_store(glusterd_volinfo_t *volinfo)
 {
     int fd = -1;
@@ -573,7 +576,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_snapd_info(glusterd_volinfo_t *volinfo)
 {
     int32_t ret = -1;
@@ -1197,7 +1200,7 @@ glusterd_store_snapfpath_set(glusterd_snap_t *snap, char *snap_fpath,
              GLUSTERD_SNAP_INFO_FILE);
 }
 
-int32_t
+static int32_t
 glusterd_store_create_vol_shandle_on_absence(glusterd_volinfo_t *volinfo)
 {
     char volfpath[PATH_MAX] = {0};
@@ -1212,7 +1215,7 @@ glusterd_store_create_vol_shandle_on_absence(glusterd_volinfo_t *volinfo)
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_create_nodestate_sh_on_absence(glusterd_volinfo_t *volinfo)
 {
     char node_state_path[PATH_MAX] = {0};
@@ -1267,7 +1270,7 @@ glusterd_store_create_missed_snaps_list_shandle_on_absence(void)
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_create_snap_shandle_on_absence(glusterd_snap_t *snap)
 {
     char snapfpath[PATH_MAX] = {0};
@@ -1313,7 +1316,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_node_state_write(int fd, glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -1451,7 +1454,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_perform_volinfo_version_action(glusterd_volinfo_t *volinfo,
                                         glusterd_volinfo_ver_ac_t ac)
 {
@@ -1469,7 +1472,7 @@ glusterd_perform_volinfo_version_action(glusterd_volinfo_t *volinfo,
     }
 }
 
-void
+static void
 glusterd_store_bricks_cleanup_tmp(glusterd_volinfo_t *volinfo)
 {
     glusterd_brickinfo_t *brickinfo = NULL;
@@ -1482,7 +1485,7 @@ glusterd_store_bricks_cleanup_tmp(glusterd_volinfo_t *volinfo)
     }
 }
 
-void
+static void
 glusterd_store_volume_cleanup_tmp(glusterd_volinfo_t *volinfo)
 {
     GF_ASSERT(volinfo);
@@ -1496,7 +1499,7 @@ glusterd_store_volume_cleanup_tmp(glusterd_volinfo_t *volinfo)
     gf_store_unlink_tmppath(volinfo->snapd.handle);
 }
 
-int32_t
+static int32_t
 glusterd_store_brickinfos_atomic_update(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -1524,7 +1527,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_volinfo_atomic_update(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -1542,7 +1545,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_volume_atomic_update(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -1558,7 +1561,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_snap_atomic_update(glusterd_snap_t *snap)
 {
     int ret = -1;
@@ -2096,7 +2099,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_retrieve_op_version(xlator_t *this, int *op_version)
 {
     char *op_version_str = NULL;
@@ -2261,7 +2264,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_store_retrieve_snapd(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -2360,7 +2363,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_retrieve_bricks(glusterd_volinfo_t *volinfo)
 {
     int32_t ret = 0;
@@ -2894,7 +2897,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_retrieve_node_state(glusterd_volinfo_t *volinfo)
 {
     int32_t ret = -1;
@@ -3061,7 +3064,7 @@ glusterd_chk_update_geo_rep_key_name(char **key)
     *key = new_key;
 }
 
-int
+static int
 glusterd_store_update_volinfo(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -3534,7 +3537,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_retrieve_volumes(xlator_t *this, glusterd_snap_t *snap)
 {
     int32_t ret = -1;
@@ -3691,7 +3694,7 @@ out:
 /* Check if brick_mount_path is already mounted. If not, mount the device
  * at the brick_mount_path
  */
-int32_t
+static int32_t
 glusterd_mount_brick_paths(glusterd_volinfo_t *volinfo,
                            glusterd_brickinfo_t *brickinfo, int32_t brick_num)
 {
@@ -3809,7 +3812,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_resolve_snap_bricks(xlator_t *this, glusterd_snap_t *snap)
 {
     int32_t ret = -1;
@@ -3842,7 +3845,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_store_update_snap(glusterd_snap_t *snap)
 {
     int ret = -1;
@@ -3940,7 +3943,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_retrieve_snap(char *snapname)
 {
     int32_t ret = -1;
@@ -3993,7 +3996,7 @@ out:
 }
 
 /* Read the missed_snap_list and update the in-memory structs */
-int32_t
+static int32_t
 glusterd_store_retrieve_missed_snaps_list(xlator_t *this)
 {
     char path[PATH_MAX] = "";
@@ -4084,7 +4087,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_retrieve_snaps(xlator_t *this)
 {
     int32_t ret = 0;
@@ -4153,7 +4156,7 @@ out:
 }
 
 /* Writes all the contents of conf->missed_snap_list */
-int32_t
+static int32_t
 glusterd_store_write_missed_snapinfo(int32_t fd)
 {
     char key[GF_UUID_BUF_SIZE * 2];
@@ -4323,7 +4326,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_store_peerinfo_dirpath_set(char *path, size_t len)
 {
     glusterd_conf_t *priv = NULL;
@@ -4334,7 +4337,7 @@ glusterd_store_peerinfo_dirpath_set(char *path, size_t len)
     snprintf(path, len, "%s/peers", priv->workdir);
 }
 
-int32_t
+static int32_t
 glusterd_store_create_peer_dir(void)
 {
     int32_t ret = 0;
@@ -4384,7 +4387,7 @@ glusterd_store_hostname_peerpath_set(glusterd_peerinfo_t *peerinfo,
     return 0;
 }
 
-int32_t
+static int32_t
 glusterd_store_peerinfo_hostname_shandle_create(glusterd_peerinfo_t *peerinfo)
 {
     char peerfpath[PATH_MAX];
@@ -4398,7 +4401,7 @@ glusterd_store_peerinfo_hostname_shandle_create(glusterd_peerinfo_t *peerinfo)
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_peerinfo_uuid_shandle_create(glusterd_peerinfo_t *peerinfo)
 {
     char peerfpath[PATH_MAX];
@@ -4413,7 +4416,7 @@ glusterd_store_peerinfo_uuid_shandle_create(glusterd_peerinfo_t *peerinfo)
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_peerinfo_hostname_shandle_check_destroy(glusterd_peerinfo_t *peerinfo)
 {
     char peerfpath[PATH_MAX];
@@ -4436,7 +4439,7 @@ glusterd_peerinfo_hostname_shandle_check_destroy(glusterd_peerinfo_t *peerinfo)
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_create_peer_shandle(glusterd_peerinfo_t *peerinfo)
 {
     int32_t ret = 0;
@@ -4489,7 +4492,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_perform_peer_store(glusterd_peerinfo_t *peerinfo)
 {
     int fd = -1;
@@ -4536,7 +4539,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_store_retrieve_peers(xlator_t *this)
 {
     int32_t ret = 0;
@@ -4718,7 +4721,7 @@ out:
  * volume it was restored from. Hence on a node restart these
  * paths need to be recreated and re-mounted
  */
-int32_t
+static int32_t
 glusterd_recreate_all_snap_brick_mounts(xlator_t *this)
 {
     int32_t ret = 0;
@@ -4785,7 +4788,7 @@ out:
  * the status the status back we need to revert the partial snapshot
  * taken.
  */
-int32_t
+static int32_t
 glusterd_snap_cleanup(xlator_t *this)
 {
     dict_t *dict = NULL;
@@ -4836,7 +4839,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_resolve_all_bricks(xlator_t *this)
 {
     int32_t ret = 0;
@@ -4941,7 +4944,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_store_retrieve_quota_version(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;

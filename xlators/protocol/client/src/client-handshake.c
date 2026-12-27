@@ -22,7 +22,7 @@
 extern rpc_clnt_prog_t clnt4_0_fop_prog;
 extern rpc_clnt_prog_t clnt_pmap_prog;
 
-void
+static void
 client_save_number_fds(clnt_conf_t *conf, int count)
 {
     LOCK(&conf->rec_lock);
@@ -113,7 +113,7 @@ client_child_up_reopen_done(clnt_fd_ctx_t *fdctx, int64_t rfd, xlator_t *this)
 }
 
 /* v4.x +  */
-int
+static int
 client4_0_reopen_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -167,7 +167,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_reopendir_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -446,7 +446,7 @@ out:
     return 0;
 }
 
-int
+static int
 client_setvolume_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -665,7 +665,7 @@ out:
     return ret;
 }
 
-int
+static int
 client_setvolume(xlator_t *this, struct rpc_clnt *rpc)
 {
     int ret = 0;
@@ -876,7 +876,7 @@ out:
     return ret;
 }
 
-int
+static int
 server_has_portmap(xlator_t *this, gf_prog_detail *prog)
 {
     gf_prog_detail *trav = NULL;
@@ -903,7 +903,7 @@ out:
     return ret;
 }
 
-int
+static int
 client_query_portmap_cbk(struct rpc_req *req, struct iovec *iov, int count,
                          void *myframe)
 {
@@ -976,7 +976,7 @@ out:
     return ret;
 }
 
-int
+static int
 client_query_portmap(xlator_t *this, struct rpc_clnt *rpc)
 {
     int ret = -1;

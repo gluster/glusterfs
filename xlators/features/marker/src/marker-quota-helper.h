@@ -58,9 +58,6 @@ int32_t
 mq_inode_loc_fill(const char *, inode_t *, loc_t *);
 
 inode_contribution_t *
-mq_contri_init(inode_t *inode);
-
-inode_contribution_t *
 mq_get_contribution_node(inode_t *, quota_inode_ctx_t *);
 
 #endif

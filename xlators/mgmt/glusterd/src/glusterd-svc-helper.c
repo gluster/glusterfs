@@ -27,6 +27,9 @@
 #include <glusterfs/syscall.h>
 #include "glusterd-snapshot-utils.h"
 
+static void *
+__gf_find_compatible_svc_from_pid(gd_node_type daemon, pid_t pid);
+
 int
 glusterd_svcs_reconfigure(glusterd_volinfo_t *volinfo)
 {
@@ -391,7 +394,7 @@ out:
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 glusterd_is_svcproc_attachable(glusterd_svc_proc_t *svc_proc)
 {
     int pid = -1;
@@ -417,7 +420,7 @@ glusterd_is_svcproc_attachable(glusterd_svc_proc_t *svc_proc)
     return _gf_false;
 }
 
-void *
+static void *
 __gf_find_compatible_svc(gd_node_type daemon)
 {
     glusterd_svc_proc_t *svc_proc = NULL;
@@ -567,7 +570,7 @@ out:
     return ret;
 }
 
-void *
+static void *
 __gf_find_compatible_svc_from_pid(gd_node_type daemon, pid_t pid)
 {
     glusterd_svc_proc_t *svc_proc = NULL;
@@ -723,7 +726,7 @@ extern size_t
 build_volfile_path(char *volume_id, char *path, size_t path_len,
                    char *trusted_str, dict_t *dict);
 
-int
+static int
 __glusterd_send_svc_configure_req(glusterd_svc_t *svc, int flags,
                                   struct rpc_clnt *rpc, char *volfile_id,
                                   int op)

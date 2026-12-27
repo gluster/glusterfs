@@ -2075,7 +2075,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2148,7 +2148,7 @@ update_xattrs(dict_t *dict, char *key, data_t *value, void *data)
     return ret;
 }
 
-int32_t
+static int32_t
 up_ipc(call_frame_t *frame, xlator_t *this, int32_t op, dict_t *xdata)
 {
     upcall_private_t *priv = NULL;
@@ -2179,7 +2179,7 @@ wind:
     return 0;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     upcall_private_t *priv = NULL;
@@ -2211,7 +2211,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int ret = -1;
@@ -2262,7 +2262,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     upcall_private_t *priv = NULL;
@@ -2297,7 +2297,7 @@ fini(xlator_t *this)
     return;
 }
 
-int
+static int
 upcall_forget(xlator_t *this, inode_t *inode)
 {
     upcall_private_t *priv = this->private;
@@ -2310,13 +2310,13 @@ out:
     return 0;
 }
 
-int
+static int
 upcall_release(xlator_t *this, fd_t *fd)
 {
     return 0;
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     int ret = -1;

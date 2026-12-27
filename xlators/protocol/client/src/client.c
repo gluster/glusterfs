@@ -1030,7 +1030,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
                 dict_t *xdata)
 {
@@ -1722,7 +1722,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                off_t off, dict_t *xdata)
 {
@@ -2107,7 +2107,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client_namelink(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int32_t ret = -1;
@@ -2218,7 +2218,7 @@ client_mark_fd_bad(xlator_t *this)
     pthread_spin_unlock(&conf->fd_lock);
 }
 
-int
+static int
 client_rpc_notify(struct rpc_clnt *rpc, void *mydata, rpc_clnt_event_t event,
                   void *data)
 {
@@ -2357,7 +2357,7 @@ out:
     return 0;
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     clnt_conf_t *conf = NULL;
@@ -2479,7 +2479,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2577,7 +2577,7 @@ client_check_event_threads(xlator_t *this, clnt_conf_t *conf, int32_t old,
                                         conf->event_threads);
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     clnt_conf_t *conf = NULL;
@@ -2653,7 +2653,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int ret = -1;
@@ -2724,7 +2724,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     clnt_conf_t *conf = NULL;
@@ -2863,7 +2863,7 @@ client_priv_dump(xlator_t *this)
     return 0;
 }
 
-int32_t
+static int32_t
 client_inodectx_dump(xlator_t *this, inode_t *inode)
 {
     if (!inode)

@@ -14,7 +14,10 @@
 #include <glusterfs/syncop.h>
 #include <glusterfs/quota-common-utils.h>
 
-int
+static int
+mq_initiate_quota_blocking_txn(xlator_t *, loc_t *, struct iatt *);
+
+static int
 mq_loc_copy(loc_t *dst, loc_t *src)
 {
     int ret = -1;
@@ -71,7 +74,7 @@ mq_get_ctx_status(quota_inode_ctx_t *ctx, gf_boolean_t *flag,
     UNLOCK(&ctx->lock);
 }
 
-int32_t
+static int32_t
 mq_get_ctx_updation_status(quota_inode_ctx_t *ctx, gf_boolean_t *status)
 {
     GF_VALIDATE_OR_GOTO("marker", ctx, out);
@@ -83,7 +86,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 mq_set_ctx_updation_status(quota_inode_ctx_t *ctx, gf_boolean_t status)
 {
     GF_VALIDATE_OR_GOTO("marker", ctx, out);
@@ -94,7 +97,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 mq_test_and_set_ctx_updation_status(quota_inode_ctx_t *ctx,
                                     gf_boolean_t *status)
 {
@@ -107,7 +110,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 mq_set_ctx_create_status(quota_inode_ctx_t *ctx, gf_boolean_t status)
 {
     GF_VALIDATE_OR_GOTO("marker", ctx, out);
@@ -118,7 +121,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 mq_test_and_set_ctx_create_status(quota_inode_ctx_t *ctx, gf_boolean_t *status)
 {
     GF_VALIDATE_OR_GOTO("marker", ctx, out);
@@ -140,7 +143,7 @@ out:
     return;
 }
 
-int
+static int
 mq_build_ancestry(xlator_t *this, loc_t *loc)
 {
     int32_t ret = -1;
@@ -302,7 +305,7 @@ _quota_dict_get_meta(xlator_t *this, dict_t *dict, char *key, const int keylen,
     return ret;
 }
 
-int32_t
+static int32_t
 quota_dict_set_size_meta(xlator_t *this, dict_t *dict, const quota_meta_t *meta)
 {
     int32_t ret = -ENOMEM;
@@ -335,7 +338,7 @@ out:
     return ret;
 }
 
-void
+static void
 mq_compute_delta(quota_meta_t *delta, const quota_meta_t *op1,
                  const quota_meta_t *op2)
 {
@@ -344,7 +347,7 @@ mq_compute_delta(quota_meta_t *delta, const quota_meta_t *op1,
     delta->dir_count = op1->dir_count - op2->dir_count;
 }
 
-void
+static void
 mq_add_meta(quota_meta_t *dst, const quota_meta_t *src)
 {
     dst->size += src->size;
@@ -352,7 +355,7 @@ mq_add_meta(quota_meta_t *dst, const quota_meta_t *src)
     dst->dir_count += src->dir_count;
 }
 
-void
+static void
 mq_sub_meta(quota_meta_t *dst, const quota_meta_t *src)
 {
     if (src == NULL) {
@@ -366,7 +369,7 @@ mq_sub_meta(quota_meta_t *dst, const quota_meta_t *src)
     }
 }
 
-int32_t
+static int32_t
 mq_are_xattrs_set(xlator_t *this, loc_t *loc, gf_boolean_t *contri_set,
                   gf_boolean_t *size_set)
 {
@@ -434,7 +437,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_create_size_xattrs(xlator_t *this, quota_inode_ctx_t *ctx, loc_t *loc)
 {
     int32_t ret = -1;
@@ -483,7 +486,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_lock(xlator_t *this, loc_t *loc, short l_type)
 {
     struct gf_flock lock = {
@@ -517,7 +520,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_get_dirty(xlator_t *this, loc_t *loc, int32_t *dirty)
 {
     int32_t ret = -1;
@@ -564,7 +567,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_get_set_dirty(xlator_t *this, loc_t *loc, int32_t dirty, int32_t *prev_dirty)
 {
     int32_t ret = -1;
@@ -634,7 +637,7 @@ out:
     return ret;
 }
 
-void
+static void
 mq_mark_dirty(xlator_t *this, loc_t *loc, int32_t dirty)
 {
     int32_t ret = -1;
@@ -687,7 +690,7 @@ out:
         dict_unref(dict);
 }
 
-int32_t
+static int32_t
 _mq_get_metadata(xlator_t *this, loc_t *loc, quota_meta_t *contri,
                  quota_meta_t *size, uuid_t contri_gfid)
 {
@@ -793,7 +796,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_get_metadata(xlator_t *this, loc_t *loc, quota_meta_t *contri,
                 quota_meta_t *size, quota_inode_ctx_t *ctx,
                 inode_contribution_t *contribution)
@@ -838,7 +841,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_get_delta(xlator_t *this, loc_t *loc, quota_meta_t *delta,
              quota_inode_ctx_t *ctx, inode_contribution_t *contribution)
 {
@@ -865,7 +868,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_remove_contri(xlator_t *this, loc_t *loc, quota_inode_ctx_t *ctx,
                  inode_contribution_t *contri, quota_meta_t *delta,
                  uint32_t nlink)
@@ -925,7 +928,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_update_contri(xlator_t *this, loc_t *loc, inode_contribution_t *contri,
                  quota_meta_t *delta)
 {
@@ -992,7 +995,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_update_size(xlator_t *this, loc_t *loc, quota_meta_t *delta)
 {
     int32_t ret = -1;
@@ -1059,7 +1062,7 @@ out:
     return ret;
 }
 
-int
+static int
 mq_synctask_cleanup(int ret, call_frame_t *frame, void *opaque)
 {
     quota_synctask_t *args = NULL;
@@ -1078,7 +1081,7 @@ mq_synctask_cleanup(int ret, call_frame_t *frame, void *opaque)
     return 0;
 }
 
-int
+static int
 mq_synctask1(xlator_t *this, synctask_fn_t task, gf_boolean_t spawn, loc_t *loc,
              quota_meta_t *contri, uint32_t nlink, call_stub_t *stub)
 {
@@ -1127,13 +1130,13 @@ out:
     return ret;
 }
 
-int
+static int
 mq_synctask(xlator_t *this, synctask_fn_t task, gf_boolean_t spawn, loc_t *loc)
 {
     return mq_synctask1(this, task, spawn, loc, NULL, -1, NULL);
 }
 
-int32_t
+static int32_t
 mq_prevalidate_txn(xlator_t *this, loc_t *origin_loc, loc_t *loc,
                    quota_inode_ctx_t **ctx, struct iatt *buf)
 {
@@ -1177,7 +1180,7 @@ out:
     return ret;
 }
 
-int
+static int
 mq_create_xattrs_task(void *opaque)
 {
     int32_t ret = -1;
@@ -1297,7 +1300,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_reduce_parent_size_task(void *opaque)
 {
     int32_t ret = -1;
@@ -1474,7 +1477,7 @@ out:
     return ret;
 }
 
-int
+static int
 mq_initiate_quota_task(void *opaque)
 {
     int32_t ret = -1;
@@ -1730,7 +1733,7 @@ out:
     return 0;
 }
 
-int
+static int
 _mq_initiate_quota_txn(xlator_t *this, loc_t *origin_loc, struct iatt *buf,
                        gf_boolean_t spawn)
 {
@@ -1778,7 +1781,7 @@ out:
     return ret;
 }
 
-int
+static int
 mq_initiate_quota_blocking_txn(xlator_t *this, loc_t *loc, struct iatt *buf)
 {
     int32_t ret = -1;
@@ -1792,7 +1795,7 @@ out:
     return ret;
 }
 
-int
+static int
 mq_update_dirty_inode_task(void *opaque)
 {
     int32_t ret = -1;
@@ -1980,7 +1983,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_update_dirty_inode_txn(xlator_t *this, loc_t *loc, quota_inode_ctx_t *ctx)
 {
     int32_t ret = -1;
@@ -2001,7 +2004,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_inspect_directory_xattr(xlator_t *this, quota_inode_ctx_t *ctx,
                            inode_contribution_t *contribution, loc_t *loc,
                            dict_t *dict)
@@ -2105,7 +2108,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mq_inspect_file_xattr(xlator_t *this, quota_inode_ctx_t *ctx,
                       inode_contribution_t *contribution, loc_t *loc,
                       dict_t *dict, struct iatt *buf)

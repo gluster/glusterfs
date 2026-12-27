@@ -13,11 +13,11 @@
 /* TODO: */
 /* Think about 'writev/_*_lk/setattr/xattrop/' fops to do re-transmittion */
 
-void
+static void
 gf_quiesce_timeout(void *data);
 
 /* Quiesce Specific Functions */
-void
+static void
 gf_quiesce_local_wipe(xlator_t *this, quiesce_local_t *local)
 {
     if (!local || !this || !this->private)
@@ -38,7 +38,7 @@ gf_quiesce_local_wipe(xlator_t *this, quiesce_local_t *local)
     mem_put(local);
 }
 
-void
+static void
 __gf_quiesce_start_timer(xlator_t *this, quiesce_priv_t *priv)
 {
     struct timespec timeout = {
@@ -72,7 +72,7 @@ __gf_quiesce_cleanup_failover_hosts(xlator_t *this, quiesce_priv_t *priv)
     return;
 }
 
-void
+static void
 gf_quiesce_populate_failover_hosts(xlator_t *this, quiesce_priv_t *priv,
                                    const char *value)
 {
@@ -113,7 +113,7 @@ out:
     return;
 }
 
-int32_t
+static int32_t
 gf_quiesce_failover_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -139,7 +139,7 @@ gf_quiesce_failover_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 __gf_quiesce_perform_failover(xlator_t *this)
 {
     int ret = 0;
@@ -205,7 +205,7 @@ out:
     return ret;
 }
 
-call_stub_t *
+static call_stub_t *
 gf_quiesce_dequeue(xlator_t *this)
 {
     call_stub_t *stub = NULL;
@@ -227,7 +227,7 @@ gf_quiesce_dequeue(xlator_t *this)
     return stub;
 }
 
-void *
+static void *
 gf_quiesce_dequeue_start(void *data)
 {
     xlator_t *this = NULL;
@@ -248,7 +248,7 @@ gf_quiesce_dequeue_start(void *data)
     return 0;
 }
 
-void
+static void
 gf_quiesce_timeout(void *data)
 {
     xlator_t *this = NULL;
@@ -279,7 +279,7 @@ out:
     return;
 }
 
-void
+static void
 gf_quiesce_enqueue(xlator_t *this, call_stub_t *stub)
 {
     quiesce_priv_t *priv = NULL;
@@ -303,7 +303,7 @@ gf_quiesce_enqueue(xlator_t *this, call_stub_t *stub)
 
 /* _CBK function section */
 
-int32_t
+static int32_t
 quiesce_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, dict_t *dict, struct iatt *postparent)
@@ -335,7 +335,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *buf,
                  dict_t *xdata)
@@ -364,7 +364,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -393,7 +393,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, const char *path,
                      struct iatt *buf, dict_t *xdata)
@@ -423,7 +423,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -452,7 +452,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iovec *vector,
                   int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -486,7 +486,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -514,7 +514,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -544,7 +544,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *buf,
                   dict_t *xdata)
@@ -573,7 +573,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -602,7 +602,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -631,7 +631,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                    dict_t *xdata)
@@ -661,7 +661,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fgetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *dict,
                       dict_t *xdata)
@@ -691,7 +691,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *dict,
                      dict_t *xdata)
@@ -721,7 +721,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_rchecksum_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, uint32_t weak_checksum,
                       uint8_t *strong_checksum, dict_t *xdata)
@@ -752,7 +752,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                     dict_t *xdata)
@@ -782,7 +782,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                      dict_t *xdata)
@@ -1161,7 +1161,7 @@ out:
 
 /* No retransmittion */
 
-int32_t
+static int32_t
 quiesce_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     const char *name, dict_t *xdata)
 {
@@ -1188,7 +1188,7 @@ quiesce_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                      const char *name, dict_t *xdata)
 {
@@ -1215,7 +1215,7 @@ quiesce_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                  dict_t *xdata)
 {
@@ -1242,7 +1242,7 @@ quiesce_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                   int32_t flags, dict_t *xdata)
 {
@@ -1269,7 +1269,7 @@ quiesce_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                  int32_t flags, dict_t *xdata)
 {
@@ -1296,7 +1296,7 @@ quiesce_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
                mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -1327,7 +1327,7 @@ quiesce_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
              dict_t *xdata)
 {
@@ -1354,7 +1354,7 @@ quiesce_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                loc_t *newloc, dict_t *xdata)
 {
@@ -1381,7 +1381,7 @@ quiesce_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
     return 0;
 }
 
-int
+static int
 quiesce_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
                 loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -1410,7 +1410,7 @@ quiesce_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
     return 0;
 }
 
-int
+static int
 quiesce_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
               dict_t *xdata)
 {
@@ -1436,7 +1436,7 @@ quiesce_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
                dict_t *xdata)
 {
@@ -1462,7 +1462,7 @@ quiesce_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
     return 0;
 }
 
-int
+static int
 quiesce_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
               mode_t umask, dict_t *xdata)
 {
@@ -1489,7 +1489,7 @@ quiesce_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 quiesce_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
               dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -1518,7 +1518,7 @@ quiesce_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                   dict_t *xdata)
 {
@@ -1547,7 +1547,7 @@ quiesce_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
 
 /* Re-transmittion */
 
-int32_t
+static int32_t
 quiesce_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
                  dict_t *xdata)
 {
@@ -1579,7 +1579,7 @@ quiesce_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
                dict_t *xdata)
 {
@@ -1611,7 +1611,7 @@ quiesce_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                   const char *name, dict_t *xdata)
 {
@@ -1645,7 +1645,7 @@ quiesce_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     quiesce_priv_t *priv = NULL;
@@ -1675,7 +1675,7 @@ quiesce_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
                  dict_t *xdata)
 {
@@ -1707,7 +1707,7 @@ quiesce_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
                 dict_t *xdata)
 {
@@ -1739,7 +1739,7 @@ quiesce_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     quiesce_priv_t *priv = NULL;
@@ -1769,7 +1769,7 @@ quiesce_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
               dict_t *xdata)
 {
@@ -1801,7 +1801,7 @@ quiesce_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     quiesce_priv_t *priv = NULL;
@@ -1831,7 +1831,7 @@ quiesce_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iovec *vector, int32_t count, off_t off, uint32_t flags,
                struct iobref *iobref, dict_t *xdata)
@@ -1860,7 +1860,7 @@ quiesce_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -1897,7 +1897,7 @@ quiesce_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
              fd_t *fd, dict_t *xdata)
 {
@@ -1935,7 +1935,7 @@ quiesce_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                  const char *name, dict_t *xdata)
 {
@@ -1969,7 +1969,7 @@ quiesce_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
                 gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1996,7 +1996,7 @@ quiesce_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                  gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -2023,7 +2023,7 @@ quiesce_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
            struct gf_flock *lock, dict_t *xdata)
 {
@@ -2049,7 +2049,7 @@ quiesce_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                 loc_t *loc, int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -2077,7 +2077,7 @@ quiesce_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                  fd_t *fd, int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -2105,7 +2105,7 @@ quiesce_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                 loc_t *loc, const char *basename, entrylk_cmd cmd,
                 entrylk_type type, dict_t *xdata)
@@ -2134,7 +2134,7 @@ quiesce_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                  fd_t *fd, const char *basename, entrylk_cmd cmd,
                  entrylk_type type, dict_t *xdata)
@@ -2197,7 +2197,7 @@ quiesce_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                 off_t off, dict_t *xdata)
 {
@@ -2231,7 +2231,7 @@ quiesce_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                  off_t off, dict_t *dict)
 {
@@ -2266,7 +2266,7 @@ quiesce_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                 struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2293,7 +2293,7 @@ quiesce_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     quiesce_priv_t *priv = NULL;
@@ -2323,7 +2323,7 @@ quiesce_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc,
                dict_t *xattr_req)
 {
@@ -2355,7 +2355,7 @@ quiesce_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                  struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2382,7 +2382,7 @@ quiesce_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 quiesce_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
                   off_t offset, size_t len, dict_t *xdata)
 {
@@ -2410,7 +2410,7 @@ quiesce_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
     return 0;
 }
 
-int
+static int
 quiesce_seek_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, off_t offset, dict_t *xdata)
 {
@@ -2439,7 +2439,7 @@ out:
     return 0;
 }
 
-int
+static int
 quiesce_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              gf_seek_what_t what, dict_t *xdata)
 {
@@ -2473,7 +2473,7 @@ quiesce_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2483,7 +2483,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int32_t ret = -1;
@@ -2500,7 +2500,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int ret = -1;
@@ -2543,7 +2543,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     quiesce_priv_t *priv = NULL;
@@ -2561,7 +2561,7 @@ out:
     return;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     int ret = 0;

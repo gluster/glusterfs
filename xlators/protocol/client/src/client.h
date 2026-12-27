@@ -293,10 +293,6 @@ client_notify_dispatch_uniq(xlator_t *this, int32_t event, void *data, ...);
 gf_boolean_t
 client_is_reopen_needed(fd_t *fd, xlator_t *this, int64_t remote_fd);
 
-int
-client_add_fd_to_saved_fds(xlator_t *this, fd_t *fd, loc_t *loc, int32_t flags,
-                           int64_t remote_fd, int is_dir);
-
 void
 clnt_getactivelk_rsp_cleanup_v2(gfx_getactivelk_rsp *rsp);
 
@@ -326,9 +322,6 @@ clnt_readdirp_rsp_cleanup_v2(gfx_readdirp_rsp *rsp);
 int
 client_add_lock_for_recovery(fd_t *fd, struct gf_flock *flock,
                              gf_lkowner_t *owner, int32_t cmd);
-
-int
-client_is_setlk(int32_t cmd);
 
 int32_t
 client_cmd_to_gf_cmd(int32_t cmd, int32_t *gf_cmd);

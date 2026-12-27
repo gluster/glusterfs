@@ -70,7 +70,7 @@ ec_cbk_data_allocate(call_frame_t *frame, xlator_t *this, ec_fop_data_t *fop,
     return cbk;
 }
 
-void
+static void
 ec_cbk_data_destroy(ec_cbk_data_t *cbk)
 {
     if (cbk->xdata != NULL) {

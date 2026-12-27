@@ -416,11 +416,6 @@ changelog_local_cleanup(xlator_t *xl, changelog_local_t *local);
 changelog_local_t *
 changelog_local_init(xlator_t *this, inode_t *inode, uuid_t gfid,
                      int xtra_records, gf_boolean_t update_flag);
-int
-changelog_start_next_change(xlator_t *this, changelog_priv_t *priv, time_t ts,
-                            gf_boolean_t finale);
-int
-changelog_open_journal(xlator_t *this, changelog_priv_t *priv);
 void
 changelog_fill_rollover_data(changelog_log_data_t *cld, gf_boolean_t is_last);
 int
@@ -428,8 +423,6 @@ changelog_inject_single_event(xlator_t *this, changelog_priv_t *priv,
                               changelog_log_data_t *cld);
 size_t
 changelog_entry_length(void);
-int
-changelog_write(int fd, char *buffer, size_t len);
 int
 changelog_write_change(changelog_priv_t *priv, char *buffer, size_t len);
 int
@@ -444,8 +437,6 @@ void *
 changelog_fsync_thread(void *data);
 int
 changelog_forget(xlator_t *this, inode_t *inode);
-int
-htime_update(xlator_t *this, changelog_priv_t *priv, time_t ts, char *buffer);
 int
 htime_open(xlator_t *this, changelog_priv_t *priv, time_t ts);
 int
@@ -466,10 +457,6 @@ changelog_barrier_notify(changelog_priv_t *priv, char *buf);
 void
 changelog_barrier_cleanup(xlator_t *this, changelog_priv_t *priv,
                           struct list_head *queue);
-void
-changelog_drain_white_fops(xlator_t *this, changelog_priv_t *priv);
-void
-changelog_drain_black_fops(xlator_t *this, changelog_priv_t *priv);
 
 /* Crash consistency of changelog wrt snapshot */
 int
@@ -477,11 +464,7 @@ changelog_snap_logging_stop(xlator_t *this, changelog_priv_t *priv);
 int
 changelog_snap_logging_start(xlator_t *this, changelog_priv_t *priv);
 int
-changelog_snap_open(xlator_t *this, changelog_priv_t *priv);
-int
 changelog_snap_handle_ascii_change(xlator_t *this, changelog_log_data_t *cld);
-int
-changelog_snap_write_change(changelog_priv_t *priv, char *buffer, size_t len);
 
 /* Changelog barrier routines */
 void
@@ -490,8 +473,6 @@ void
 __chlog_barrier_disable(xlator_t *this, struct list_head *queue);
 void
 chlog_barrier_dequeue_all(xlator_t *this, struct list_head *queue);
-call_stub_t *
-__chlog_barrier_dequeue(xlator_t *this, struct list_head *queue);
 int
 __chlog_barrier_enable(xlator_t *this, changelog_priv_t *priv);
 
@@ -511,9 +492,6 @@ changelog_ev_selected(xlator_t *, changelog_ev_selector_t *, unsigned int);
 void
 changelog_dispatch_event(xlator_t *, changelog_priv_t *, changelog_event_t *);
 
-changelog_inode_ctx_t *
-__changelog_inode_ctx_get(xlator_t *, inode_t *, unsigned long **,
-                          unsigned long *, changelog_log_type);
 int
 resolve_pargfid_to_path(xlator_t *this, const uuid_t gfid, char **path,
                         char *bname);

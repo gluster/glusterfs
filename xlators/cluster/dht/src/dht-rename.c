@@ -14,11 +14,11 @@
 #include "dht-common.h"
 #include "dht-lock.h"
 
-int32_t
+static int32_t
 dht_rename_lock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata);
 
-int
+static int
 dht_rename_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -100,7 +100,7 @@ dht_rename_dir_unlock(call_frame_t *frame, xlator_t *this)
     dht_rename_dir_unlock_dst(frame, this);
     return 0;
 }
-int
+static int
 dht_rename_dir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                    struct iatt *preoldparent, struct iatt *postoldparent,
@@ -544,7 +544,7 @@ out:
     return op_ret;
 }
 
-int
+static int
 dht_rename_dir(call_frame_t *frame, xlator_t *this)
 {
     dht_conf_t *conf = NULL;
@@ -694,7 +694,7 @@ dht_rename_track_for_changelog(xlator_t *this, dict_t *xattr, loc_t *oldloc,
         }                                                                      \
     } while (0)
 
-int
+static int
 dht_rename_unlock(call_frame_t *frame, xlator_t *this)
 {
     dht_local_t *local = NULL;
@@ -740,7 +740,7 @@ dht_rename_unlock(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 dht_rename_done(call_frame_t *frame, xlator_t *this)
 {
     dht_local_t *local = NULL;
@@ -795,7 +795,7 @@ out:
     return 0;
 }
 
-int
+static int
 dht_rename_cleanup(call_frame_t *frame)
 {
     dht_local_t *local = NULL;
@@ -896,7 +896,7 @@ nolinks:
     return 0;
 }
 
-int
+static int
 dht_rename_unlink(call_frame_t *frame, xlator_t *this)
 {
     dht_local_t *local = NULL;
@@ -1031,7 +1031,7 @@ dht_rename_links_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 dht_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                struct iatt *preoldparent, struct iatt *postoldparent,
@@ -1153,7 +1153,7 @@ cleanup:
     return 0;
 }
 
-int
+static int
 dht_do_rename(call_frame_t *frame)
 {
     dht_local_t *local = NULL;
@@ -1195,7 +1195,7 @@ dht_do_rename(call_frame_t *frame)
     return 0;
 }
 
-int
+static int
 dht_rename_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *stbuf, struct iatt *preparent,
@@ -1295,7 +1295,7 @@ cleanup:
     return 0;
 }
 
-int
+static int
 dht_rename_unlink_links_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                             int32_t op_ret, int32_t op_errno,
                             struct iatt *preparent, struct iatt *postparent,
@@ -1327,7 +1327,7 @@ cleanup:
     return 0;
 }
 
-int
+static int
 dht_rename_create_links(call_frame_t *frame)
 {
     dht_local_t *local = NULL;
@@ -1598,7 +1598,7 @@ fail:
     return 0;
 }
 
-int
+static int
 dht_rename_file_lock1_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1716,7 +1716,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 dht_rename_lock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1834,7 +1834,7 @@ done:
     return 0;
 }
 
-int
+static int
 dht_rename_lock(call_frame_t *frame)
 {
     dht_local_t *local = NULL;

@@ -48,7 +48,7 @@ changelog_init(xlator_t *this, changelog_priv_t *priv);
 
 /* rmdir */
 
-int32_t
+static int32_t
 changelog_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                     struct iatt *postparent, dict_t *xdata)
@@ -70,7 +70,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_rmdir_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
                        int xflags, dict_t *xdata)
 {
@@ -85,7 +85,7 @@ changelog_rmdir_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
                 dict_t *xdata)
 {
@@ -169,7 +169,7 @@ out:
 
 /* unlink */
 
-int32_t
+static int32_t
 changelog_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                      struct iatt *postparent, dict_t *xdata)
@@ -191,7 +191,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_unlink_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
                         int xflags, dict_t *xdata)
 {
@@ -206,7 +206,7 @@ changelog_unlink_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
                  dict_t *xdata)
 {
@@ -317,7 +317,7 @@ out:
 
 /* rename */
 
-int32_t
+static int32_t
 changelog_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *buf,
                      struct iatt *preoldparent, struct iatt *postoldparent,
@@ -338,7 +338,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_rename_resume(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                         loc_t *newloc, dict_t *xdata)
 {
@@ -353,7 +353,7 @@ changelog_rename_resume(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                  loc_t *newloc, dict_t *xdata)
 {
@@ -435,7 +435,7 @@ out:
 
 /* link */
 
-int32_t
+static int32_t
 changelog_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, struct iatt *preparent,
@@ -458,7 +458,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_link_resume(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                       loc_t *newloc, dict_t *xdata)
 {
@@ -478,7 +478,7 @@ changelog_link_resume(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
 out:
     return -1;
 }
-int32_t
+static int32_t
 changelog_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                loc_t *newloc, dict_t *xdata)
 {
@@ -545,7 +545,7 @@ out:
 
 /* mkdir */
 
-int32_t
+static int32_t
 changelog_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -568,7 +568,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_mkdir_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
                        mode_t mode, mode_t umask, dict_t *xdata)
 {
@@ -589,7 +589,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 changelog_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                 mode_t umask, dict_t *xdata)
 {
@@ -674,7 +674,7 @@ out:
 
 /* symlink */
 
-int32_t
+static int32_t
 changelog_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, inode_t *inode,
                       struct iatt *buf, struct iatt *preparent,
@@ -697,7 +697,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_symlink_resume(call_frame_t *frame, xlator_t *this,
                          const char *linkname, loc_t *loc, mode_t umask,
                          dict_t *xdata)
@@ -719,7 +719,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 changelog_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
                   loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -795,7 +795,7 @@ out:
 
 /* mknod */
 
-int32_t
+static int32_t
 changelog_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -818,7 +818,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_mknod_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
                        mode_t mode, dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -839,7 +839,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 changelog_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                 dev_t dev, mode_t umask, dict_t *xdata)
 {
@@ -941,7 +941,7 @@ out:
 
 /* create */
 
-int32_t
+static int32_t
 changelog_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                      struct iatt *buf, struct iatt *preparent,
@@ -982,7 +982,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_create_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
                         int32_t flags, mode_t mode, mode_t umask, fd_t *fd,
                         dict_t *xdata)
@@ -1006,7 +1006,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 changelog_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
                  mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -1101,7 +1101,7 @@ out:
 
 /* {f}setattr */
 
-int32_t
+static int32_t
 changelog_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno,
                        struct iatt *preop_stbuf, struct iatt *postop_stbuf,
@@ -1125,7 +1125,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -1157,7 +1157,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno,
                       struct iatt *preop_stbuf, struct iatt *postop_stbuf,
@@ -1181,7 +1181,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -1226,7 +1226,7 @@ wind:
 
 /* {f}removexattr */
 
-int32_t
+static int32_t
 changelog_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                            int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1247,7 +1247,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        const char *name, dict_t *xdata)
 {
@@ -1277,7 +1277,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1298,7 +1298,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                       const char *name, dict_t *xdata)
 {
@@ -1330,7 +1330,7 @@ wind:
 
 /* {f}setxattr */
 
-int32_t
+static int32_t
 changelog_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1404,7 +1404,7 @@ changelog_handle_virtual_xattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     }
 }
 
-int32_t
+static int32_t
 changelog_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    dict_t *dict, int32_t flags, dict_t *xdata)
 {
@@ -1443,7 +1443,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1464,7 +1464,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                     int32_t flags, dict_t *xdata)
 {
@@ -1495,7 +1495,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xattr,
                       dict_t *xdata)
@@ -1517,7 +1517,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -1552,7 +1552,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_fxattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *xattr,
                        dict_t *xdata)
@@ -1574,7 +1574,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -1616,7 +1616,7 @@ wind:
 
 /* {f}truncate() */
 
-int32_t
+static int32_t
 changelog_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                        struct iatt *postbuf, dict_t *xdata)
@@ -1638,7 +1638,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    off_t offset, dict_t *xdata)
 {
@@ -1664,7 +1664,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                         struct iatt *postbuf, dict_t *xdata)
@@ -1686,7 +1686,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                     dict_t *xdata)
 {
@@ -1714,7 +1714,7 @@ wind:
 
 /* writev() */
 
-int32_t
+static int32_t
 changelog_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -1736,7 +1736,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 changelog_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                  struct iovec *vector, int32_t count, off_t offset,
                  uint32_t flags, struct iobref *iobref, dict_t *xdata)
@@ -1770,7 +1770,7 @@ wind:
 
 /* {{{ */
 
-int
+static int
 changelog_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int op_ret, int op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -1808,7 +1808,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 changelog_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                fd_t *fd, dict_t *xdata)
 {
@@ -1831,7 +1831,7 @@ wind:
 
 /* }}} */
 
-int32_t
+static int32_t
 _changelog_generic_dispatcher(dict_t *dict, char *key, data_t *value,
                               void *data)
 {
@@ -1850,7 +1850,7 @@ _changelog_generic_dispatcher(dict_t *dict, char *key, data_t *value,
  * @xdata. Dispatching is orderless (whatever order dict_foreach()
  * traverses the dictionary).
  */
-int32_t
+static int32_t
 changelog_ipc(call_frame_t *frame, xlator_t *this, int32_t op, dict_t *xdata)
 {
     if (op != GF_IPC_TARGET_CHANGELOG)
@@ -1871,7 +1871,7 @@ wind:
 
 /* {{{ */
 
-int32_t
+static int32_t
 changelog_release(xlator_t *this, fd_t *fd)
 {
     changelog_event_t ev = {
@@ -1984,7 +1984,7 @@ out:
     return ret;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     changelog_priv_t *priv = NULL;
@@ -2227,7 +2227,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2433,7 +2433,7 @@ changelog_cleanup_rpc(xlator_t *this, changelog_priv_t *priv)
         (void)changelog_thread_cleanup(this, priv->poller);
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int ret = 0;
@@ -2711,7 +2711,7 @@ cleanup_thread:
     return -1;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int ret = -1;
@@ -2811,7 +2811,7 @@ error_return:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     changelog_priv_t *priv = NULL;

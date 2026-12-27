@@ -60,23 +60,6 @@ int
 gd_syncop_submit_request(struct rpc_clnt *rpc, void *req, void *local,
                          void *cookie, rpc_clnt_prog_t *prog, int procnum,
                          fop_cbk_fn_t cbkfn, xdrproc_t xdrproc);
-int
-gd_syncop_mgmt_lock(glusterd_peerinfo_t *peerinfo, struct syncargs *arg,
-                    uuid_t my_uuid, uuid_t recv_uuid);
-
-int
-gd_syncop_mgmt_unlock(glusterd_peerinfo_t *peerinfo, struct syncargs *arg,
-                      uuid_t my_uuid, uuid_t recv_uuid);
-
-int
-gd_syncop_mgmt_stage_op(glusterd_peerinfo_t *peerinfo, struct syncargs *arg,
-                        uuid_t my_uuid, uuid_t recv_uuid, int op,
-                        dict_t *dict_out, dict_t *op_ctx);
-
-int
-gd_syncop_mgmt_commit_op(glusterd_peerinfo_t *peerinfo, struct syncargs *arg,
-                         uuid_t my_uuid, uuid_t recv_uuid, int op,
-                         dict_t *dict_out, dict_t *op_ctx);
 
 void
 gd_synctask_barrier_wait(struct syncargs *args, int count);

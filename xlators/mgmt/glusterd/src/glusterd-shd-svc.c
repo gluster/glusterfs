@@ -17,6 +17,15 @@
 #include "glusterd-svc-helper.h"
 #include "glusterd-store.h"
 
+static int
+glusterd_shdsvc_manager(glusterd_svc_t *svc, void *data, int flags);
+
+static int
+glusterd_shdsvc_start(glusterd_svc_t *svc, int flags);
+
+static int
+glusterd_shdsvc_stop(glusterd_svc_t *svc, int sig);
+
 #define GD_SHD_PROCESS_NAME "--process-name"
 char *shd_svc_name = "glustershd";
 
@@ -208,7 +217,7 @@ out:
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 glusterd_svcs_shd_compatible_volumes_stopped(glusterd_svc_t *svc)
 {
     glusterd_svc_proc_t *svc_proc = NULL;
@@ -257,7 +266,7 @@ out:
     return comp;
 }
 
-int
+static int
 glusterd_shdsvc_manager(glusterd_svc_t *svc, void *data, int flags)
 {
     int ret = -1;
@@ -347,7 +356,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_new_shd_svc_start(glusterd_svc_t *svc, int flags)
 {
     int ret = -1;
@@ -458,7 +467,7 @@ glusterd_recover_shd_attach_failure(glusterd_volinfo_t *volinfo,
     return ret;
 }
 
-int
+static int
 glusterd_shdsvc_start(glusterd_svc_t *svc, int flags)
 {
     int ret = -1;
@@ -693,7 +702,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_shdsvc_stop(glusterd_svc_t *svc, int sig)
 {
     int ret = -1;

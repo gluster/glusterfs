@@ -185,10 +185,6 @@ int
 glusterd_snapdsvc_create_volfile(glusterd_volinfo_t *volinfo);
 
 int
-glusterd_snapdsvc_generate_volfile(volgen_graph_t *graph,
-                                   glusterd_volinfo_t *volinfo);
-
-int
 glusterd_create_global_volfile(glusterd_graph_builder_t builder, char *filepath,
                                dict_t *mod_dict);
 
@@ -204,10 +200,6 @@ glusterd_create_volfiles_and_notify_services(glusterd_volinfo_t *volinfo);
 
 int
 glusterd_generate_client_per_brick_volfile(glusterd_volinfo_t *volinfo);
-
-int
-build_shd_graph(glusterd_volinfo_t *volinfo, volgen_graph_t *graph,
-                dict_t *mod_dict);
 
 #ifdef BUILD_GNFS
 int

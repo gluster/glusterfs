@@ -355,7 +355,7 @@ _build_option_key(dict_t *d, char *k, data_t *v, void *tmp)
     return 0;
 }
 
-int
+static int
 glusterd_add_arbiter_info_to_bricks(glusterd_volinfo_t *volinfo,
                                     dict_t *volumes, int count)
 {
@@ -620,7 +620,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_op_txn_begin(rpcsvc_request_t *req, glusterd_op_t op, void *ctx,
                       char *err_str, size_t err_len)
 {
@@ -760,7 +760,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_cluster_lock(rpcsvc_request_t *req)
 {
     dict_t *op_ctx = NULL;
@@ -911,7 +911,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_stage_op(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1011,7 +1011,7 @@ glusterd_handle_stage_op(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_stage_op);
 }
 
-int
+static int
 __glusterd_handle_commit_op(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1077,7 +1077,7 @@ glusterd_handle_commit_op(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_commit_op);
 }
 
-int
+static int
 __glusterd_handle_cli_probe(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1246,7 +1246,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_cli_deprobe(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1413,7 +1413,7 @@ glusterd_handle_cli_deprobe(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_cli_deprobe);
 }
 
-int
+static int
 __glusterd_handle_cli_list_friends(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1538,7 +1538,7 @@ glusterd_handle_cli_get_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_cli_get_volume);
 }
 
-int
+static int
 __glusterd_handle_cli_uuid_reset(rpcsvc_request_t *req)
 {
     int ret = -1;
@@ -1649,13 +1649,13 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_cli_uuid_reset(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_cli_uuid_reset);
 }
 
-int
+static int
 __glusterd_handle_cli_uuid_get(rpcsvc_request_t *req)
 {
     int ret = -1;
@@ -1758,13 +1758,13 @@ out:
 
     return 0;
 }
-int
+static int
 glusterd_handle_cli_uuid_get(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_cli_uuid_get);
 }
 
-int
+static int
 __glusterd_handle_cli_list_volume(rpcsvc_request_t *req)
 {
     int ret = -1;
@@ -1852,7 +1852,7 @@ glusterd_op_begin(rpcsvc_request_t *req, glusterd_op_t op, void *ctx,
     return ret;
 }
 
-int
+static int
 __glusterd_handle_ganesha_cmd(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1922,7 +1922,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_ganesha_cmd(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_ganesha_cmd);
@@ -2009,7 +2009,7 @@ glusterd_handle_reset_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_reset_volume);
 }
 
-int
+static int
 __glusterd_handle_set_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -2126,7 +2126,7 @@ glusterd_handle_set_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_set_volume);
 }
 
-int
+static int
 __glusterd_handle_sync_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -2231,7 +2231,7 @@ glusterd_handle_sync_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_sync_volume);
 }
 
-int
+static int
 glusterd_fsm_log_send_resp(rpcsvc_request_t *req, int op_ret, char *op_errstr,
                            dict_t *dict)
 {
@@ -2347,7 +2347,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_fsm_log(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -2506,7 +2506,7 @@ glusterd_op_mgmt_v3_unlock_send_resp(rpcsvc_request_t *req, uuid_t *txn_id,
     return ret;
 }
 
-int
+static int
 __glusterd_handle_cluster_unlock(rpcsvc_request_t *req)
 {
     gd1_mgmt_cluster_unlock_req unlock_req = {
@@ -2653,7 +2653,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_incoming_friend_req(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -2703,7 +2703,7 @@ glusterd_handle_incoming_friend_req(rpcsvc_request_t *req)
                                        __glusterd_handle_incoming_friend_req);
 }
 
-int
+static int
 __glusterd_handle_incoming_unfriend_req(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -2756,7 +2756,7 @@ glusterd_handle_incoming_unfriend_req(rpcsvc_request_t *req)
                                        __glusterd_handle_incoming_unfriend_req);
 }
 
-int
+static int
 glusterd_handle_friend_update_delete(dict_t *dict)
 {
     char *hostname = NULL;
@@ -2825,7 +2825,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_friend_update(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -3014,7 +3014,7 @@ glusterd_handle_friend_update(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_friend_update);
 }
 
-int
+static int
 __glusterd_handle_probe_query(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -3131,7 +3131,7 @@ glusterd_handle_probe_query(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_probe_query);
 }
 
-int
+static int
 __glusterd_handle_cli_profile_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -3228,7 +3228,7 @@ glusterd_handle_cli_profile_volume(rpcsvc_request_t *req)
                                        __glusterd_handle_cli_profile_volume);
 }
 
-int
+static int
 __glusterd_handle_getwd(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -3263,7 +3263,7 @@ glusterd_handle_getwd(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_getwd);
 }
 
-int
+static int
 __glusterd_handle_mount(rpcsvc_request_t *req)
 {
     gf1_cli_mount_req mnt_req = {
@@ -3337,13 +3337,13 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_mount(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_mount);
 }
 
-int
+static int
 __glusterd_handle_umount(rpcsvc_request_t *req)
 {
     gf1_cli_umount_req umnt_req = {
@@ -3450,7 +3450,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_umount(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_umount);
@@ -3524,7 +3524,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_transport_inet_options_build(dict_t *dict, const char *hostname,
                                       int port, char *af)
 {
@@ -4453,7 +4453,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_status_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -4546,13 +4546,13 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_status_volume(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_status_volume);
 }
 
-int
+static int
 __glusterd_handle_cli_clearlocks_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -4772,7 +4772,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_barrier(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_barrier);
@@ -4796,7 +4796,7 @@ out:
     return _gf_false;
 }
 
-int32_t
+static int32_t
 glusterd_get_volume_opts(rpcsvc_request_t *req, dict_t *dict)
 {
     int32_t ret = -1;
@@ -5093,7 +5093,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_get_vol_opt(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -5146,7 +5146,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_get_vol_opt(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_get_vol_opt);
@@ -6209,7 +6209,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_get_state(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, __glusterd_handle_get_state);
@@ -6270,7 +6270,7 @@ out:
 
 static int gd_stale_rpc_disconnect_log;
 
-int
+static int
 __glusterd_brick_rpc_notify(struct rpc_clnt *rpc, void *mydata,
                             rpc_clnt_event_t event, void *data)
 {
@@ -6446,7 +6446,7 @@ glusterd_brick_rpc_notify(struct rpc_clnt *rpc, void *mydata,
                                       __glusterd_brick_rpc_notify);
 }
 
-int
+static int
 glusterd_friend_remove_notify(glusterd_peerctx_t *peerctx, int32_t op_errno)
 {
     int ret = -1;
@@ -6667,7 +6667,7 @@ glusterd_peer_rpc_notify(struct rpc_clnt *rpc, void *mydata,
                                       __glusterd_peer_rpc_notify);
 }
 
-int
+static int
 glusterd_null(rpcsvc_request_t *req)
 {
     return 0;

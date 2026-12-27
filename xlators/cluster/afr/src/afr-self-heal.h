@@ -247,19 +247,11 @@ int
 afr_selfheal_discover_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int op_ret, int op_errno, inode_t *inode,
                           struct iatt *buf, dict_t *xdata, struct iatt *parbuf);
-void
-afr_reply_copy(struct afr_reply *dst, struct afr_reply *src);
-
-void
-afr_replies_copy(struct afr_reply *dst, struct afr_reply *src, int count);
 
 int
 afr_selfheal_newentry_mark(call_frame_t *frame, xlator_t *this, inode_t *inode,
                            int source, struct afr_reply *replies,
                            unsigned char *sources, unsigned char *newentry);
-
-unsigned int
-afr_success_count(struct afr_reply *replies, unsigned int count);
 
 void
 afr_log_selfheal(uuid_t gfid, xlator_t *this, int ret, char *type, int source,
@@ -297,9 +289,6 @@ _afr_fav_child_reset_sink_xattrs(call_frame_t *frame, xlator_t *this,
                                  unsigned char *locked_on,
                                  struct afr_reply *replies);
 
-int
-afr_get_child_index_from_name(xlator_t *this, char *name);
-
 gf_boolean_t
 afr_does_witness_exist(xlator_t *this, uint64_t *witness);
 
@@ -317,13 +306,6 @@ __afr_selfheal_metadata_prepare(call_frame_t *frame, xlator_t *this,
                                 unsigned char *healed_sinks,
                                 unsigned char *undid_pending,
                                 struct afr_reply *replies, unsigned char *flag);
-int
-__afr_selfheal_entry_prepare(call_frame_t *frame, xlator_t *this,
-                             inode_t *inode, unsigned char *locked_on,
-                             unsigned char *sources, unsigned char *sinks,
-                             unsigned char *healed_sinks,
-                             struct afr_reply *replies, int *source_p,
-                             unsigned char *flag);
 
 int
 afr_selfheal_unlocked_inspect(call_frame_t *frame, xlator_t *this, uuid_t gfid,
@@ -336,24 +318,11 @@ int
 afr_selfheal_do(call_frame_t *frame, xlator_t *this, uuid_t gfid);
 
 int
-afr_selfheal_lock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                      int op_ret, int op_errno, dict_t *xdata);
-
-int
-afr_locked_fill(call_frame_t *frame, xlator_t *this, unsigned char *locked_on);
-int
 afr_choose_source_by_policy(afr_private_t *priv, unsigned char *sources,
                             afr_transaction_type type);
 
 int
 afr_selfheal_metadata_by_stbuf(xlator_t *this, struct iatt *stbuf);
-
-int
-afr_sh_fav_by_size(xlator_t *this, struct afr_reply *replies, inode_t *inode);
-int
-afr_sh_fav_by_mtime(xlator_t *this, struct afr_reply *replies, inode_t *inode);
-int
-afr_sh_fav_by_ctime(xlator_t *this, struct afr_reply *replies, inode_t *inode);
 
 int
 afr_gfid_split_brain_source(xlator_t *this, struct afr_reply *replies,

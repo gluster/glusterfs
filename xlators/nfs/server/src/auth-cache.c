@@ -90,7 +90,7 @@ out:
  *
  * @to_free: auth_cache_entry that has refcount == 0 and needs to get free'd
  */
-void
+static void
 auth_cache_entry_free(void *to_free)
 {
     struct auth_cache_entry *entry = to_free;
@@ -270,7 +270,7 @@ out:
  *          ENTRY_NOT_FOUND if entry not found in dict
  *          0 if found
  */
-enum auth_cache_lookup_results
+static enum auth_cache_lookup_results
 auth_cache_lookup(struct auth_cache *cache, struct nfs3_fh *fh,
                   const char *host_addr, time_t *timestamp,
                   gf_boolean_t *can_write)
@@ -325,7 +325,7 @@ out:
  * @k: hashkey of the current entry
  * @v: data_t of the current entry
  */
-int
+static int
 auth_cache_entry_purge(dict_t *d, char *k, data_t *v, void *_unused)
 {
     struct auth_cache_entry *entry = (struct auth_cache_entry *)v->data;

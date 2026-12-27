@@ -194,7 +194,7 @@ upcall_cleanup_expired_clients(xlator_t *this, upcall_inode_ctx_t *up_inode_ctx,
 /*
  * Free Upcall inode_ctx client list
  */
-int
+static int
 __upcall_cleanup_inode_ctx_client_list(upcall_inode_ctx_t *inode_ctx)
 {
     upcall_client_t *up_client = NULL;
@@ -268,7 +268,7 @@ out:
  * cleanup the expired client entries and destroy the ctx
  * which is no longer valid and has destroy bit set.
  */
-void *
+static void *
 upcall_reaper_thread(void *data)
 {
     upcall_private_t *priv = NULL;
@@ -376,7 +376,7 @@ up_key_is_regd_xattr(dict_t *regd_xattrs, char *regd_xattr, data_t *v,
     return ret;
 }
 
-int
+static int
 up_filter_unregd_xattr(dict_t *xattrs, char *xattr, data_t *v,
                        void *regd_xattrs)
 {

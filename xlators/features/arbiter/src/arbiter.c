@@ -58,7 +58,7 @@ arbiter_inode_ctx_get(inode_t *inode, xlator_t *this)
     return ctx;
 }
 
-int32_t
+static int32_t
 arbiter_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, dict_t *xdata, struct iatt *postparent)
@@ -81,7 +81,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 arbiter_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     STACK_WIND(frame, arbiter_lookup_cbk, FIRST_CHILD(this),
@@ -89,7 +89,7 @@ arbiter_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 arbiter_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                  dict_t *xdata)
 {
@@ -110,7 +110,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 arbiter_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                   dict_t *xdata)
 
@@ -132,7 +132,7 @@ unwind:
     return 0;
 }
 
-dict_t *
+static dict_t *
 arbiter_fill_writev_xdata(fd_t *fd, dict_t *xdata, xlator_t *this)
 {
     dict_t *rsp_xdata = NULL;
@@ -171,7 +171,7 @@ out:
     return rsp_xdata;
 }
 
-int32_t
+static int32_t
 arbiter_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iovec *vector, int32_t count, off_t off, uint32_t flags,
                struct iobref *iobref, dict_t *xdata)
@@ -198,7 +198,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 arbiter_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd,
                   int32_t keep_size, off_t offset, size_t len, dict_t *xdata)
 {
@@ -219,7 +219,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 arbiter_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 size_t len, dict_t *xdata)
 {
@@ -240,7 +240,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 arbiter_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                  off_t len, dict_t *xdata)
 {
@@ -277,7 +277,7 @@ arbiter_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -290,13 +290,13 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     return 0;
 }
 
-int
+static int
 arbiter_forget(xlator_t *this, inode_t *inode)
 {
     arbiter_inode_ctx_t *ctx = NULL;
@@ -310,7 +310,7 @@ arbiter_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     if (!this->children || this->children->next) {
@@ -325,7 +325,7 @@ init(xlator_t *this)
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     return;

@@ -33,7 +33,7 @@ const char *gd_bitrot_op_list[GF_BITROT_OPTION_TYPE_MAX] = {
     [GF_BITROT_OPTION_TYPE_SIGNER_THREADS] = "signer-threads",
 };
 
-int
+static int
 __glusterd_handle_bitrot(rpcsvc_request_t *req)
 {
     int32_t ret = -1;

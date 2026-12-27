@@ -839,7 +839,7 @@ ob_fdclose(xlator_t *this, fd_t *fd)
     ob_resume_pending(&list);
 }
 
-int
+static int
 ob_forget(xlator_t *this, inode_t *inode)
 {
     ob_inode_t *ob_inode;
@@ -853,7 +853,7 @@ ob_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 ob_priv_dump(xlator_t *this)
 {
     ob_conf_t *conf = NULL;
@@ -876,7 +876,7 @@ ob_priv_dump(xlator_t *this)
     return 0;
 }
 
-int
+static int
 ob_fdctx_dump(xlator_t *this, fd_t *fd)
 {
     char key_prefix[GF_DUMP_MAX_BUF_LEN] = {
@@ -907,7 +907,7 @@ ob_fdctx_dump(xlator_t *this, fd_t *fd)
     return 0;
 }
 
-int
+static int
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -921,7 +921,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     ob_conf_t *conf = NULL;
@@ -943,7 +943,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     ob_conf_t *conf = NULL;
@@ -983,7 +983,7 @@ err:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     ob_conf_t *conf = NULL;

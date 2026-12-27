@@ -30,7 +30,7 @@
 
 extern char snap_mount_dir[VALID_GLUSTERD_PATHMAX];
 
-int32_t
+static int32_t
 glusterd_zfs_dataset(char *brick_path, char *pool_name, size_t pool_name_size)
 {
     char msg[1024] = "";
@@ -102,7 +102,7 @@ out:
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 glusterd_zfs_probe(char *brick_path)
 {
     int ret = -1;
@@ -157,7 +157,7 @@ out:
     return is_zfs;
 }
 
-int32_t
+static int32_t
 glusterd_zfs_snapshot_create_or_clone(glusterd_brickinfo_t *snap_brickinfo,
                                       int clone, char *snapname,
                                       char *snap_volume_id, char *clonename,
@@ -226,7 +226,7 @@ out:
 /* This function actually calls the command for creating
    a snapshot of the backend brick filesystem.
 */
-int32_t
+static int32_t
 glusterd_zfs_snapshot_create(glusterd_brickinfo_t *snap_brickinfo,
                              char *snapname, char *snap_volume_id,
                              int32_t brick_num)
@@ -238,7 +238,7 @@ glusterd_zfs_snapshot_create(glusterd_brickinfo_t *snap_brickinfo,
 /* This function actually calls the command for cloning
    a snapshot of the backend brick filesystem.
 */
-int32_t
+static int32_t
 glusterd_zfs_snapshot_clone(glusterd_brickinfo_t *snap_brickinfo,
                             char *snapname, char *snap_volume_id,
                             char *clonename, char *clone_volume_id,
@@ -314,7 +314,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_zfs_snapshot_remove(glusterd_brickinfo_t *snap_brickinfo,
                              char *snapname, char *snap_volume_id,
                              int32_t brick_num)
@@ -371,7 +371,7 @@ out:
 }
 
 /* No op since .zfs directory is used */
-int32_t
+static int32_t
 glusterd_zfs_snapshot_activate(glusterd_brickinfo_t *snap_brickinfo,
                                char *snapname, char *snap_volume_id,
                                int32_t brick_num)
@@ -388,7 +388,7 @@ glusterd_zfs_snapshot_activate(glusterd_brickinfo_t *snap_brickinfo,
 }
 
 /* No op since .zfs directory is used */
-int32_t
+static int32_t
 glusterd_zfs_snapshot_deactivate(glusterd_brickinfo_t *snap_brickinfo,
                                  char *snapname, char *snap_volume_id,
                                  int32_t brick_num)
@@ -404,7 +404,7 @@ glusterd_zfs_snapshot_deactivate(glusterd_brickinfo_t *snap_brickinfo,
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_zfs_snapshot_restore(glusterd_brickinfo_t *snap_brickinfo,
                               char *snapname, char *snap_volume_id,
                               int32_t brick_num,
@@ -489,7 +489,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_zfs_snap_clone_brick_path(char *snap_mount_dir,
                                    char *origin_brick_path, int clone,
                                    char *snap_clone_name,

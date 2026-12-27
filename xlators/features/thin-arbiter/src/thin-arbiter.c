@@ -15,7 +15,7 @@
 #include <glusterfs/logging.h>
 #include <glusterfs/defaults.h>
 
-int
+static int
 ta_set_incoming_values(dict_t *dict, char *key, data_t *value, void *data)
 {
     int32_t ret = 0;
@@ -32,7 +32,7 @@ out:
     return ret;
 }
 
-int
+static int
 ta_get_incoming_and_brick_values(dict_t *dict, char *key, data_t *value,
                                  void *data)
 {
@@ -67,7 +67,7 @@ out:
     return ret;
 }
 
-void
+static void
 ta_release_fop(ta_fop_t *fop)
 {
     if (!fop) {
@@ -88,7 +88,7 @@ ta_release_fop(ta_fop_t *fop)
     return;
 }
 
-int32_t
+static int32_t
 ta_set_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *dict,
                    dict_t *xdata)
@@ -107,7 +107,7 @@ case 6 - If incoming value is non zero but brick value for other
 brick is also non zero, wrong
 */
 
-int32_t
+static int32_t
 ta_verify_on_disk_source(ta_fop_t *fop, dict_t *dict)
 {
     int ret = 0;
@@ -126,7 +126,7 @@ ta_verify_on_disk_source(ta_fop_t *fop, dict_t *dict)
     return 0;
 }
 
-int32_t
+static int32_t
 ta_get_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *dict,
                    dict_t *xdata)
@@ -162,7 +162,7 @@ unwind:
     return -1;
 }
 
-ta_fop_t *
+static ta_fop_t *
 ta_prepare_fop(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
                gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -204,7 +204,7 @@ out:
     return NULL;
 }
 
-int32_t
+static int32_t
 ta_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
             gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -228,7 +228,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 ta_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
            gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -252,7 +252,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 ta_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t off, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -261,7 +261,7 @@ ta_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
              int32_t flags, dict_t *xdata)
 {
@@ -269,7 +269,7 @@ ta_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
             int32_t flags, dict_t *xdata)
 {
@@ -277,7 +277,7 @@ ta_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
              off_t offset, size_t len, dict_t *xdata)
 {
@@ -285,7 +285,7 @@ ta_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
           dict_t *xdata)
 {
@@ -293,7 +293,7 @@ ta_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            size_t len, dict_t *xdata)
 {
@@ -301,7 +301,7 @@ ta_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
            const char *basename, entrylk_cmd cmd, entrylk_type type,
            dict_t *xdata)
@@ -310,7 +310,7 @@ ta_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             const char *basename, entrylk_cmd cmd, entrylk_type type,
             dict_t *xdata)
@@ -319,21 +319,21 @@ ta_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     TA_FAILED_FOP(flush, frame, EINVAL);
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
          dict_t *xdata)
 {
     TA_FAILED_FOP(fsync, frame, EINVAL);
     return 0;
 }
-int32_t
+static int32_t
 ta_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
             dict_t *xdata)
 {
@@ -341,7 +341,7 @@ ta_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
             dict_t *xdata)
 {
@@ -349,7 +349,7 @@ ta_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
              dict_t *xdata)
 {
@@ -357,7 +357,7 @@ ta_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
         dict_t *xdata)
 {
@@ -365,7 +365,7 @@ ta_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
       struct gf_flock *flock, dict_t *xdata)
 {
@@ -373,7 +373,7 @@ ta_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          mode_t umask, dict_t *xdata)
 {
@@ -381,7 +381,7 @@ ta_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -389,7 +389,7 @@ ta_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
         fd_t *fd, dict_t *xdata)
 {
@@ -397,7 +397,7 @@ ta_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
            dict_t *xdata)
 {
@@ -405,7 +405,7 @@ ta_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
            off_t offset, dict_t *xdata)
 {
@@ -413,7 +413,7 @@ ta_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, dict_t *xdata)
 {
@@ -421,7 +421,7 @@ ta_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
             dict_t *xdata)
 {
@@ -429,7 +429,7 @@ ta_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -437,7 +437,7 @@ ta_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -445,7 +445,7 @@ ta_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -453,7 +453,7 @@ ta_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -461,7 +461,7 @@ ta_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
          dict_t *xdata)
 {
@@ -469,7 +469,7 @@ ta_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
            int32_t valid, dict_t *xdata)
 {
@@ -477,7 +477,7 @@ ta_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
@@ -485,28 +485,28 @@ ta_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     TA_FAILED_FOP(stat, frame, EINVAL);
     return 0;
 }
 
-int32_t
+static int32_t
 ta_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     TA_FAILED_FOP(fstat, frame, EINVAL);
     return 0;
 }
 
-int32_t
+static int32_t
 ta_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     TA_FAILED_FOP(statfs, frame, EINVAL);
     return 0;
 }
 
-int32_t
+static int32_t
 ta_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
            loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -514,7 +514,7 @@ ta_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -522,7 +522,7 @@ ta_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -530,7 +530,7 @@ ta_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
           dict_t *xdata)
 {
@@ -538,7 +538,7 @@ ta_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             off_t len, dict_t *xdata)
 {
@@ -546,7 +546,7 @@ ta_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ta_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
         gf_seek_what_t what, dict_t *xdata)
 {
@@ -554,7 +554,7 @@ ta_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -567,13 +567,13 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     return 0;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     if (!this->children || this->children->next) {
@@ -588,7 +588,7 @@ init(xlator_t *this)
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     return;

@@ -721,7 +721,7 @@ __afr_selfheal_entry_finalize_source(xlator_t *this, unsigned char *sources,
     return source;
 }
 
-int
+static int
 __afr_selfheal_entry_prepare(call_frame_t *frame, xlator_t *this,
                              inode_t *inode, unsigned char *locked_on,
                              unsigned char *sources, unsigned char *sinks,

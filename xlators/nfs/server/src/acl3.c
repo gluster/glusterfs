@@ -41,9 +41,6 @@ nfs3_call_state_wipe(nfs3_call_state_t *cs);
 extern nfs3_call_state_t *
 nfs3_call_state_init(struct nfs3_state *s, rpcsvc_request_t *req, xlator_t *v);
 
-extern int
-nfs3_fh_validate(struct nfs3_fh *fh);
-
 extern void
 nfs3_stat_to_fattr3(struct iatt *buf, fattr3 *fa);
 
@@ -144,7 +141,7 @@ nfs3_fh_to_xlator(struct nfs3_state *nfs3, struct nfs3_fh *fh);
         }                                                                      \
     } while (0)
 
-int
+static int
 acl3svc_submit_reply(rpcsvc_request_t *req, void *arg, acl3_serializer sfunc)
 {
     struct iovec outmsg = {
@@ -220,7 +217,7 @@ ret:
     return ret;
 }
 
-int
+static int
 acl3svc_null(rpcsvc_request_t *req)
 {
     struct iovec dummyvec = {
@@ -236,7 +233,7 @@ acl3svc_null(rpcsvc_request_t *req)
     return 0;
 }
 
-int
+static int
 acl3_getacl_reply(rpcsvc_request_t *req, getaclreply *reply)
 {
     acl3svc_submit_reply(req, (void *)reply,
@@ -244,7 +241,7 @@ acl3_getacl_reply(rpcsvc_request_t *req, getaclreply *reply)
     return 0;
 }
 
-int
+static int
 acl3_setacl_reply(rpcsvc_request_t *req, setaclreply *reply)
 {
     acl3svc_submit_reply(req, (void *)reply,
@@ -256,7 +253,7 @@ acl3_setacl_reply(rpcsvc_request_t *req, setaclreply *reply)
  *
  * The POSIX_ACL_ACCESS_XATTR can be set on files and directories.
  */
-int
+static int
 acl3_getacl_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -320,7 +317,7 @@ err:
  * When done with POSIX_ACL_DEFAULT_XATTR, we also need to get and decode the
  * ACL that can be set in POSIX_ACL_DEFAULT_XATTR.
  */
-int
+static int
 acl3_default_getacl_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, dict_t *dict,
                         dict_t *xdata)
@@ -389,7 +386,7 @@ err:
     return 0;
 }
 
-int
+static int
 acl3_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -445,7 +442,7 @@ err:
     return 0;
 }
 
-int
+static int
 acl3_getacl_resume(void *carg)
 {
     int ret = -1;
@@ -477,7 +474,7 @@ acl3err:
     return ret;
 }
 
-int
+static int
 acl3svc_getacl(rpcsvc_request_t *req)
 {
     xlator_t *vol = NULL;
@@ -537,7 +534,7 @@ rpcerr:
     return ret;
 }
 
-int
+static int
 acl3_setacl_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -555,7 +552,7 @@ acl3_setacl_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 acl3_setacl_resume(void *carg)
 {
     int ret = -1;
@@ -602,7 +599,7 @@ acl3err:
     return ret;
 }
 
-int
+static int
 acl3svc_setacl(rpcsvc_request_t *req)
 {
     xlator_t *vol = NULL;

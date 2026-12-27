@@ -35,7 +35,7 @@
 #define glusterd_op_start_volume_args_get(dict, volname, flags)                \
     glusterd_op_stop_volume_args_get(dict, volname, flags)
 
-int
+static int
 __glusterd_handle_create_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -286,7 +286,7 @@ glusterd_handle_create_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_create_volume);
 }
 
-int
+static int
 __glusterd_handle_cli_start_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -363,7 +363,7 @@ glusterd_handle_cli_start_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_cli_start_volume);
 }
 
-int
+static int
 __glusterd_handle_cli_stop_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -456,7 +456,7 @@ glusterd_handle_cli_stop_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_cli_stop_volume);
 }
 
-int
+static int
 __glusterd_handle_cli_delete_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -654,7 +654,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_cli_heal_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -767,7 +767,7 @@ glusterd_handle_cli_heal_volume(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_cli_heal_volume);
 }
 
-int
+static int
 __glusterd_handle_cli_statedump_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -1153,7 +1153,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_op_statedump_volume_args_get(dict_t *dict, char **volname,
                                       char **options, int *option_cnt)
 {
@@ -2624,7 +2624,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_clearlocks_send_cmd(glusterd_volinfo_t *volinfo, char *cmd, char *path,
                              char *result, char *errstr, int err_len,
                              char *mntpt)
@@ -2650,7 +2650,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_clearlocks_rmdir_mount(glusterd_volinfo_t *volinfo, char *mntpt)
 {
     int ret = -1;
@@ -2666,7 +2666,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_clearlocks_unmount(glusterd_volinfo_t *volinfo, char *mntpt)
 {
     glusterd_conf_t *priv = NULL;
@@ -2696,7 +2696,7 @@ glusterd_clearlocks_unmount(glusterd_volinfo_t *volinfo, char *mntpt)
     return;
 }
 
-int
+static int
 glusterd_clearlocks_create_mount(glusterd_volinfo_t *volinfo, char **mntpt)
 {
     int ret = -1;
@@ -2719,7 +2719,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_clearlocks_mount(glusterd_volinfo_t *volinfo, char **xl_opts,
                           char *mntpt)
 {
@@ -2772,7 +2772,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_clearlocks_get_local_client_ports(glusterd_volinfo_t *volinfo,
                                            char **xl_opts)
 {

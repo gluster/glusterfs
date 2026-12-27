@@ -106,7 +106,7 @@ out:
  *
  * @return              _gf_true if LV is thin else _gf_false
  */
-gf_boolean_t
+static gf_boolean_t
 glusterd_lvm_probe(char *brick_path)
 {
     int ret = -1;
@@ -198,7 +198,7 @@ out:
    This function takes care of building the path for the snap device.
 */
 
-char *
+static char *
 glusterd_lvm_snapshot_device(char *brick_path, char *snapname)
 {
     char snap[PATH_MAX] = "";
@@ -283,7 +283,7 @@ out:
    then call the glusterd_snap_create function to create the snap object
    for glusterd
 */
-int32_t
+static int32_t
 glusterd_lvm_snapshot_create_clone(glusterd_brickinfo_t *snap_brickinfo,
                                    int clone, char *snapname,
                                    char *snap_volume_id, char *clonename,
@@ -446,7 +446,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_lvm_snapshot_create(glusterd_brickinfo_t *snap_brickinfo,
                              char *snapname, char *snap_volume_id,
                              int32_t brick_num)
@@ -455,7 +455,7 @@ glusterd_lvm_snapshot_create(glusterd_brickinfo_t *snap_brickinfo,
         snap_brickinfo, 0, snapname, snap_volume_id, NULL, NULL, brick_num);
 }
 
-int32_t
+static int32_t
 glusterd_lvm_snapshot_clone(glusterd_brickinfo_t *snap_brickinfo,
                             char *snapname, char *snap_volume_id,
                             char *clonename, char *clone_volume_id,
@@ -634,7 +634,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_lvm_snapshot_remove(glusterd_brickinfo_t *snap_brickinfo,
                              char *snapname, char *snap_volume_id,
                              int32_t brick_num)
@@ -721,7 +721,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_lvm_snapshot_activate(glusterd_brickinfo_t *snap_brickinfo,
                                char *snapname, char *snap_volume_id,
                                int32_t brick_num)
@@ -851,7 +851,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_lvm_snapshot_deactivate(glusterd_brickinfo_t *snap_brickinfo,
                                  char *snapname, char *snap_volume_id,
                                  int32_t brick_num)
@@ -903,7 +903,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_lvm_snapshot_restore(glusterd_brickinfo_t *snap_brickinfo,
                               char *snapname, char *snap_volume_id,
                               int32_t brick_num,
@@ -928,7 +928,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_lvm_snap_clone_brick_path(char *snap_mount_dir,
                                    char *origin_brick_path, int clone,
                                    char *snap_clone_name,

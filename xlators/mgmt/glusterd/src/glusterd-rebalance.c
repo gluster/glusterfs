@@ -46,9 +46,6 @@
         }                                                                      \
     } while (0)
 
-int32_t
-glusterd_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
-                      void *myframe);
 static int
 glusterd_defrag_start_validate(glusterd_volinfo_t *volinfo, char *op_errstr,
                                size_t len, glusterd_op_t op)
@@ -84,7 +81,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 __glusterd_defrag_notify(struct rpc_clnt *rpc, void *mydata,
                          rpc_clnt_event_t event, void *data)
 {
@@ -172,7 +169,7 @@ __glusterd_defrag_notify(struct rpc_clnt *rpc, void *mydata,
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_defrag_notify(struct rpc_clnt *rpc, void *mydata,
                        rpc_clnt_event_t event, void *data)
 {
@@ -470,7 +467,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_defrag_volume(rpcsvc_request_t *req)
 {
     int32_t ret = -1;

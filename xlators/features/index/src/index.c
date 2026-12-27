@@ -1363,7 +1363,7 @@ index_fxattrop_wrapper(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 index_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
               gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1398,7 +1398,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 index_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1969,7 +1969,7 @@ done:
     return 0;
 }
 
-int32_t
+static int32_t
 index_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -2106,7 +2106,7 @@ index_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 index_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr_req)
 {
     inode_t *inode = NULL;
@@ -2161,7 +2161,7 @@ index_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 index_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     int ret = -1;
@@ -2179,7 +2179,7 @@ index_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 index_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
               dict_t *xdata)
 {
@@ -2196,7 +2196,7 @@ normal:
     return 0;
 }
 
-int32_t
+static int32_t
 index_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t off, dict_t *xdata)
 {
@@ -2218,7 +2218,7 @@ out:
     return 0;
 }
 
-int
+static int
 index_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
              dict_t *xdata)
 {
@@ -2240,7 +2240,7 @@ out:
     return 0;
 }
 
-int
+static int
 index_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
             dict_t *xdata)
 {
@@ -2360,7 +2360,7 @@ index_priv_dump(xlator_t *this)
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2370,7 +2370,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int i = 0;
@@ -2535,7 +2535,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     index_priv_t *priv = NULL;
@@ -2570,7 +2570,7 @@ out:
     return;
 }
 
-int
+static int
 index_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t tmp_cache = 0;
@@ -2580,7 +2580,7 @@ index_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int32_t
+static int32_t
 index_releasedir(xlator_t *this, fd_t *fd)
 {
     index_fd_ctx_t *fctx = NULL;
@@ -2602,7 +2602,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 index_release(xlator_t *this, fd_t *fd)
 {
     index_fd_ctx_t *fctx = NULL;
@@ -2615,7 +2615,7 @@ index_release(xlator_t *this, fd_t *fd)
     return 0;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     int ret = 0;

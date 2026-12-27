@@ -262,7 +262,7 @@ nfs_add_initer(struct list_head *list, nfs_version_initer_t init,
     return 0;
 }
 
-int
+static int
 nfs_deinit_versions(struct list_head *versions, xlator_t *this)
 {
     struct nfs_initer_list *version = NULL;
@@ -291,7 +291,7 @@ nfs_deinit_versions(struct list_head *versions, xlator_t *this)
     return 0;
 }
 
-int
+static int
 nfs_init_versions(struct nfs_state *nfs, xlator_t *this)
 {
     struct nfs_initer_list *version = NULL;
@@ -357,7 +357,7 @@ err:
     return ret;
 }
 
-int
+static int
 nfs_add_all_initiators(struct nfs_state *nfs)
 {
     int ret = 0;
@@ -431,7 +431,7 @@ unlock:
     return started;
 }
 
-int
+static int
 nfs_subvolume_set_started(struct nfs_state *nfs, xlator_t *xl)
 {
     int x = 0;
@@ -464,7 +464,7 @@ unlock:
     return 0;
 }
 
-int32_t
+static int32_t
 nfs_start_subvol_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                             int32_t op_ret, int32_t op_errno, inode_t *inode,
                             struct iatt *buf, dict_t *xattr,
@@ -482,7 +482,7 @@ err:
     return 0;
 }
 
-int
+static int
 nfs_startup_subvolume(xlator_t *nfsx, xlator_t *xl)
 {
     int ret = -1;
@@ -552,7 +552,7 @@ err:
     return ret;
 }
 
-int
+static int
 nfs_init_subvolume(struct nfs_state *nfs, xlator_t *xl)
 {
     unsigned int lrusize = 0;
@@ -573,7 +573,7 @@ err:
     return ret;
 }
 
-int
+static int
 nfs_init_subvolumes(struct nfs_state *nfs, xlator_list_t *cl)
 {
     int ret = -1;
@@ -630,7 +630,7 @@ nfs_user_root_create(nfs_user_t *newnfu)
     return 0;
 }
 
-int
+static int
 nfs_user_create(nfs_user_t *newnfu, uid_t uid, gid_t gid,
                 rpc_transport_t *trans, gid_t *auxgids, int auxcount)
 {
@@ -697,7 +697,7 @@ nfs_request_primary_user_init(nfs_user_t *nfu, rpcsvc_request_t *req, uid_t uid,
     return;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -716,7 +716,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-struct nfs_state *
+static struct nfs_state *
 nfs_init_state(xlator_t *this)
 {
     struct nfs_state *nfs = NULL;
@@ -1135,7 +1135,7 @@ free_rpcsvc:
     return nfs;
 }
 
-int
+static int
 nfs_drc_init(xlator_t *this)
 {
     int ret = -1;
@@ -1345,7 +1345,7 @@ out:
 /*
  * reconfigure() for NFS server xlator.
  */
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int ret = 0;
@@ -1436,7 +1436,7 @@ reconfigure(xlator_t *this, dict_t *options)
  *       0 (SUCCESS) if all protocol specific inits PASS.
  *      -1 (FAILURE) if any of them FAILS.
  */
-int
+static int
 init(xlator_t *this)
 {
     struct nfs_state *nfs = NULL;
@@ -1498,7 +1498,7 @@ init(xlator_t *this)
     return (0); /* SUCCESS */
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     xlator_t *subvol = NULL;
@@ -1527,7 +1527,7 @@ notify(xlator_t *this, int32_t event, void *data, ...)
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     struct nfs_state *nfs = NULL;
@@ -1540,7 +1540,7 @@ fini(xlator_t *this)
     return;
 }
 
-int32_t
+static int32_t
 nfs_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t ctx = 0;
@@ -1555,7 +1555,7 @@ nfs_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-gf_boolean_t
+static gf_boolean_t
 _nfs_export_is_for_vol(char *exname, char *volname)
 {
     gf_boolean_t ret = _gf_false;
@@ -1571,7 +1571,7 @@ _nfs_export_is_for_vol(char *exname, char *volname)
     return ret;
 }
 
-int
+static int
 nfs_priv_to_dict(xlator_t *this, dict_t *dict, char *brickname)
 {
     int ret = -1;
@@ -1644,7 +1644,7 @@ out:
 extern int32_t
 nlm_priv(xlator_t *this);
 
-int32_t
+static int32_t
 nfs_priv(xlator_t *this)
 {
     int32_t ret = -1;
@@ -1689,7 +1689,7 @@ nfs_start_rpc_poller(struct nfs_state *state)
            "svc_run returned");
 }
 
-int32_t
+static int32_t
 nfs_itable_dump(xlator_t *this)
 {
     if (!this)

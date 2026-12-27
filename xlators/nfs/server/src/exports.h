@@ -40,10 +40,6 @@
  */
 struct mount3_state;
 
-extern struct mnt3_export *
-mnt3_mntpath_to_export(struct mount3_state *ms, const char *dirpath,
-                       gf_boolean_t export_parsing_match);
-
 struct export_options {
     gf_boolean_t rw;     /* Read-write option */
     gf_boolean_t nosuid; /* nosuid option */

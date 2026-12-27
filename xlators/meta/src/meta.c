@@ -48,7 +48,7 @@ meta_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 meta_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
              dict_t *xdata)
 {
@@ -57,7 +57,7 @@ meta_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int
+static int
 meta_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags, fd_t *fd,
           dict_t *xdata)
 {
@@ -66,7 +66,7 @@ meta_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags, fd_t *fd,
     return 0;
 }
 
-int
+static int
 meta_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
            off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -75,7 +75,7 @@ meta_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 meta_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     META_FOP(fd->inode, flush, frame, this, fd, xdata);
@@ -83,7 +83,7 @@ meta_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 meta_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     META_FOP(loc->inode, stat, frame, this, loc, xdata);
@@ -91,7 +91,7 @@ meta_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 meta_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     META_FOP(fd->inode, fstat, frame, this, fd, xdata);
@@ -99,7 +99,7 @@ meta_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 meta_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
              off_t offset, dict_t *xdata)
 {
@@ -108,7 +108,7 @@ meta_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 meta_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t offset, dict_t *xdata)
 {
@@ -117,7 +117,7 @@ meta_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 meta_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
               dict_t *xdata)
 {
@@ -126,7 +126,7 @@ meta_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int
+static int
 meta_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *iov,
             int count, off_t offset, uint32_t flags, struct iobref *iobref,
             dict_t *xdata)
@@ -136,7 +136,7 @@ meta_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *iov,
     return 0;
 }
 
-int
+static int
 meta_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
               dict_t *xdata)
 {
@@ -145,7 +145,7 @@ meta_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int
+static int
 meta_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                dict_t *xdata)
 {
@@ -154,7 +154,7 @@ meta_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 meta_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
            dict_t *xdata)
 {
@@ -163,7 +163,7 @@ meta_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 meta_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
               dict_t *xdata)
 {
@@ -172,25 +172,25 @@ meta_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int
+static int
 meta_forget(xlator_t *this, inode_t *inode)
 {
     return 0;
 }
 
-int
+static int
 meta_release(xlator_t *this, fd_t *fd)
 {
     return meta_fd_release(fd, this);
 }
 
-int
+static int
 meta_releasedir(xlator_t *this, fd_t *fd)
 {
     return meta_fd_release(fd, this);
 }
 
-int
+static int
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -208,7 +208,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     meta_priv_t *priv = NULL;
@@ -230,7 +230,7 @@ err:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     GF_FREE(this->private);

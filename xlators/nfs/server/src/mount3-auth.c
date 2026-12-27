@@ -476,7 +476,7 @@ out:
  * @nfile : The netgroups file to set
  *
  */
-void
+static void
 _mnt3_auth_setup_search_params(struct ng_auth_search *params, const char *host,
                                const char *dir,
                                const struct netgroups_file *nfile,
@@ -571,7 +571,7 @@ out:
  * @return -EROFS if it does not have rw access, 0 otherwise
  *
  */
-int
+static int
 check_rw_access(struct export_item *item)
 {
     struct export_options *opts = NULL;

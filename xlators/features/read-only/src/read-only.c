@@ -11,7 +11,7 @@
 #include "read-only-mem-types.h"
 #include "read-only.h"
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -25,7 +25,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int ret = -1;
@@ -54,7 +54,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     read_only_priv_t *priv = NULL;
@@ -72,7 +72,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     read_only_priv_t *priv = NULL;

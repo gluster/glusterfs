@@ -1254,7 +1254,7 @@ br_scrubber_scrub_entry(xlator_t *this, struct br_fsscan_entry *fsentry)
     pthread_cleanup_pop(1);
 }
 
-void *
+static void *
 br_scrubber_proc(void *arg)
 {
     xlator_t *this = NULL;
@@ -1797,7 +1797,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 br_collect_bad_objects_from_children(xlator_t *this, dict_t *dict)
 {
     int32_t ret = -1;
@@ -1909,7 +1909,7 @@ out:
  * This function is executed in a separate thread. This is scrubber monitor
  * thread that takes care of state machine.
  */
-void *
+static void *
 br_monitor_thread(void *arg)
 {
     int32_t ret = 0;
@@ -1976,7 +1976,7 @@ br_set_scrub_state(struct br_monitor *scrub_monitor, br_scrub_state_t state)
     UNLOCK(&scrub_monitor->lock);
 }
 
-int32_t
+static int32_t
 br_scrubber_monitor_init(xlator_t *this, br_private_t *priv)
 {
     struct br_monitor *scrub_monitor = NULL;

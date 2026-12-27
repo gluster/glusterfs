@@ -75,14 +75,6 @@ int
 glusterd_hooks_spawn_worker(xlator_t *this);
 
 int
-glusterd_hooks_stub_init(glusterd_hooks_stub_t **stub, char *scriptdir,
-                         glusterd_op_t op, dict_t *op_ctx);
-void
-glusterd_hooks_stub_cleanup(glusterd_hooks_stub_t *stub);
-
-int
 glusterd_hooks_post_stub_enqueue(char *scriptdir, glusterd_op_t op,
                                  dict_t *op_ctx);
-int
-glusterd_hooks_priv_init(glusterd_hooks_private_t **new);
 #endif

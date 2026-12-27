@@ -15,10 +15,17 @@
 #include "posix-acl-mem-types.h"
 #include "posix-acl-messages.h"
 
+static struct posix_acl_ctx *
+posix_acl_ctx_get(inode_t *inode, xlator_t *this);
+
+static int
+posix_acl_get(inode_t *inode, xlator_t *this, struct posix_acl **acl_access_p,
+              struct posix_acl **acl_default_p);
+
 #define UINT64(ptr) ((uint64_t)((long)(ptr)))
 #define PTR(num) ((void *)((long)(num)))
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -65,13 +72,13 @@ allowed_xattr(const char *key)
     return 0;
 }
 
-int
+static int
 frame_is_user(call_frame_t *frame, uid_t uid)
 {
     return (frame->root->uid == uid);
 }
 
-int
+static int
 frame_is_super_user(call_frame_t *frame)
 {
     int ret;
@@ -83,7 +90,7 @@ frame_is_super_user(call_frame_t *frame)
     return ret;
 }
 
-int
+static int
 frame_in_group(call_frame_t *frame, gid_t gid)
 {
     int i = 0;
@@ -97,7 +104,7 @@ frame_in_group(call_frame_t *frame, gid_t gid)
     return 0;
 }
 
-mode_t
+static mode_t
 posix_acl_access_set_mode(struct posix_acl *acl, struct posix_acl_ctx *ctx)
 {
     struct posix_ace *ace = NULL;
@@ -372,7 +379,7 @@ out:
     return verdict;
 }
 
-struct posix_acl_ctx *
+static struct posix_acl_ctx *
 __posix_acl_ctx_get(inode_t *inode, xlator_t *this, gf_boolean_t create)
 {
     struct posix_acl_ctx *ctx = NULL;
@@ -399,7 +406,7 @@ __posix_acl_ctx_get(inode_t *inode, xlator_t *this, gf_boolean_t create)
     return ctx;
 }
 
-struct posix_acl_ctx *
+static struct posix_acl_ctx *
 posix_acl_ctx_new(inode_t *inode, xlator_t *this)
 {
     struct posix_acl_ctx *ctx = NULL;
@@ -423,7 +430,7 @@ posix_acl_ctx_new(inode_t *inode, xlator_t *this)
     return ctx;
 }
 
-struct posix_acl_ctx *
+static struct posix_acl_ctx *
 posix_acl_ctx_get(inode_t *inode, xlator_t *this)
 {
     struct posix_acl_ctx *ctx = NULL;
@@ -447,7 +454,7 @@ posix_acl_ctx_get(inode_t *inode, xlator_t *this)
     return ctx;
 }
 
-int
+static int
 __posix_acl_set_specific(inode_t *inode, xlator_t *this, gf_boolean_t is_access,
                          struct posix_acl *acl)
 {
@@ -468,7 +475,7 @@ out:
     return ret;
 }
 
-int
+static int
 __posix_acl_set(inode_t *inode, xlator_t *this, struct posix_acl *acl_access,
                 struct posix_acl *acl_default)
 {
@@ -486,7 +493,7 @@ out:
     return ret;
 }
 
-int
+static int
 __posix_acl_get(inode_t *inode, xlator_t *this, struct posix_acl **acl_access_p,
                 struct posix_acl **acl_default_p)
 {
@@ -548,7 +555,7 @@ posix_acl_ref(xlator_t *this, struct posix_acl *acl)
     return acl;
 }
 
-struct posix_acl *
+static struct posix_acl *
 posix_acl_dup(xlator_t *this, struct posix_acl *acl)
 {
     struct posix_acl *dup = NULL;
@@ -582,7 +589,7 @@ posix_acl_unref(xlator_t *this, struct posix_acl *acl)
         posix_acl_destroy(this, acl);
 }
 
-int
+static int
 posix_acl_set_specific(inode_t *inode, xlator_t *this, struct posix_acl *acl,
                        gf_boolean_t is_access)
 {
@@ -612,7 +619,7 @@ posix_acl_set_specific(inode_t *inode, xlator_t *this, struct posix_acl *acl,
     return ret;
 }
 
-int
+static int
 posix_acl_set(inode_t *inode, xlator_t *this, struct posix_acl *acl_access,
               struct posix_acl *acl_default)
 {
@@ -646,7 +653,7 @@ posix_acl_set(inode_t *inode, xlator_t *this, struct posix_acl *acl_access,
     return ret;
 }
 
-int
+static int
 posix_acl_get(inode_t *inode, xlator_t *this, struct posix_acl **acl_access_p,
               struct posix_acl **acl_default_p)
 {
@@ -680,7 +687,7 @@ unlock:
     return ret;
 }
 
-mode_t
+static mode_t
 posix_acl_inherit_mode(struct posix_acl *acl, mode_t modein)
 {
     struct posix_ace *ace = NULL;
@@ -730,7 +737,7 @@ posix_acl_inherit_mode(struct posix_acl *acl, mode_t modein)
     return newmode;
 }
 
-mode_t
+static mode_t
 posix_acl_inherit(xlator_t *this, loc_t *loc, dict_t *params, mode_t mode,
                   int32_t umask, int is_dir)
 {
@@ -837,7 +844,7 @@ out:
     return retmode;
 }
 
-mode_t
+static mode_t
 posix_acl_inherit_dir(xlator_t *this, loc_t *loc, dict_t *params, mode_t mode,
                       int32_t umask)
 {
@@ -848,7 +855,7 @@ posix_acl_inherit_dir(xlator_t *this, loc_t *loc, dict_t *params, mode_t mode,
     return retmode;
 }
 
-mode_t
+static mode_t
 posix_acl_inherit_file(xlator_t *this, loc_t *loc, dict_t *params, mode_t mode,
                        int32_t umask)
 {
@@ -859,7 +866,7 @@ posix_acl_inherit_file(xlator_t *this, loc_t *loc, dict_t *params, mode_t mode,
     return retmode;
 }
 
-int
+static int
 posix_acl_ctx_update(inode_t *inode, xlator_t *this, struct iatt *buf,
                      glusterfs_fop_t fop)
 {
@@ -935,7 +942,7 @@ out:
     return ret;
 }
 
-int
+static int
 posix_acl_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int op_ret, int op_errno, inode_t *inode, struct iatt *buf,
                      dict_t *xattr, struct iatt *postparent)
@@ -1013,7 +1020,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr)
 {
     int ret = 0;
@@ -1055,7 +1062,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int mask,
                  dict_t *xdata)
 {
@@ -1116,7 +1123,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t off,
                    dict_t *xdata)
 {
@@ -1144,7 +1151,7 @@ green:
     return 0;
 }
 
-int
+static int
 posix_acl_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                fd_t *fd, dict_t *xdata)
 {
@@ -1250,7 +1257,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
                   dict_t *xdata)
 {
@@ -1267,7 +1274,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int op_ret, int op_errno, inode_t *inode, struct iatt *buf,
                     struct iatt *preparent, struct iatt *postparent,
@@ -1284,7 +1291,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                 mode_t umask, dict_t *xdata)
 {
@@ -1306,7 +1313,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int op_ret, int op_errno, inode_t *inode, struct iatt *buf,
                     struct iatt *preparent, struct iatt *postparent,
@@ -1323,7 +1330,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                 dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -1346,7 +1353,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int op_ret, int op_errno, fd_t *fd, inode_t *inode,
                      struct iatt *buf, struct iatt *preparent,
@@ -1363,7 +1370,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                  mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -1387,7 +1394,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int op_ret, int op_errno, inode_t *inode,
                       struct iatt *buf, struct iatt *preparent,
@@ -1404,7 +1411,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
                   loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -1422,7 +1429,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
                  dict_t *xdata)
 {
@@ -1442,7 +1449,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                 dict_t *xdata)
 {
@@ -1462,7 +1469,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_rename(call_frame_t *frame, xlator_t *this, loc_t *old, loc_t *new,
                  dict_t *xdata)
 {
@@ -1489,7 +1496,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_link(call_frame_t *frame, xlator_t *this, loc_t *old, loc_t *new,
                dict_t *xdata)
 {
@@ -1522,7 +1529,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                   off_t offset, dict_t *xdata)
 {
@@ -1540,7 +1547,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int op_ret, int op_errno, gf_dirent_t *entries,
                        dict_t *xdata)
@@ -1616,7 +1623,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                    off_t offset, dict_t *dict)
 {
@@ -1655,7 +1662,7 @@ red:
     return 0;
 }
 
-int
+static int
 setattr_scrutiny(call_frame_t *frame, inode_t *inode, struct iatt *buf,
                  int valid)
 {
@@ -1714,7 +1721,7 @@ setattr_scrutiny(call_frame_t *frame, inode_t *inode, struct iatt *buf,
     return 0;
 }
 
-int
+static int
 posix_acl_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int op_ret, int op_errno, struct iatt *prebuf,
                       struct iatt *postbuf, dict_t *xdata)
@@ -1735,7 +1742,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 posix_acl_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   struct iatt *buf, int valid, dict_t *xdata)
 {
@@ -1757,7 +1764,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int op_ret, int op_errno, struct iatt *prebuf,
                        struct iatt *postbuf, dict_t *xdata)
@@ -1800,7 +1807,7 @@ red:
     return 0;
 }
 
-int
+static int
 setxattr_scrutiny(call_frame_t *frame, inode_t *inode, dict_t *xattr)
 {
     struct posix_acl_ctx *ctx = NULL;
@@ -1828,7 +1835,7 @@ setxattr_scrutiny(call_frame_t *frame, inode_t *inode, dict_t *xattr)
     return 0;
 }
 
-struct posix_acl *
+static struct posix_acl *
 posix_acl_xattr_update(xlator_t *this, inode_t *inode, dict_t *xattr,
                        char *name, struct posix_acl *old)
 {
@@ -1846,7 +1853,7 @@ posix_acl_xattr_update(xlator_t *this, inode_t *inode, dict_t *xattr,
     return acl;
 }
 
-int
+static int
 posix_acl_setxattr_update(xlator_t *this, inode_t *inode, dict_t *xattr)
 {
     struct posix_acl *acl_access = NULL;
@@ -1891,7 +1898,7 @@ posix_acl_setxattr_update(xlator_t *this, inode_t *inode, dict_t *xattr)
  * GF_POSIX_ACL_DEFAULT  which requires to update the context of
  * access-control translator
  */
-int
+static int
 handling_other_acl_related_xattr(xlator_t *this, inode_t *inode, dict_t *xattr)
 {
     struct posix_acl *acl = NULL;
@@ -1942,7 +1949,7 @@ out:
 
     return ret;
 }
-int
+static int
 posix_acl_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int op_ret, int op_errno, dict_t *xdata)
 {
@@ -1957,7 +1964,7 @@ posix_acl_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 posix_acl_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    dict_t *xattr, int flags, dict_t *xdata)
 {
@@ -2010,7 +2017,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    const char *name, dict_t *xdata)
 {
@@ -2054,7 +2061,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                       const char *name, dict_t *xdata)
 {
@@ -2091,7 +2098,7 @@ red:
     return 0;
 }
 
-int
+static int
 posix_acl_forget(xlator_t *this, inode_t *inode)
 {
     struct posix_acl_ctx *ctx = NULL;
@@ -2111,7 +2118,7 @@ out:
     return 0;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     struct posix_acl_conf *conf = NULL;
@@ -2125,7 +2132,7 @@ err:
     return -1;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     struct posix_acl_conf *conf = NULL;
@@ -2160,7 +2167,7 @@ err:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     struct posix_acl_conf *conf = NULL;

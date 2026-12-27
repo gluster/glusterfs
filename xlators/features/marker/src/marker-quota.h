@@ -126,9 +126,6 @@ int
 mq_initiate_quota_txn(xlator_t *, loc_t *, struct iatt *);
 
 int
-mq_initiate_quota_blocking_txn(xlator_t *, loc_t *, struct iatt *);
-
-int
 mq_create_xattrs_txn(xlator_t *this, loc_t *loc, struct iatt *buf);
 
 int32_t

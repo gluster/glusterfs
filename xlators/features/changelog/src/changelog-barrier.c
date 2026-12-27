@@ -28,7 +28,7 @@ __chlog_barrier_enqueue(xlator_t *this, call_stub_t *stub)
 }
 
 /* Dequeue a stub */
-call_stub_t *
+static call_stub_t *
 __chlog_barrier_dequeue(xlator_t *this, struct list_head *queue)
 {
     call_stub_t *stub = NULL;
@@ -65,7 +65,7 @@ chlog_barrier_dequeue_all(xlator_t *this, struct list_head *queue)
 }
 
 /* Function called on changelog barrier timeout */
-void
+static void
 chlog_barrier_timeout(void *data)
 {
     xlator_t *this = NULL;

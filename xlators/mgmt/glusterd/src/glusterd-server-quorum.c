@@ -15,6 +15,9 @@
 #include "glusterd-syncop.h"
 #include "glusterd-op-sm.h"
 
+static gf_boolean_t
+glusterd_is_volume_in_server_quorum(glusterd_volinfo_t *volinfo);
+
 #define CEILING_POS(X) (((X) - (int)(X)) > 0 ? (int)((X) + 1) : (int)(X))
 
 static gf_boolean_t
@@ -40,7 +43,7 @@ glusterd_is_get_op(xlator_t *this, glusterd_op_t op, dict_t *dict)
     return _gf_false;
 }
 
-gf_boolean_t
+static gf_boolean_t
 glusterd_is_quorum_validation_required(xlator_t *this, glusterd_op_t op,
                                        dict_t *dict)
 {
@@ -243,7 +246,7 @@ glusterd_get_quorum_cluster_counts(xlator_t *this, int *active_count,
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 glusterd_is_volume_in_server_quorum(glusterd_volinfo_t *volinfo)
 {
     gf_boolean_t res = _gf_false;
@@ -304,7 +307,7 @@ out:
     return in;
 }
 
-void
+static void
 glusterd_do_volume_quorum_action(xlator_t *this, glusterd_volinfo_t *volinfo,
                                  gf_boolean_t meets_quorum)
 {

@@ -66,7 +66,7 @@ static char *gsync_reserved_opts[] = {
 static char *gsync_no_restart_opts[] = {"checkpoint", "log_rsync_performance",
                                         "log-rsync-performance", NULL};
 
-void
+static void
 set_gsyncd_inet6_arg(runner_t *runner)
 {
     char *af;
@@ -77,7 +77,7 @@ set_gsyncd_inet6_arg(runner_t *runner)
         runner_argprintf(runner, "--%s", af);
 }
 
-int
+static int
 __glusterd_handle_sys_exec(rpcsvc_request_t *req)
 {
     int32_t ret = 0;
@@ -158,7 +158,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_copy_file(rpcsvc_request_t *req)
 {
     int32_t ret = 0;
@@ -236,7 +236,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_gsync_set(rpcsvc_request_t *req)
 {
     int32_t ret = 0;
@@ -2044,7 +2044,7 @@ out:
  *     -1: On error.
  */
 
-int
+static int
 _get_secondary_status(dict_t *dict, char *key, data_t *value, void *data)
 {
     gsync_status_param_t *param = NULL;
@@ -2887,7 +2887,7 @@ out:
 }
 
 /** @secondary_ip remains unmodified */
-int
+static int
 glusterd_geo_rep_parse_secondary(char *secondary_url, char **hostname,
                                  char **op_errstr)
 {
@@ -4152,7 +4152,7 @@ out:
  *     -1 : error
  */
 
-int
+static int
 glusterd_gsync_op_already_set(char *primary, char *secondary, char *conf_path,
                               char *op_name, char *op_value)
 {
@@ -4472,7 +4472,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_fetch_values_from_config(char *primary, char *secondary,
                                   char *confpath, dict_t *confd,
                                   char **statefile,
@@ -4534,7 +4534,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_read_status_file(glusterd_volinfo_t *volinfo, char *secondary,
                           char *conf_path, dict_t *dict, char *node)
 {

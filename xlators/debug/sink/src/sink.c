@@ -10,13 +10,13 @@
 
 #include <glusterfs/defaults.h>
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     return;
@@ -25,7 +25,7 @@ fini(xlator_t *this)
 /*
  * notify - when parent sends PARENT_UP, send CHILD_UP event from here
  */
-int32_t
+static int32_t
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     switch (event) {

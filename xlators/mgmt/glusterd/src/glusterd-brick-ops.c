@@ -26,7 +26,7 @@
    where to add it in the current volume. 'count' tells us already
    how many of the given bricks are added. other argument are self-
    descriptive. */
-int
+static int
 add_brick_at_right_order(glusterd_brickinfo_t *brickinfo,
                          glusterd_volinfo_t *volinfo, int count,
                          int32_t replica_cnt)
@@ -225,7 +225,7 @@ out:
 }
 
 /* Handler functions */
-int
+static int
 __glusterd_handle_add_brick(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -572,7 +572,7 @@ out:
     return ret;
 }
 
-int
+static int
 __glusterd_handle_remove_brick(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -938,7 +938,7 @@ out:
 
 /* op-sm */
 
-int
+static int
 glusterd_op_perform_add_bricks(glusterd_volinfo_t *volinfo, int32_t count,
                                char *bricks, dict_t *dict)
 {
@@ -1531,7 +1531,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_remove_brick_validate_bricks(gf1_op_commands cmd, int32_t brick_count,
                                       dict_t *dict, glusterd_volinfo_t *volinfo,
                                       char **errstr,

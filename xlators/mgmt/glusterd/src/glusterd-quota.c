@@ -97,7 +97,7 @@ const char *gd_quota_op_list[GF_QUOTA_OPTION_TYPE_MAX + 1] = {
     [GF_QUOTA_OPTION_TYPE_UPGRADE] = "upgrade",
     [GF_QUOTA_OPTION_TYPE_MAX] = NULL};
 
-gf_boolean_t
+static gf_boolean_t
 glusterd_is_quota_supported(int32_t type, char **op_errstr)
 {
     xlator_t *this = THIS;
@@ -138,7 +138,7 @@ out:
     return supported;
 }
 
-int
+static int
 __glusterd_handle_quota(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -231,7 +231,7 @@ glusterd_handle_quota(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, __glusterd_handle_quota);
 }
 
-int32_t
+static int32_t
 glusterd_check_if_quota_trans_enabled(glusterd_volinfo_t *volinfo)
 {
     int32_t ret = 0;
@@ -254,7 +254,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 _glusterd_quota_initiate_fs_crawl(glusterd_conf_t *priv,
                                   glusterd_volinfo_t *volinfo,
                                   glusterd_brickinfo_t *brick, int type,
@@ -504,7 +504,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_stop_all_quota_crawl_service(glusterd_conf_t *priv,
                                       glusterd_volinfo_t *volinfo, int type)
 {
@@ -543,7 +543,7 @@ glusterd_stop_all_quota_crawl_service(glusterd_conf_t *priv,
     sys_closedir(dir);
 }
 
-int32_t
+static int32_t
 glusterd_quota_initiate_fs_crawl(glusterd_conf_t *priv,
                                  glusterd_volinfo_t *volinfo, int type)
 {
@@ -605,7 +605,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_quota_get_default_soft_limit(glusterd_volinfo_t *volinfo,
                                       dict_t *rsp_dict)
 {
@@ -642,7 +642,7 @@ glusterd_is_volume_inode_quota_enabled(glusterd_volinfo_t *volinfo)
     return (glusterd_volinfo_get_boolean(volinfo, VKEY_FEATURES_INODE_QUOTA));
 }
 
-int32_t
+static int32_t
 glusterd_inode_quota_enable(glusterd_volinfo_t *volinfo, char **op_errstr,
                             gf_boolean_t *crawl)
 {
@@ -699,7 +699,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_quota_enable(glusterd_volinfo_t *volinfo, char **op_errstr,
                       gf_boolean_t *crawl)
 {
@@ -764,7 +764,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_quota_disable(glusterd_volinfo_t *volinfo, char **op_errstr,
                        gf_boolean_t *crawl)
 {
@@ -1023,7 +1023,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_store_quota_conf_upgrade(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -1344,7 +1344,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_quota_limit_usage(glusterd_volinfo_t *volinfo, dict_t *dict,
                            int opcode, char **op_errstr)
 {
@@ -1479,7 +1479,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_quota_remove_limits(glusterd_volinfo_t *volinfo, dict_t *dict,
                              int opcode, char **op_errstr, int type)
 {
@@ -1538,7 +1538,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_set_quota_option(glusterd_volinfo_t *volinfo, dict_t *dict, char *key,
                           char **op_errstr)
 {

@@ -13,6 +13,28 @@
 #include "quota-messages.h"
 #include <glusterfs/events.h>
 
+static int
+quota_build_ancestry(inode_t *inode, quota_ancestry_built_t ancestry_cbk,
+                     void *data);
+
+static int32_t
+quota_check_limit(call_frame_t *frame, inode_t *inode, xlator_t *this);
+
+static inode_t *
+do_quota_check_limit(call_frame_t *frame, inode_t *inode, xlator_t *this,
+                     quota_dentry_t *dentry, gf_boolean_t force);
+
+static int
+quota_fill_inodectx(xlator_t *this, inode_t *inode, dict_t *dict, loc_t *loc,
+                    struct iatt *buf, int32_t *op_errno);
+
+static void
+quota_get_limit_dir(call_frame_t *frame, inode_t *cur_inode, xlator_t *this);
+
+static void
+quota_log_usage(xlator_t *this, quota_inode_ctx_t *ctx, inode_t *inode,
+                int64_t delta);
+
 struct volume_options options[];
 
 static int32_t
@@ -70,7 +92,7 @@ quota_inode_ctx_get(inode_t *inode, xlator_t *this, quota_inode_ctx_t **ctx,
     return ret;
 }
 
-int
+static int
 quota_loc_fill(loc_t *loc, inode_t *inode, inode_t *parent, char *path)
 {
     int ret = -1;
@@ -101,7 +123,7 @@ quota_loc_fill(loc_t *loc, inode_t *inode, inode_t *parent, char *path)
     return ret;
 }
 
-int
+static int
 quota_inode_loc_fill(inode_t *inode, loc_t *loc)
 {
     char *resolvedpath = NULL;
@@ -154,7 +176,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 quota_local_cleanup(quota_local_t *local)
 {
     if (local == NULL) {
@@ -199,7 +221,7 @@ out:
     return local;
 }
 
-quota_dentry_t *
+static quota_dentry_t *
 __quota_dentry_new(quota_inode_ctx_t *ctx, char *name, uuid_t par)
 {
     quota_dentry_t *dentry = NULL;
@@ -225,7 +247,7 @@ err:
     return dentry;
 }
 
-void
+static void
 __quota_dentry_free(quota_dentry_t *dentry)
 {
     if (dentry == NULL) {
@@ -240,7 +262,7 @@ out:
     return;
 }
 
-void
+static void
 __quota_dentry_del(quota_inode_ctx_t *ctx, const char *name, uuid_t par)
 {
     quota_dentry_t *dentry = NULL;
@@ -256,7 +278,7 @@ __quota_dentry_del(quota_inode_ctx_t *ctx, const char *name, uuid_t par)
     }
 }
 
-void
+static void
 quota_dentry_del(quota_inode_ctx_t *ctx, const char *name, uuid_t par)
 {
     LOCK(&ctx->lock);
@@ -291,7 +313,7 @@ quota_inode_parent(inode_t *inode, uuid_t pargfid, const char *name)
     return parent;
 }
 
-int32_t
+static int32_t
 quota_inode_depth(inode_t *inode)
 {
     int depth = 0;
@@ -311,7 +333,7 @@ quota_inode_depth(inode_t *inode)
     return depth;
 }
 
-int32_t
+static int32_t
 quota_find_common_ancestor(inode_t *inode1, inode_t *inode2,
                            uuid_t *common_ancestor)
 {
@@ -362,7 +384,7 @@ out:
     return ret;
 }
 
-void
+static void
 check_ancestory_continue(struct list_head *parents, inode_t *inode,
                          int32_t op_ret, int32_t op_errno, void *data)
 {
@@ -398,7 +420,7 @@ check_ancestory_continue(struct list_head *parents, inode_t *inode,
         local->fop_continue_cbk(frame);
 }
 
-void
+static void
 check_ancestory(call_frame_t *frame, inode_t *inode)
 {
     inode_t *cur_inode = NULL;
@@ -424,7 +446,7 @@ check_ancestory(call_frame_t *frame, inode_t *inode)
     }
 }
 
-void
+static void
 check_ancestory_2_cbk(struct list_head *parents, inode_t *inode, int32_t op_ret,
                       int32_t op_errno, void *data)
 {
@@ -453,7 +475,7 @@ out:
     inode_unref(this_inode);
 }
 
-void
+static void
 check_ancestory_2(xlator_t *this, quota_local_t *local, inode_t *inode)
 {
     inode_t *cur_inode = NULL;
@@ -574,7 +596,7 @@ out:
     return;
 }
 
-int32_t
+static int32_t
 quota_validate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, dict_t *xdata, struct iatt *postparent)
@@ -713,7 +735,7 @@ out:
     return (ret == -1) ? -1 : count;
 }
 
-int32_t
+static int32_t
 quota_build_ancestry_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                          dict_t *xdata)
@@ -857,7 +879,7 @@ cleanup:
     return 0;
 }
 
-int
+static int
 quota_build_ancestry(inode_t *inode, quota_ancestry_built_t ancestry_cbk,
                      void *data)
 {
@@ -945,7 +967,7 @@ err:
     return 0;
 }
 
-int
+static int
 quota_validate(call_frame_t *frame, inode_t *inode, xlator_t *this,
                fop_lookup_cbk_t cbk_fn)
 {
@@ -1012,7 +1034,7 @@ err:
     return ret;
 }
 
-void
+static void
 quota_check_limit_continuation(struct list_head *parents, inode_t *inode,
                                int32_t op_ret, int32_t op_errno, void *data)
 {
@@ -1081,7 +1103,7 @@ out:
     return;
 }
 
-int32_t
+static int32_t
 quota_check_object_limit(call_frame_t *frame, quota_inode_ctx_t *ctx,
                          quota_priv_t *priv, inode_t *_inode, xlator_t *this,
                          int32_t *op_errno, int just_validated,
@@ -1147,7 +1169,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 quota_check_size_limit(call_frame_t *frame, quota_inode_ctx_t *ctx,
                        quota_priv_t *priv, inode_t *_inode, xlator_t *this,
                        int32_t *op_errno, int just_validated, int64_t delta,
@@ -1225,7 +1247,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 quota_check_limit(call_frame_t *frame, inode_t *inode, xlator_t *this)
 {
     int32_t ret = -1, op_errno = EINVAL;
@@ -1367,7 +1389,7 @@ err:
     return 0;
 }
 
-inode_t *
+static inode_t *
 do_quota_check_limit(call_frame_t *frame, inode_t *inode, xlator_t *this,
                      quota_dentry_t *dentry, gf_boolean_t force)
 {
@@ -1474,7 +1496,7 @@ out:
     return 0;
 }
 
-int
+static int
 quota_fill_inodectx(xlator_t *this, inode_t *inode, dict_t *dict, loc_t *loc,
                     struct iatt *buf, int32_t *op_errno)
 {
@@ -1565,7 +1587,7 @@ out:
 /*
  * return _gf_true if enforcement is needed and _gf_false otherwise
  */
-gf_boolean_t
+static gf_boolean_t
 should_quota_enforce(xlator_t *this, dict_t *dict, glusterfs_fop_t fop)
 {
     int ret = 0;
@@ -1583,7 +1605,7 @@ out:
     return _gf_true;
 }
 
-int32_t
+static int32_t
 quota_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *buf, dict_t *dict, struct iatt *postparent)
@@ -1620,7 +1642,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr_req)
 {
     quota_priv_t *priv = NULL;
@@ -1679,7 +1701,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -1727,7 +1749,7 @@ out:
 
 static int gf_quota_enforcer_log;
 
-int32_t
+static int32_t
 quota_writev_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
                     struct iovec *vector, int32_t count, off_t off,
                     uint32_t flags, struct iobref *iobref, dict_t *xdata)
@@ -1810,7 +1832,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
              struct iovec *vector, int32_t count, off_t off, uint32_t flags,
              struct iobref *iobref, dict_t *xdata)
@@ -1931,7 +1953,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *buf, struct iatt *preparent,
@@ -1942,7 +1964,7 @@ quota_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 quota_mkdir_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                    mode_t umask, dict_t *xdata)
 {
@@ -1970,7 +1992,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             mode_t umask, dict_t *xdata)
 {
@@ -2035,7 +2057,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                  struct iatt *buf, struct iatt *preparent,
@@ -2087,7 +2109,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_create_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     int32_t flags, mode_t mode, mode_t umask, fd_t *fd,
                     dict_t *xdata)
@@ -2115,7 +2137,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
              mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -2175,7 +2197,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                  struct iatt *postparent, dict_t *xdata)
@@ -2208,7 +2230,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
              dict_t *xdata)
 {
@@ -2252,7 +2274,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *buf, struct iatt *preparent,
@@ -2324,7 +2346,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_link_helper(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                   loc_t *newloc, dict_t *xdata)
 {
@@ -2350,7 +2372,7 @@ unwind:
     return 0;
 }
 
-void
+static void
 quota_link_continue(call_frame_t *frame)
 {
     int32_t ret = -1;
@@ -2440,7 +2462,7 @@ wind:
     return;
 }
 
-int32_t
+static int32_t
 quota_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
            dict_t *xdata)
 {
@@ -2533,7 +2555,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *buf,
                  struct iatt *preoldparent, struct iatt *postoldparent,
@@ -2629,7 +2651,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_rename_helper(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                     loc_t *newloc, dict_t *xdata)
 {
@@ -2694,7 +2716,7 @@ out:
     return 0;
 }
 
-void
+static void
 quota_rename_continue(call_frame_t *frame)
 {
     int32_t ret = -1;
@@ -2777,7 +2799,7 @@ err:
     return;
 }
 
-int32_t
+static int32_t
 quota_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
              dict_t *xdata)
 {
@@ -2858,7 +2880,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -2910,7 +2932,7 @@ out:
     return 0;
 }
 
-int
+static int
 quota_symlink_helper(call_frame_t *frame, xlator_t *this, const char *linkpath,
                      loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -2936,7 +2958,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 quota_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
               loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -2994,7 +3016,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -3032,7 +3054,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                dict_t *xdata)
 {
@@ -3073,7 +3095,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                     struct iatt *postbuf, dict_t *xdata)
@@ -3111,7 +3133,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 dict_t *xdata)
 {
@@ -3197,7 +3219,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 quota_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -3217,7 +3239,7 @@ quota_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
     return 0;
 }
 
-int32_t
+static int32_t
 quota_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -3236,7 +3258,7 @@ quota_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 quota_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *buf,
                dict_t *xdata)
@@ -3276,7 +3298,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     quota_priv_t *priv = NULL;
@@ -3314,7 +3336,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *buf,
                 dict_t *xdata)
@@ -3354,7 +3376,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     quota_priv_t *priv = NULL;
@@ -3387,7 +3409,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, const char *path,
                    struct iatt *buf, dict_t *xdata)
@@ -3424,7 +3446,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
                dict_t *xdata)
 {
@@ -3464,7 +3486,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iovec *vector,
                 int32_t count, struct iatt *buf, struct iobref *iobref,
@@ -3503,7 +3525,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -3537,7 +3559,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -3574,7 +3596,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
             dict_t *xdata)
 {
@@ -3608,7 +3630,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                   struct iatt *statpost, dict_t *xdata)
@@ -3649,7 +3671,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
               struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -3689,7 +3711,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                    struct iatt *statpost, dict_t *xdata)
@@ -3730,7 +3752,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -3764,7 +3786,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *buf, struct iatt *preparent,
@@ -3816,7 +3838,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 quota_mknod_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                    dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -3843,7 +3865,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 quota_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -3899,7 +3921,7 @@ off:
     return 0;
 }
 
-int
+static int
 quota_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int op_ret, int op_errno, dict_t *xdata)
 {
@@ -3935,7 +3957,7 @@ out:
     return 0;
 }
 
-int
+static int
 quota_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                int flags, dict_t *xdata)
 {
@@ -4002,7 +4024,7 @@ off:
     return 0;
 }
 
-int
+static int
 quota_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int op_ret, int op_errno, dict_t *xdata)
 {
@@ -4036,7 +4058,7 @@ out:
     return 0;
 }
 
-int
+static int
 quota_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                 int flags, dict_t *xdata)
 {
@@ -4099,7 +4121,7 @@ off:
     return 0;
 }
 
-int
+static int
 quota_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4107,7 +4129,7 @@ quota_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 quota_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   const char *name, dict_t *xdata)
 {
@@ -4146,7 +4168,7 @@ off:
     return 0;
 }
 
-int
+static int
 quota_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4154,7 +4176,7 @@ quota_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 quota_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    const char *name, dict_t *xdata)
 {
@@ -4188,7 +4210,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                  dict_t *xdata)
@@ -4260,7 +4282,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_statfs_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     dict_t *xdata)
 {
@@ -4283,7 +4305,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_statfs_validate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, inode_t *inode,
                           struct iatt *buf, dict_t *xdata,
@@ -4342,7 +4364,7 @@ resume:
     return 0;
 }
 
-void
+static void
 quota_get_limit_dir_continuation(struct list_head *parents, inode_t *inode,
                                  int32_t op_ret, int32_t op_errno, void *data)
 {
@@ -4379,7 +4401,7 @@ out:
     return;
 }
 
-void
+static void
 quota_statfs_continue(call_frame_t *frame, xlator_t *this, inode_t *inode)
 {
     quota_local_t *local = frame->local;
@@ -4396,7 +4418,7 @@ quota_statfs_continue(call_frame_t *frame, xlator_t *this, inode_t *inode)
         quota_handle_validate_error(frame, -1, -ret);
 }
 
-void
+static void
 quota_get_limit_dir(call_frame_t *frame, inode_t *cur_inode, xlator_t *this)
 {
     inode_t *inode = NULL;
@@ -4449,7 +4471,7 @@ out:
     return;
 }
 
-int32_t
+static int32_t
 quota_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int op_errno = 0;
@@ -4532,7 +4554,7 @@ err:
     return 0;
 }
 
-int
+static int
 quota_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int op_ret, int op_errno, gf_dirent_t *entries,
                    dict_t *xdata)
@@ -4572,7 +4594,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 quota_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                off_t offset, dict_t *dict)
 {
@@ -4642,7 +4664,7 @@ off:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                     struct iatt *postbuf, dict_t *xdata)
@@ -4687,7 +4709,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fallocate_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        int32_t mode, off_t offset, size_t len, dict_t *xdata)
 {
@@ -4730,7 +4752,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 quota_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
                 off_t offset, size_t len, dict_t *xdata)
 {
@@ -4849,7 +4871,7 @@ off:
     return 0;
 }
 
-void
+static void
 quota_log_helper(char **usage_str, int64_t cur_size, inode_t *inode,
                  char **path, time_t *cur_time)
 {
@@ -4877,7 +4899,7 @@ quota_log_helper(char **usage_str, int64_t cur_size, inode_t *inode,
  *  i.   Usage crossed soft limit
  *  ii.  Usage above soft limit and alert-time elapsed
  */
-void
+static void
 quota_log_usage(xlator_t *this, quota_inode_ctx_t *ctx, inode_t *inode,
                 int64_t delta)
 {
@@ -4933,7 +4955,7 @@ quota_log_usage(xlator_t *this, quota_inode_ctx_t *ctx, inode_t *inode,
         GF_FREE(usage_str);
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -4952,7 +4974,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 quota_forget(xlator_t *this, inode_t *inode)
 {
     int32_t ret = 0;
@@ -4984,7 +5006,7 @@ quota_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     quota_priv_t *priv = NULL;
@@ -5021,7 +5043,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -5089,7 +5111,7 @@ err:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int32_t ret = -1;
@@ -5142,7 +5164,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 quota_priv_dump(xlator_t *this)
 {
     quota_priv_t *priv = NULL;
@@ -5175,7 +5197,7 @@ out:
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     quota_priv_t *priv = NULL;

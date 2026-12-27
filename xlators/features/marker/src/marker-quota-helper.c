@@ -13,7 +13,7 @@
 #include "marker-quota-helper.h"
 #include "marker-mem-types.h"
 
-int
+static int
 mq_loc_fill(loc_t *loc, inode_t *inode, inode_t *parent, char *path)
 {
     int ret = -1;
@@ -127,7 +127,7 @@ err:
     return ret;
 }
 
-quota_inode_ctx_t *
+static quota_inode_ctx_t *
 mq_alloc_inode_ctx(void)
 {
     int32_t ret = -1;
@@ -153,7 +153,7 @@ mq_contri_fini(inode_contribution_t *contri)
     GF_FREE(contri);
 }
 
-inode_contribution_t *
+static inode_contribution_t *
 mq_contri_init(inode_t *inode)
 {
     inode_contribution_t *contri = NULL;
@@ -207,7 +207,7 @@ out:
     return contri;
 }
 
-inode_contribution_t *
+static inode_contribution_t *
 __mq_add_new_contribution_node(xlator_t *this, quota_inode_ctx_t *ctx,
                                loc_t *loc)
 {
@@ -339,7 +339,7 @@ out:
     return ret;
 }
 
-quota_inode_ctx_t *
+static quota_inode_ctx_t *
 __mq_inode_ctx_new(inode_t *inode, xlator_t *this)
 {
     int32_t ret = -1;

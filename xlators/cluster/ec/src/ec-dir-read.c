@@ -21,7 +21,7 @@
  *
  ***************************************************************/
 
-int32_t
+static int32_t
 ec_combine_opendir(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
 {
     if (dst->fd != src->fd) {
@@ -36,7 +36,7 @@ ec_combine_opendir(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-int32_t
+static int32_t
 ec_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -94,7 +94,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_opendir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -104,7 +104,7 @@ ec_wind_opendir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->fd, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_opendir(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -277,7 +277,7 @@ out:
 }
 
 /* Returns -1 if client_id is invalid else index of child subvol in xl_list */
-int
+static int
 ec_deitransform(xlator_t *this, off_t offset)
 {
     int idx = -1;
@@ -305,7 +305,7 @@ out:
 
 /* FOP: readdir */
 
-void
+static void
 ec_adjust_readdirp(ec_t *ec, int32_t idx, gf_dirent_t *entries)
 {
     gf_dirent_t *entry;
@@ -328,7 +328,7 @@ ec_adjust_readdirp(ec_t *ec, int32_t idx, gf_dirent_t *entries)
     }
 }
 
-int32_t
+static int32_t
 ec_common_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                       dict_t *xdata)
@@ -365,7 +365,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_readdir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -375,7 +375,7 @@ ec_wind_readdir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->fd, fop->size, fop->offset, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_readdir(ec_fop_data_t *fop, int32_t state)
 {
     ec_fd_t *ctx = NULL;
@@ -578,7 +578,7 @@ out:
 
 /* FOP: readdirp */
 
-void
+static void
 ec_wind_readdirp(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);

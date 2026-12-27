@@ -18,7 +18,7 @@
 #define EC_LOCK_MODE_INC 1
 #define EC_LOCK_MODE_ALL 2
 
-int32_t
+static int32_t
 ec_lock_check(ec_fop_data_t *fop, uintptr_t *mask)
 {
     ec_t *ec = fop->xl->private;
@@ -132,7 +132,7 @@ ec_lock_unlocked(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_lock_lk_unlocked(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct gf_flock *flock,
                     dict_t *xdata)
@@ -147,7 +147,7 @@ ec_lock_lk_unlocked(call_frame_t *frame, void *cookie, xlator_t *this,
 
 /* FOP: entrylk */
 
-int32_t
+static int32_t
 ec_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -190,7 +190,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_entrylk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -201,7 +201,7 @@ ec_wind_entrylk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->entrylk_type, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_entrylk(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -376,7 +376,7 @@ out:
 
 /* FOP: fentrylk */
 
-int32_t
+static int32_t
 ec_fentrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -419,7 +419,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_fentrylk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -508,7 +508,7 @@ out:
 
 /* FOP: inodelk */
 
-int32_t
+static int32_t
 ec_inodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -551,7 +551,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_inodelk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -562,7 +562,7 @@ ec_wind_inodelk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_inodelk(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -746,7 +746,7 @@ out:
 
 /* FOP: finodelk */
 
-int32_t
+static int32_t
 ec_finodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -789,7 +789,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_finodelk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -873,7 +873,7 @@ out:
 
 /* FOP: lk */
 
-int32_t
+static int32_t
 ec_combine_lk(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
 {
     if (!ec_flock_compare(&dst->flock, &src->flock)) {
@@ -887,7 +887,7 @@ ec_combine_lk(ec_fop_data_t *fop, ec_cbk_data_t *dst, ec_cbk_data_t *src)
     return 1;
 }
 
-int32_t
+static int32_t
 ec_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
           int32_t op_errno, struct gf_flock *flock, dict_t *xdata)
 {
@@ -932,7 +932,7 @@ out:
     return 0;
 }
 
-void
+static void
 ec_wind_lk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -942,7 +942,7 @@ ec_wind_lk(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->int32, &fop->flock, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_lk(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;

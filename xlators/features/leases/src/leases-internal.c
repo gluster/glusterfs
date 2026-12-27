@@ -825,7 +825,7 @@ do_blocked_fops(xlator_t *this, lease_inode_ctx_t *lease_ctx)
     return;
 }
 
-void
+static void
 recall_lease_timer_handler(struct gf_tw_timer_list *timer, void *data,
                            unsigned long calltime)
 {
@@ -1031,7 +1031,7 @@ out:
 /* ret = 1 conflict
  * ret = 0 no conflict
  */
-gf_boolean_t
+static gf_boolean_t
 __check_lease_conflict(call_frame_t *frame, lease_inode_ctx_t *lease_ctx,
                        const char *lease_id, gf_boolean_t is_write)
 {

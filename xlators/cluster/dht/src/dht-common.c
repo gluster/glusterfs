@@ -23,6 +23,12 @@
 
 #include <urcu/uatomic.h>
 
+static int32_t
+dht_create_lock(call_frame_t *frame, xlator_t *subvol);
+
+static int
+dht_set_parent_layout_in_dict(loc_t *loc, xlator_t *this, dht_local_t *local);
+
 static int
 dht_rmdir_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int op_ret, int op_errno, gf_dirent_t *entries,
@@ -4892,7 +4898,7 @@ enum dht_vxattr_subvol {
     DHT_VXATTR_SUBVOLS_DOWN = 0,
 };
 
-int
+static int
 dht_vgetxattr_subvol_status(call_frame_t *frame, xlator_t *this,
                             const char *key)
 {
@@ -6289,7 +6295,7 @@ err:
     return 0;
 }
 
-int
+static int
 dht_fd_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
            int op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -8966,7 +8972,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 dht_create_lock(call_frame_t *frame, xlator_t *subvol)
 {
     dht_local_t *local = NULL;
@@ -9012,7 +9018,7 @@ err:
     return -1;
 }
 
-int
+static int
 dht_set_parent_layout_in_dict(loc_t *loc, xlator_t *this, dht_local_t *local)
 {
     dht_conf_t *conf = this->private;

@@ -138,7 +138,7 @@ error_return:
     return -1;
 }
 
-int
+static int
 changelog_rpcsvc_notify(rpcsvc_t *rpc, void *xl, rpcsvc_event_t event,
                         void *data)
 {
@@ -305,7 +305,7 @@ changelog_init_rpc_listener(xlator_t *this, changelog_priv_t *priv,
     return svcp;
 }
 
-void
+static void
 changelog_rpc_clnt_cleanup(changelog_rpc_clnt_t *crpc)
 {
     if (!crpc)
@@ -361,7 +361,7 @@ error_return:
  * passes an hint which acts as a filter for selecting updates.
  */
 
-int
+static int
 changelog_handle_probe(rpcsvc_request_t *req)
 {
     int ret = 0;

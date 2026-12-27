@@ -357,7 +357,7 @@ glusterd_fetchsnap_notify(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -377,7 +377,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 glusterd_rpcsvc_notify(rpcsvc_t *rpc, void *xl, rpcsvc_event_t event,
                        void *data)
 {
@@ -445,7 +445,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_rpcsvc_options_build(dict_t *options)
 {
     int ret = 0;
@@ -1180,7 +1180,7 @@ err:
 }
 
 /* The glusterd unix domain socket listener only listens for cli */
-rpcsvc_t *
+static rpcsvc_t *
 glusterd_init_uds_listener(xlator_t *this)
 {
     int ret = -1;
@@ -1253,7 +1253,7 @@ out:
     return rpc;
 }
 
-void
+static void
 glusterd_stop_uds_listener(xlator_t *this)
 {
     glusterd_conf_t *conf = NULL;
@@ -1283,7 +1283,7 @@ glusterd_stop_uds_listener(xlator_t *this)
     return;
 }
 
-void
+static void
 glusterd_stop_listener(xlator_t *this)
 {
     glusterd_conf_t *conf = NULL;
@@ -1448,7 +1448,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_destroy_hostname_list(struct list_head *hostname_list_head)
 {
     glusterd_hostname_t *hostname_obj = NULL;
@@ -1501,7 +1501,7 @@ out:
  * @this:
  *
  */
-int
+static int
 init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -2106,7 +2106,7 @@ out:
  * @this:
  *
  */
-void
+static void
 fini(xlator_t *this)
 {
     if (!this || !this->private)

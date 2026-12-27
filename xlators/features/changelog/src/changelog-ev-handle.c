@@ -34,7 +34,7 @@ struct ev_rpc {
  * un-acknowledges sequence numbers can be retransmitted and other
  * intelligence can be built into the server.
  */
-int
+static int
 changelog_event_dispatch_cbk(struct rpc_req *req, struct iovec *iov, int count,
                              void *myframe)
 {
@@ -42,7 +42,7 @@ changelog_event_dispatch_cbk(struct rpc_req *req, struct iovec *iov, int count,
 }
 
 /* dispatcher RPC */
-int
+static int
 changelog_dispatch_vec(call_frame_t *frame, xlator_t *this,
                        struct rpc_clnt *rpc, struct ev_rpc_vec *vec)
 {
@@ -70,7 +70,7 @@ changelog_dispatch_vec(call_frame_t *frame, xlator_t *this,
         changelog_event_dispatch_cbk, (xdrproc_t)xdr_changelog_event_req);
 }
 
-int
+static int
 changelog_event_dispatch_rpc(call_frame_t *frame, xlator_t *this, void *data)
 {
     int idx = 0;
@@ -125,7 +125,7 @@ error_return:
     return ret;
 }
 
-int
+static int
 changelog_rpc_notify(struct rpc_clnt *rpc, void *mydata, rpc_clnt_event_t event,
                      void *data)
 {
@@ -306,7 +306,7 @@ put_client(changelog_clnt_t *c_clnt, changelog_rpc_clnt_t *crpc)
     UNLOCK(&c_clnt->active_lock);
 }
 
-void
+static void
 _dispatcher(rbuf_list_t *rlist, void *arg)
 {
     xlator_t *this = NULL;
@@ -335,7 +335,7 @@ _dispatcher(rbuf_list_t *rlist, void *arg)
 }
 
 /** this is called under rotbuff's lock */
-void
+static void
 sequencer(rbuf_list_t *rlist, void *mydata)
 {
     unsigned long range = 0;

@@ -13,6 +13,7 @@
 */
 
 #include "exports.h"
+#include "mount3.h"
 #include <glusterfs/hashfn.h>
 #include <glusterfs/parse-utils.h>
 #include "nfs-messages.h"
@@ -77,7 +78,7 @@ _exp_deinit_parsers()
  *
  * Not for external use.
  */
-struct exports_file *
+static struct exports_file *
 _exports_file_init()
 {
     struct exports_file *file = NULL;

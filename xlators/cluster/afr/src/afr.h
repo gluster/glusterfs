@@ -967,9 +967,6 @@ int
 afr_inode_refresh(call_frame_t *frame, xlator_t *this, inode_t *inode,
                   uuid_t gfid, afr_inode_refresh_cbk_t cbk);
 
-int32_t
-afr_notify(xlator_t *this, int32_t event, void *data, void *data2);
-
 int
 afr_add_entry_lockee(afr_local_t *local, loc_t *loc, char *basename,
                      int child_count);

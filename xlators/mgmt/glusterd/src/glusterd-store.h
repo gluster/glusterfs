@@ -159,17 +159,11 @@ glusterd_store_delete_brick(glusterd_brickinfo_t *brickinfo, char *delete_path);
 int32_t
 glusterd_restore(void);
 
-void
-glusterd_perform_volinfo_version_action(glusterd_volinfo_t *volinfo,
-                                        glusterd_volinfo_ver_ac_t ac);
 gf_boolean_t
 glusterd_store_is_valid_brickpath(char *volname, char *brick);
 
 int32_t
 glusterd_store_perform_node_state_store(glusterd_volinfo_t *volinfo);
-
-int
-glusterd_retrieve_op_version(xlator_t *this, int *op_version);
 
 int
 glusterd_retrieve_max_op_version(xlator_t *this, int *op_version);
@@ -184,19 +178,10 @@ int32_t
 glusterd_store_retrieve_options(xlator_t *this);
 
 int32_t
-glusterd_store_retrieve_bricks(glusterd_volinfo_t *volinfo);
-
-int32_t
 glusterd_store_options(xlator_t *this, dict_t *opts);
-
-void
-glusterd_replace_slash_with_hyphen(char *str);
 
 int32_t
 glusterd_store_create_quota_conf_sh_on_absence(glusterd_volinfo_t *volinfo);
-
-int
-glusterd_store_retrieve_quota_version(glusterd_volinfo_t *volinfo);
 
 int
 glusterd_store_save_quota_version_and_cksum(glusterd_volinfo_t *volinfo);

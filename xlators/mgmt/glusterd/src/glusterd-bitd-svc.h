@@ -19,15 +19,6 @@ void
 glusterd_bitdsvc_build(glusterd_svc_t *svc);
 
 int
-glusterd_bitdsvc_init(glusterd_svc_t *svc);
-
-int
-glusterd_bitdsvc_manager(glusterd_svc_t *svc, void *data, int flags);
-
-int
-glusterd_bitdsvc_stop(glusterd_svc_t *svc, int sig);
-
-int
 glusterd_bitdsvc_reconfigure(void);
 
 #endif
