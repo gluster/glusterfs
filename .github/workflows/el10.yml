@@ -1,0 +1,59 @@
+name: EL10 RPMs
+
+on:
+  workflow_dispatch:
+  push:
+    paths: &packaging
+      - .github/workflows/el10.yml
+      - glusterfs.spec.in
+      - configure.ac
+      - extras/LinuxRPM/**
+  pull_request:
+    paths: *packaging
+
+permissions:
+  contents: read
+
+jobs:
+  rpm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build source and binary packages
+        run: |
+          docker run -i --rm -v "$PWD:/src" -w /src almalinux:10 bash -ex <<'BUILD'
+          dnf -y install dnf-plugins-core epel-release rpm-build redhat-rpm-config git
+          dnf config-manager --set-enabled crb
+          git config --global --add safe.directory /src
+          # Bootstrap builddep before configure generates the versioned spec.
+          sed -e 's/@PACKAGE_NAME@/glusterfs/g' -e 's/@PACKAGE_VERSION@/1/g' \
+              -e 's/@PACKAGE_RELEASE@/1/g' glusterfs.spec.in > /tmp/bootstrap.spec
+          dnf -y builddep /tmp/bootstrap.spec
+          ./autogen.sh
+          ./configure
+          make dist
+          rpmbuild -ba --define "_topdir /src/rpmbuild" --define "_sourcedir /src" glusterfs.spec
+          BUILD
+      - name: Install in a clean EL10 container
+        run: |
+          docker run -i --rm -v "$PWD/rpmbuild/RPMS:/rpms:ro" almalinux:10 bash -ex <<'INSTALL'
+          dnf -y install epel-release
+          dnf -y --enablerepo=crb install /rpms/*/*.rpm
+          dnf check
+          rpm -q glusterfs-server glusterfs-fuse glusterfs-cli
+          gluster --version
+          glusterfs --version
+          glusterd --version
+          INSTALL
+      - uses: actions/upload-artifact@v7
+        with:
+          name: el10-rpms
+          path: |
+            rpmbuild/SRPMS/*.src.rpm
+            rpmbuild/RPMS/*/*.rpm
+          if-no-files-found: error
+          retention-days: 14
