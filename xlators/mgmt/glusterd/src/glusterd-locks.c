@@ -19,6 +19,9 @@
 
 #include <signal.h>
 
+static void
+gd_mgmt_v3_unlock_timer_cbk(void *data);
+
 #define GF_MAX_LOCKING_ENTITIES 3
 
 /* Valid entities that the mgmt_v3 lock can hold locks upon    *
@@ -618,7 +621,7 @@ out:
 /*
  * This call back will ensure to unlock the lock_obj, in case we hit a situation
  * where unlocking failed and stale lock exist*/
-void
+static void
 gd_mgmt_v3_unlock_timer_cbk(void *data)
 {
     xlator_t *this = THIS;

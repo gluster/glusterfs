@@ -118,7 +118,7 @@ server_decode_groups(call_frame_t *frame, rpcsvc_request_t *req)
     return 0;
 }
 
-void
+static void
 server_resolve_wipe(server_resolve_t *resolve)
 {
     GF_FREE((void *)resolve->path);
@@ -578,7 +578,7 @@ out:
     return ret;
 }
 
-void
+static void
 print_caller(char *str, int size, call_frame_t *frame)
 {
     server_state_t *state = NULL;
@@ -595,7 +595,7 @@ out:
     return;
 }
 
-void
+static void
 server_print_resolve(char *str, int size, server_resolve_t *resolve)
 {
     int filled = 0;
@@ -623,7 +623,7 @@ out:
     return;
 }
 
-void
+static void
 server_print_loc(char *str, int size, loc_t *loc)
 {
     int filled = 0;
@@ -651,7 +651,7 @@ out:
     return;
 }
 
-void
+static void
 server_print_params(char *str, int size, server_state_t *state)
 {
     int filled = 0;
@@ -697,7 +697,7 @@ out:
     return;
 }
 
-int
+static int
 server_resolve_is_empty(server_resolve_t *resolve)
 {
     if (resolve->fd_no != -1)

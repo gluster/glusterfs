@@ -14,7 +14,7 @@
 
 extern struct volume_options dht_options[];
 
-int
+static int
 nufa_local_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int op_ret, int op_errno, inode_t *inode,
                       struct iatt *stbuf, dict_t *xattr,
@@ -129,7 +129,7 @@ err:
     return 0;
 }
 
-int
+static int
 nufa_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr_req)
 {
     xlator_t *hashed_subvol = NULL;
@@ -242,7 +242,7 @@ err:
     return 0;
 }
 
-int
+static int
 nufa_create_linkfile_create_cbk(call_frame_t *frame, void *cookie,
                                 xlator_t *this, int op_ret, int op_errno,
                                 inode_t *inode, struct iatt *stbuf,
@@ -269,7 +269,7 @@ err:
     return 0;
 }
 
-int
+static int
 nufa_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
             mode_t mode, mode_t umask, fd_t *fd, dict_t *params)
 {
@@ -335,7 +335,7 @@ err:
     return 0;
 }
 
-int
+static int
 nufa_mknod_linkfile_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int op_ret, int op_errno, inode_t *inode,
                         struct iatt *stbuf, struct iatt *preparent,
@@ -367,7 +367,7 @@ err:
     return 0;
 }
 
-int
+static int
 nufa_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
            dev_t rdev, mode_t umask, dict_t *params)
 {
@@ -509,7 +509,7 @@ nufa_to_dht(xlator_t *this)
     this->fops->mknod = dht_mknod;
 }
 
-int
+static int
 nufa_find_local_subvol(xlator_t *this, void (*fn)(xlator_t *each, void *data),
                        void *data)
 {
@@ -548,7 +548,7 @@ nufa_find_local_subvol(xlator_t *this, void (*fn)(xlator_t *each, void *data),
     return ret;
 }
 
-int
+static int
 nufa_init(xlator_t *this)
 {
     data_t *data = NULL;

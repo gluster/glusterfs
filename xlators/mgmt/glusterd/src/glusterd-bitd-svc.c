@@ -15,6 +15,12 @@
 #include "glusterd-bitd-svc.h"
 #include "glusterd-svc-helper.h"
 
+static int
+glusterd_bitdsvc_manager(glusterd_svc_t *svc, void *data, int flags);
+
+static int
+glusterd_bitdsvc_stop(glusterd_svc_t *svc, int sig);
+
 void
 glusterd_bitdsvc_build(glusterd_svc_t *svc)
 {
@@ -23,7 +29,7 @@ glusterd_bitdsvc_build(glusterd_svc_t *svc)
     svc->stop = glusterd_bitdsvc_stop;
 }
 
-int
+static int
 glusterd_bitdsvc_init(glusterd_svc_t *svc)
 {
     return glusterd_svc_init(svc, bitd_svc_name);
@@ -55,7 +61,7 @@ glusterd_bitdsvc_create_volfile(void)
     return ret;
 }
 
-int
+static int
 glusterd_bitdsvc_manager(glusterd_svc_t *svc, void *data, int flags)
 {
     int ret = 0;
@@ -105,7 +111,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_bitdsvc_stop(glusterd_svc_t *svc, int sig)
 {
     return glusterd_svc_stop(svc, sig);

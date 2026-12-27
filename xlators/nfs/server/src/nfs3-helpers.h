@@ -36,9 +36,6 @@ nfs3_fill_lookup3res(lookup3res *res, nfsstat3 stat, struct nfs3_fh *newfh,
                      struct iatt *stbuf, struct iatt *postparent,
                      uint64_t deviceid);
 
-extern post_op_attr
-nfs3_stat_to_post_op_attr(struct iatt *buf);
-
 extern struct nfs3_fh
 nfs3_extract_getattr_fh(getattr3args *args);
 
@@ -78,9 +75,6 @@ nfs3_prep_getattr3args(getattr3args *args, struct nfs3_fh *fh);
 
 extern void
 nfs3_prep_fsinfo3args(fsinfo3args *args, struct nfs3_fh *root);
-
-extern char *
-nfsstat3_strerror(int stat);
 
 extern void
 nfs3_prep_access3args(access3args *args, struct nfs3_fh *fh);
@@ -307,24 +301,12 @@ nfs3_log_readdir_call(uint32_t xid, struct nfs3_fh *fh, count3 dircount,
                       count3 maxcount);
 
 extern int
-nfs3_fh_resolve_entry_hard(nfs3_call_state_t *cs);
-
-extern int
-nfs3_fh_resolve_inode(nfs3_call_state_t *cs);
-
-extern int
-nfs3_fh_resolve_entry(nfs3_call_state_t *cs);
-
-extern int
 nfs3_fh_resolve_and_resume(nfs3_call_state_t *cs, struct nfs3_fh *fh,
                            char *entry, nfs3_resume_fn_t resum_fn);
 
 extern int
 nfs3_verify_dircookie(struct nfs3_state *nfs3, fd_t *dirfd, cookie3 cookie,
                       uint64_t cverf, nfsstat3 *stat);
-
-extern int
-nfs3_is_parentdir_entry(char *entry);
 
 uint32_t
 nfs3_request_to_accessbits(int32_t accbits);

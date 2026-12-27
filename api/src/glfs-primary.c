@@ -14,7 +14,7 @@
 #include "glfs-mem-types.h"
 #include "gfapi-messages.h"
 
-int
+static int
 graph_setup(struct glfs *fs, glusterfs_graph_t *graph)
 {
     xlator_t *new_subvol = NULL;
@@ -62,7 +62,7 @@ unlock:
     return ret;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     glusterfs_graph_t *graph = NULL;
@@ -127,31 +127,31 @@ mem_acct_init(xlator_t *this)
     return 0;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
 }
 
 /* place-holder fops */
-int
+static int
 glfs_forget(xlator_t *this, inode_t *inode)
 {
     return 0;
 }
 
-int
+static int
 glfs_release(xlator_t *this, fd_t *fd)
 {
     return 0;
 }
 
-int
+static int
 glfs_releasedir(xlator_t *this, fd_t *fd)
 {
     return 0;

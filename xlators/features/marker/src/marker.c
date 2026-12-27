@@ -27,10 +27,10 @@ static char *mq_ext_xattrs[] = {
     NULL,
 };
 
-void
+static void
 fini(xlator_t *this);
 
-int32_t
+static int32_t
 marker_start_setxattr(call_frame_t *, xlator_t *);
 
 /* When client/quotad request for quota xattrs,
@@ -42,7 +42,7 @@ marker_start_setxattr(call_frame_t *, xlator_t *);
  * marker_key_set_ver is used for setting/removing
  * version for the key-name
  */
-int
+static int
 marker_key_replace_with_ver(xlator_t *this, dict_t *dict)
 {
     int ret = -1;
@@ -79,7 +79,7 @@ out:
     return ret;
 }
 
-int
+static int
 marker_key_set_ver(xlator_t *this, dict_t *dict)
 {
     int ret = -1;
@@ -110,7 +110,7 @@ out:
     return ret;
 }
 
-marker_local_t *
+static marker_local_t *
 marker_local_ref(marker_local_t *local)
 {
     GF_VALIDATE_OR_GOTO("marker", local, err);
@@ -126,7 +126,7 @@ err:
     return NULL;
 }
 
-int
+static int
 marker_loc_fill(loc_t *loc, inode_t *inode, inode_t *parent, char *path)
 {
     int ret = -1;
@@ -164,7 +164,7 @@ loc_wipe:
     return ret;
 }
 
-int
+static int
 _marker_inode_loc_fill(inode_t *inode, inode_t *parent, char *name, loc_t *loc)
 {
     char *resolvedpath = NULL;
@@ -199,13 +199,13 @@ err:
     return ret;
 }
 
-int
+static int
 marker_inode_loc_fill(inode_t *inode, loc_t *loc)
 {
     return _marker_inode_loc_fill(inode, NULL, NULL, loc);
 }
 
-int32_t
+static int32_t
 marker_trav_parent(marker_local_t *local)
 {
     int32_t ret = 0;
@@ -239,7 +239,7 @@ out:
     return ret;
 }
 
-void
+static void
 marker_error_handler(xlator_t *this, marker_local_t *local, int32_t op_errno)
 {
     marker_conf_t *priv = (marker_conf_t *)this->private;
@@ -254,7 +254,7 @@ marker_error_handler(xlator_t *this, marker_local_t *local, int32_t op_errno)
     sys_unlink(priv->timestamp_file);
 }
 
-int32_t
+static int32_t
 marker_local_unref(marker_local_t *local)
 {
     int32_t var = 0;
@@ -290,7 +290,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 stat_stampfile(xlator_t *this, marker_conf_t *priv, struct volume_mark **status)
 {
     struct stat buf = {
@@ -319,7 +319,7 @@ stat_stampfile(xlator_t *this, marker_conf_t *priv, struct volume_mark **status)
     return 0;
 }
 
-int32_t
+static int32_t
 marker_getxattr_stampfile_cbk(call_frame_t *frame, xlator_t *this,
                               const char *name, struct volume_mark *vol_mark,
                               dict_t *xdata)
@@ -350,7 +350,7 @@ out:
     return 0;
 }
 
-gf_boolean_t
+static gf_boolean_t
 call_from_special_client(call_frame_t *frame, xlator_t *this, const char *name)
 {
     struct volume_mark *vol_mark = NULL;
@@ -425,7 +425,7 @@ marker_filter_gsyncd_xattrs(call_frame_t *frame, xlator_t *this, dict_t *xattrs)
     return;
 }
 
-int32_t
+static int32_t
 marker_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *dict,
                     dict_t *xdata)
@@ -474,7 +474,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                 const char *name, dict_t *xdata)
 {
@@ -538,7 +538,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_setxattr_done(call_frame_t *frame)
 {
     marker_local_t *local = NULL;
@@ -554,7 +554,7 @@ marker_setxattr_done(call_frame_t *frame)
     return 0;
 }
 
-int
+static int
 marker_specific_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                              int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -597,7 +597,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_start_setxattr(call_frame_t *frame, xlator_t *this)
 {
     int32_t ret = -1;
@@ -641,7 +641,7 @@ out:
     return ret;
 }
 
-void
+static void
 marker_gettimeofday(marker_local_t *local)
 {
     struct timeval tv = {
@@ -656,7 +656,7 @@ marker_gettimeofday(marker_local_t *local)
     return;
 }
 
-int32_t
+static int32_t
 marker_create_frame(xlator_t *this, marker_local_t *local)
 {
     call_frame_t *frame = NULL;
@@ -673,7 +673,7 @@ marker_create_frame(xlator_t *this, marker_local_t *local)
     return 0;
 }
 
-int32_t
+static int32_t
 marker_xtime_update_marks(xlator_t *this, marker_local_t *local)
 {
     marker_conf_t *priv = NULL;
@@ -697,7 +697,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *buf, struct iatt *preparent,
@@ -752,7 +752,7 @@ out:
     return 0;
 }
 
-int
+static int
 marker_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
              mode_t umask, dict_t *xdata)
 {
@@ -784,7 +784,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -839,7 +839,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
               mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -872,7 +872,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -911,7 +911,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
               struct iovec *vector, int32_t count, off_t offset, uint32_t flags,
               struct iobref *iobref, dict_t *xdata)
@@ -944,7 +944,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                  struct iatt *postparent, dict_t *xdata)
@@ -1001,7 +1001,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
              dict_t *xdata)
 {
@@ -1032,7 +1032,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                   struct iatt *postparent, dict_t *xdata)
@@ -1100,7 +1100,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
               dict_t *xdata)
 {
@@ -1153,7 +1153,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *buf, struct iatt *preparent,
@@ -1194,7 +1194,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
             dict_t *xdata)
 {
@@ -1228,7 +1228,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_rename_done(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1293,7 +1293,7 @@ err:
     return 0;
 }
 
-void
+static void
 marker_rename_release_oldp_lock(marker_local_t *local, xlator_t *this)
 {
     marker_local_t *oplocal = NULL;
@@ -1325,7 +1325,7 @@ err:
     marker_local_unref(oplocal);
 }
 
-int32_t
+static int32_t
 marker_rename_unwind(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1382,7 +1382,7 @@ marker_rename_unwind(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 marker_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *buf,
                   struct iatt *preoldparent, struct iatt *postoldparent,
@@ -1498,7 +1498,7 @@ quota_err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_do_rename(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -1548,7 +1548,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_get_oldpath_contribution(call_frame_t *lk_frame, void *cookie,
                                 xlator_t *this, int32_t op_ret,
                                 int32_t op_errno, dict_t *xdata)
@@ -1687,7 +1687,7 @@ err:
  *
  * 10) create contribution xattr to dst-parent on src-inode.
  */
-int32_t
+static int32_t
 marker_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
               dict_t *xdata)
 {
@@ -1776,7 +1776,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                     struct iatt *postbuf, dict_t *xdata)
@@ -1830,7 +1830,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                 dict_t *xdata)
 {
@@ -1861,7 +1861,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -1903,7 +1903,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                  dict_t *xdata)
 {
@@ -1934,7 +1934,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, struct iatt *preparent,
@@ -1989,7 +1989,7 @@ out:
     return 0;
 }
 
-int
+static int
 marker_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
                loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -2021,7 +2021,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *buf, struct iatt *preparent,
@@ -2076,7 +2076,7 @@ out:
     return 0;
 }
 
-int
+static int
 marker_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
              dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -2109,7 +2109,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -2147,7 +2147,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
                  off_t offset, size_t len, dict_t *xdata)
 {
@@ -2179,7 +2179,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -2215,7 +2215,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                size_t len, dict_t *xdata)
 {
@@ -2246,7 +2246,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                     struct iatt *postbuf, dict_t *xdata)
@@ -2282,7 +2282,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 off_t len, dict_t *xdata)
 {
@@ -2319,7 +2319,7 @@ err:
  * access time and modification time via touching the
  * timestamp file.
  */
-int32_t
+static int32_t
 call_from_sp_client_to_reset_tmfile(call_frame_t *frame, xlator_t *this,
                                     dict_t *dict)
 {
@@ -2372,7 +2372,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2405,7 +2405,7 @@ out:
     return 0;
 }
 
-int
+static int
 remove_quota_keys(dict_t *dict, char *k, data_t *v, void *data)
 {
     call_frame_t *frame = data;
@@ -2445,7 +2445,7 @@ remove_quota_keys(dict_t *dict, char *k, data_t *v, void *data)
     return 0;
 }
 
-int
+static int
 quota_xattr_cleaner_cbk(int ret, call_frame_t *frame, void *args)
 {
     dict_t *xdata = args;
@@ -2459,7 +2459,7 @@ quota_xattr_cleaner_cbk(int ret, call_frame_t *frame, void *args)
     return ret;
 }
 
-int
+static int
 quota_xattr_cleaner(void *args)
 {
     struct synctask *task = NULL;
@@ -2504,7 +2504,7 @@ out:
     return ret;
 }
 
-int
+static int
 marker_do_xattr_cleanup(call_frame_t *frame, xlator_t *this, dict_t *xdata,
                         loc_t *loc)
 {
@@ -2541,7 +2541,7 @@ marker_xattr_cleanup_cmd(dict_t *dict)
     return (dict_get(dict, VIRTUAL_QUOTA_XATTR_CLEANUP_KEY) != NULL);
 }
 
-int32_t
+static int32_t
 marker_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                 int32_t flags, dict_t *xdata)
 {
@@ -2595,7 +2595,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2628,7 +2628,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                  int32_t flags, dict_t *xdata)
 {
@@ -2663,7 +2663,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                     struct iatt *statpost, dict_t *xdata)
@@ -2698,7 +2698,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                 struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2729,7 +2729,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                    struct iatt *statpost, dict_t *xdata)
@@ -2762,7 +2762,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2793,7 +2793,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2826,7 +2826,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 marker_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    const char *name, dict_t *xdata)
 {
@@ -3020,7 +3020,7 @@ err:
     return 0;
 }
 
-int
+static int
 marker_build_ancestry_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int op_ret, int op_errno, gf_dirent_t *entries,
                           dict_t *xdata)
@@ -3058,7 +3058,7 @@ out:
     return 0;
 }
 
-int
+static int
 marker_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int op_ret, int op_errno, gf_dirent_t *entries,
                     dict_t *xdata)
@@ -3135,7 +3135,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 marker_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                 off_t offset, dict_t *dict)
 {
@@ -3183,7 +3183,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -3203,7 +3203,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 init_xtime_priv(xlator_t *this, dict_t *options)
 {
     int32_t ret = -1;
@@ -3274,7 +3274,7 @@ out:
     return ret;
 }
 
-void
+static void
 marker_xtime_priv_cleanup(xlator_t *this)
 {
     marker_conf_t *priv = NULL;
@@ -3294,7 +3294,7 @@ out:
     return;
 }
 
-void
+static void
 marker_priv_cleanup(xlator_t *this)
 {
     marker_conf_t *priv = NULL;
@@ -3320,7 +3320,7 @@ out:
     return;
 }
 
-int32_t
+static int32_t
 reconfigure(xlator_t *this, dict_t *options)
 {
     int32_t ret = 0;
@@ -3392,7 +3392,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     dict_t *options = NULL;
@@ -3480,7 +3480,7 @@ err:
     return -1;
 }
 
-int32_t
+static int32_t
 marker_forget(xlator_t *this, inode_t *inode)
 {
     marker_inode_ctx_t *ctx = NULL;
@@ -3501,7 +3501,7 @@ out:
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     marker_priv_cleanup(this);

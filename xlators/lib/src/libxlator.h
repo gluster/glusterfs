@@ -119,14 +119,6 @@ struct marker_str {
 
 typedef struct marker_str xl_marker_local_t;
 
-int32_t
-cluster_markerxtime_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                        int op_ret, int op_errno, dict_t *dict, dict_t *xdata);
-
-int32_t
-cluster_markeruuid_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                       int op_ret, int op_errno, dict_t *dict, dict_t *xdata);
-
 int
 cluster_handle_marker_getxattr(call_frame_t *frame, loc_t *loc,
                                const char *name, char *vol_uuid,
@@ -134,8 +126,6 @@ cluster_handle_marker_getxattr(call_frame_t *frame, loc_t *loc,
                                int (*populate_args)(call_frame_t *frame,
                                                     int type, int *gauge,
                                                     xlator_t **subvols));
-int
-match_uuid_local(const char *name, char *uuid);
 
 int
 gf_get_min_stime(xlator_t *this, dict_t *dst, char *key, data_t *value);

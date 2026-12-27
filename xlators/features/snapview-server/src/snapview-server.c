@@ -331,7 +331,7 @@ out:
 }
 
 /* Both parent and entry are from snapshot world */
-int32_t
+static int32_t
 svs_lookup_entry(xlator_t *this, loc_t *loc, struct iatt *buf,
                  struct iatt *postparent, inode_t *parent,
                  svs_inode_t *parent_ctx, int32_t *op_errno)
@@ -467,7 +467,7 @@ out:
    * name is needed to do the lookup on the right entry in the snapshot
      world
 */
-int32_t
+static int32_t
 svs_revalidate(xlator_t *this, loc_t *loc, inode_t *parent,
                svs_inode_t *inode_ctx, svs_inode_t *parent_ctx,
                struct iatt *buf, struct iatt *postparent, int32_t *op_errno)
@@ -567,7 +567,7 @@ out:
     return op_ret;
 }
 
-int32_t
+static int32_t
 svs_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     struct iatt buf = {
@@ -735,7 +735,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 svs_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
             dict_t *xdata)
 {
@@ -834,7 +834,7 @@ out:
  * md-cache which caches acl and selinux related xattrs) to not to cache the
  * values of the xattrs present in the dict.
  */
-int32_t
+static int32_t
 svs_add_xattrs_to_dict(xlator_t *this, dict_t *dict, char *list, ssize_t size)
 {
     char keybuffer[4096] = {
@@ -1957,7 +1957,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 svs_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     struct iatt buf = {
@@ -2032,7 +2032,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 svs_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     struct iatt buf = {
@@ -2457,7 +2457,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 svs_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int mask,
            dict_t *xdata)
 {
@@ -2546,7 +2546,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     switch (event) {
@@ -2560,7 +2560,7 @@ notify(xlator_t *this, int32_t event, void *data, ...)
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2580,7 +2580,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     svs_private_t *priv = NULL;
@@ -2644,7 +2644,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     svs_private_t *priv = NULL;

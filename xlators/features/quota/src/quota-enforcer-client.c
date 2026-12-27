@@ -34,6 +34,9 @@
 #include "quota.h"
 #include "quota-messages.h"
 
+static void
+_quota_enforcer_lookup(void *data);
+
 static struct rpc_clnt_program quota_enforcer_clnt;
 
 static int
@@ -93,7 +96,7 @@ out:
     return ret;
 }
 
-int
+static int
 quota_enforcer_lookup_cbk(struct rpc_req *req, struct iovec *iov, int count,
                           void *myframe)
 {
@@ -241,7 +244,7 @@ clean:
     return 0;
 }
 
-void
+static void
 _quota_enforcer_lookup(void *data)
 {
     quota_local_t *local = NULL;
@@ -337,7 +340,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 quota_enforcer_notify(struct rpc_clnt *rpc, void *mydata,
                       rpc_clnt_event_t event, void *data)
 {
@@ -378,7 +381,7 @@ quota_enforcer_notify(struct rpc_clnt *rpc, void *mydata,
     return ret;
 }
 
-int
+static int
 quota_enforcer_blocking_connect(rpc_clnt_t *rpc)
 {
     dict_t *options = NULL;

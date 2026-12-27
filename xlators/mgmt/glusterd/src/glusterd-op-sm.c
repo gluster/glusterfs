@@ -5650,7 +5650,7 @@ glusterd_op_clear_errstr(void)
     return 0;
 }
 
-int32_t
+static int32_t
 glusterd_op_set_ctx(void *ctx)
 {
     opinfo.op_ctx = ctx;
@@ -5658,7 +5658,7 @@ glusterd_op_set_ctx(void *ctx)
     return 0;
 }
 
-int32_t
+static int32_t
 glusterd_op_reset_ctx(void)
 {
     glusterd_op_set_ctx(NULL);
@@ -5666,7 +5666,7 @@ glusterd_op_reset_ctx(void)
     return 0;
 }
 
-int32_t
+static int32_t
 glusterd_op_txn_complete(uuid_t *txn_id)
 {
     int32_t ret = -1;
@@ -5858,7 +5858,7 @@ glusterd_need_brick_op(glusterd_op_t op)
     return ret;
 }
 
-dict_t *
+static dict_t *
 glusterd_op_init_commit_rsp_dict(glusterd_op_t op)
 {
     dict_t *rsp_dict = NULL;
@@ -6612,7 +6612,7 @@ out:
     return ret;
 }
 
-int
+static int
 _get_hxl_children_count(glusterd_volinfo_t *volinfo)
 {
     if (volinfo->type == GF_CLUSTER_TYPE_DISPERSE) {
@@ -6653,7 +6653,7 @@ out:
     return ret;
 }
 
-int
+static int
 get_replica_index_for_per_replica_cmd(glusterd_volinfo_t *volinfo, dict_t *dict)
 {
     int ret = 0;
@@ -6697,7 +6697,7 @@ out:
     return cmd_replica_index;
 }
 
-int
+static int
 _select_hxlator_with_matching_brick(xlator_t *this, glusterd_volinfo_t *volinfo,
                                     dict_t *dict, int *index)
 {
@@ -6728,7 +6728,7 @@ _select_hxlator_with_matching_brick(xlator_t *this, glusterd_volinfo_t *volinfo,
 
     return 0;
 }
-void
+static void
 _select_hxlators_with_local_bricks(xlator_t *this, glusterd_volinfo_t *volinfo,
                                    dict_t *dict, int *index, int *hxlator_count)
 {
@@ -6763,7 +6763,7 @@ _select_hxlators_with_local_bricks(xlator_t *this, glusterd_volinfo_t *volinfo,
     }
 }
 
-int
+static int
 _select_hxlators_for_full_self_heal(xlator_t *this, glusterd_volinfo_t *volinfo,
                                     dict_t *dict, int *index,
                                     int *hxlator_count)
@@ -6956,7 +6956,7 @@ fill_shd_status_for_local_bricks(dict_t *dict, glusterd_volinfo_t *volinfo,
 out:
     return ret;
 }
-int
+static int
 glusterd_shd_select_brick_xlator(dict_t *dict, gf_xl_afr_op_t heal_op,
                                  glusterd_volinfo_t *volinfo, int *index,
                                  int *hxlator_count, dict_t *rsp_dict)
@@ -8010,7 +8010,7 @@ glusterd_op_sm_t *glusterd_op_state_table[] = {
     glusterd_op_state_brick_committed, glusterd_op_state_brick_commit_failed,
     glusterd_op_state_ack_drain};
 
-int
+static int
 glusterd_op_sm_new_event(glusterd_op_sm_event_type_t event_type,
                          glusterd_op_sm_event_t **new_event)
 {
@@ -8058,7 +8058,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_destroy_req_ctx(glusterd_req_ctx_t *ctx)
 {
     if (!ctx)
@@ -8068,7 +8068,7 @@ glusterd_destroy_req_ctx(glusterd_req_ctx_t *ctx)
     GF_FREE(ctx);
 }
 
-void
+static void
 glusterd_destroy_local_unlock_ctx(uuid_t *ctx)
 {
     if (!ctx)
@@ -8076,7 +8076,7 @@ glusterd_destroy_local_unlock_ctx(uuid_t *ctx)
     GF_FREE(ctx);
 }
 
-void
+static void
 glusterd_destroy_op_event_ctx(glusterd_op_sm_event_t *event)
 {
     if (!event)

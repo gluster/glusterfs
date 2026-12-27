@@ -24,7 +24,7 @@ struct __get_xl_struct {
     const char *name;
     xlator_t *reply;
 };
-int
+static int
 gf_compare_client_version(rpcsvc_request_t *req, int fop_prognum,
                           int mgmt_prognum)
 {
@@ -34,7 +34,7 @@ gf_compare_client_version(rpcsvc_request_t *req, int fop_prognum,
     return ret;
 }
 
-int
+static int
 server_getspec(rpcsvc_request_t *req)
 {
     int32_t ret = 0;
@@ -208,7 +208,7 @@ out:
     return inode;
 }
 
-int
+static int
 server_first_lookup(xlator_t *this, client_t *client, dict_t *reply)
 {
     loc_t loc = {
@@ -294,7 +294,7 @@ out:
     return ret;
 }
 
-int
+static int
 server_setvolume(rpcsvc_request_t *req)
 {
     gf_setvolume_req args = {
@@ -817,7 +817,7 @@ fail:
     return 0;
 }
 
-int
+static int
 server_ping(rpcsvc_request_t *req)
 {
     gf_common_rsp rsp = {
@@ -833,7 +833,7 @@ server_ping(rpcsvc_request_t *req)
     return 0;
 }
 
-int
+static int
 server_set_lk_version(rpcsvc_request_t *req)
 {
     int ret = -1;

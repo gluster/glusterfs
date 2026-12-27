@@ -516,7 +516,7 @@ ios_bump_stats(xlator_t *this, struct ios_stat *iosstat, ios_stats_type_t type)
     ios_stat_add_to_list(&conf->list[type], value, iosstat);
 }
 
-int
+static int
 ios_inode_ctx_set(inode_t *inode, xlator_t *this, struct ios_stat *iosstat)
 {
     uint64_t iosstat64 = 0;
@@ -528,7 +528,7 @@ ios_inode_ctx_set(inode_t *inode, xlator_t *this, struct ios_stat *iosstat)
     return ret;
 }
 
-int
+static int
 ios_inode_ctx_get(inode_t *inode, xlator_t *this, struct ios_stat **iosstat)
 {
     uint64_t iosstat64 = 0;
@@ -621,7 +621,7 @@ ios_stats_cleanup(xlator_t *this, inode_t *inode)
         gf_log(this->name, GF_LOG_DEBUG, fmt);                                 \
     } while (0)
 
-int
+static int
 ios_dump_file_stats(struct ios_stat_head *list_head, xlator_t *this,
                     FILE *logfp)
 {
@@ -668,7 +668,7 @@ ios_dump_throughput_stats(struct ios_stat_head *list_head, xlator_t *this,
     return 0;
 }
 
-int
+static int
 _io_stats_get_key_prefix(xlator_t *this, char **key_prefix)
 {
     char *key_root = "gluster";
@@ -735,7 +735,7 @@ err:
     return ret;
 }
 
-int
+static int
 io_stats_dump_global_to_json_logfp(xlator_t *this,
                                    struct ios_global_stats *stats, time_t now,
                                    int interval, FILE *logfp)
@@ -944,7 +944,7 @@ out:
     return ret;
 }
 
-char *
+static char *
 _resolve_username(xlator_t *this, uid_t uid)
 {
     struct passwd pwd;
@@ -982,7 +982,7 @@ err:
     return ret;
 }
 
-char *
+static char *
 _resolve_group_name(xlator_t *this, gid_t gid)
 {
     struct group grp;
@@ -1127,7 +1127,7 @@ out:
  * This function writes out a latency sample to a given file descriptor
  * and beautifies the output in the process.
  */
-void
+static void
 _io_stats_write_latency_sample(xlator_t *this, ios_sample_t *sample,
                                FILE *logfp)
 {
@@ -1206,7 +1206,7 @@ out:
  * a reference to this, init's a new buffer, and then dumps out the
  * contents of the saved reference.
  */
-int
+static int
 io_stats_dump_latency_samples_logfp(xlator_t *this, FILE *logfp)
 {
     uint64_t i = 0;
@@ -1438,7 +1438,7 @@ io_stats_dump_global_to_logfp(xlator_t *this, struct ios_global_stats *stats,
     return 0;
 }
 
-int
+static int
 io_stats_dump_global_to_dict(xlator_t *this, struct ios_global_stats *stats,
                              time_t now, int interval, dict_t *dict)
 {
@@ -1588,7 +1588,7 @@ out:
     return ret;
 }
 
-int
+static int
 io_stats_dump_global(xlator_t *this, struct ios_global_stats *stats, time_t now,
                      int interval, struct ios_dump_args *args)
 {
@@ -1620,7 +1620,7 @@ io_stats_dump_global(xlator_t *this, struct ios_global_stats *stats, time_t now,
     return ret;
 }
 
-int
+static int
 ios_dump_args_init(struct ios_dump_args *args, ios_dump_type_t type,
                    void *output)
 {
@@ -1657,7 +1657,7 @@ ios_global_stats_clear(struct ios_global_stats *stats, time_t now)
     stats->started_at = now;
 }
 
-int
+static int
 io_stats_dump(xlator_t *this, struct ios_dump_args *args, ios_info_op_t op,
               gf_boolean_t is_peek)
 {
@@ -1702,7 +1702,7 @@ io_stats_dump(xlator_t *this, struct ios_dump_args *args, ios_info_op_t op,
     return 0;
 }
 
-int
+static int
 io_stats_dump_fd(xlator_t *this, struct ios_fd *iosfd)
 {
     struct ios_conf *conf = NULL;
@@ -1760,7 +1760,7 @@ io_stats_dump_fd(xlator_t *this, struct ios_fd *iosfd)
     return 0;
 }
 
-void
+static void
 collect_ios_latency_sample(struct ios_conf *conf, glusterfs_fop_t fop_type,
                            int64_t elapsed, call_frame_t *frame)
 {
@@ -1824,7 +1824,7 @@ update_ios_latency_stats(struct ios_global_stats *stats, int64_t elapsed,
                                        GF_ATOMIC_GET(stats->fop_hits[op]);
 }
 
-int
+static int
 update_ios_latency(struct ios_conf *conf, call_frame_t *frame,
                    glusterfs_fop_t op)
 {
@@ -1988,7 +1988,7 @@ out:
     return iosstat;
 }
 
-int
+static int
 io_stats_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -2043,7 +2043,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 io_stats_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -2107,7 +2107,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 io_stats_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *buf,
                   dict_t *xdata)
@@ -2117,7 +2117,7 @@ io_stats_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iovec *vector,
                    int32_t count, struct iatt *buf, struct iobref *iobref,
@@ -2149,7 +2149,7 @@ io_stats_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                     struct iatt *postbuf, dict_t *xdata)
@@ -2175,7 +2175,7 @@ io_stats_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_copy_file_range_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                              int32_t op_ret, int32_t op_errno,
                              struct iatt *stbuf, struct iatt *prebuf_dst,
@@ -2188,7 +2188,7 @@ io_stats_copy_file_range_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, gf_dirent_t *buf,
                       dict_t *xdata)
@@ -2211,7 +2211,7 @@ io_stats_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, gf_dirent_t *buf,
                      dict_t *xdata)
@@ -2221,7 +2221,7 @@ io_stats_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -2231,7 +2231,7 @@ io_stats_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *preop,
                      struct iatt *postop, dict_t *xdata)
@@ -2241,7 +2241,7 @@ io_stats_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                     struct iatt *postparent, dict_t *xdata)
@@ -2252,7 +2252,7 @@ io_stats_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *buf,
                     struct iatt *preoldparent, struct iatt *postoldparent,
@@ -2265,7 +2265,7 @@ io_stats_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, const char *buf,
                       struct iatt *sbuf, dict_t *xdata)
@@ -2275,7 +2275,7 @@ io_stats_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, dict_t *xdata, struct iatt *postparent)
@@ -2286,7 +2286,7 @@ io_stats_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, inode_t *inode,
                      struct iatt *buf, struct iatt *preparent,
@@ -2298,7 +2298,7 @@ io_stats_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, struct iatt *preparent,
@@ -2310,7 +2310,7 @@ io_stats_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, struct iatt *preparent,
@@ -2337,7 +2337,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 io_stats_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -2349,7 +2349,7 @@ io_stats_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2358,7 +2358,7 @@ io_stats_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -2380,7 +2380,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 io_stats_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                    struct iatt *postparent, dict_t *xdata)
@@ -2392,7 +2392,7 @@ io_stats_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                       struct iatt *postbuf, dict_t *xdata)
@@ -2403,7 +2403,7 @@ io_stats_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                     dict_t *xdata)
@@ -2413,7 +2413,7 @@ io_stats_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2422,7 +2422,7 @@ io_stats_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *dict,
                       dict_t *xdata)
@@ -2432,7 +2432,7 @@ io_stats_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2441,7 +2441,7 @@ io_stats_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2450,7 +2450,7 @@ io_stats_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fgetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *dict,
                        dict_t *xdata)
@@ -2460,7 +2460,7 @@ io_stats_fgetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2469,7 +2469,7 @@ io_stats_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2478,7 +2478,7 @@ io_stats_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2487,7 +2487,7 @@ io_stats_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                        struct iatt *postbuf, dict_t *xdata)
@@ -2498,7 +2498,7 @@ io_stats_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *buf,
                    dict_t *xdata)
@@ -2508,7 +2508,7 @@ io_stats_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                        struct iatt *postbuf, dict_t *xdata)
@@ -2519,7 +2519,7 @@ io_stats_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -2530,7 +2530,7 @@ io_stats_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                       struct iatt *postbuf, dict_t *xdata)
@@ -2541,7 +2541,7 @@ io_stats_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 io_stats_ipc_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2550,7 +2550,7 @@ io_stats_ipc_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct gf_flock *lock,
                 dict_t *xdata)
@@ -2560,7 +2560,7 @@ io_stats_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2569,7 +2569,7 @@ io_stats_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fentrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2578,7 +2578,7 @@ io_stats_fentrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_rchecksum_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, uint32_t weak_checksum,
                        uint8_t *strong_checksum, dict_t *xdata)
@@ -2589,7 +2589,7 @@ io_stats_rchecksum_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_seek_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, off_t offset, dict_t *xdata)
 {
@@ -2598,7 +2598,7 @@ io_stats_seek_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_lease_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct gf_lease *lease,
                    dict_t *xdata)
@@ -2608,7 +2608,7 @@ io_stats_lease_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_getactivelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno,
                          lock_migration_info_t *locklist, dict_t *xdata)
@@ -2618,7 +2618,7 @@ io_stats_getactivelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_setactivelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2627,7 +2627,7 @@ io_stats_setactivelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_compound_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, void *data,
                       dict_t *xdata)
@@ -2637,7 +2637,7 @@ io_stats_compound_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *dict,
                      dict_t *xdata)
@@ -2647,7 +2647,7 @@ io_stats_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_fxattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *dict,
                       dict_t *xdata)
@@ -2657,7 +2657,7 @@ io_stats_fxattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_inodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2666,7 +2666,7 @@ io_stats_inodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                  loc_t *loc, const char *basename, entrylk_cmd cmd,
                  entrylk_type type, dict_t *xdata)
@@ -2679,7 +2679,7 @@ io_stats_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 io_stats_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                   fd_t *fd, const char *basename, entrylk_cmd cmd,
                   entrylk_type type, dict_t *xdata)
@@ -2692,7 +2692,7 @@ io_stats_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 io_stats_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                  loc_t *loc, int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -2704,7 +2704,7 @@ io_stats_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 io_stats_finodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2713,7 +2713,7 @@ io_stats_finodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 io_stats_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                   fd_t *fd, int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -2725,7 +2725,7 @@ io_stats_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 io_stats_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
                  gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -2736,7 +2736,7 @@ io_stats_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 io_stats_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                   gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -2747,7 +2747,7 @@ io_stats_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 io_stats_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     START_FOP_LATENCY(frame);
@@ -2757,7 +2757,7 @@ io_stats_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 io_stats_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     START_FOP_LATENCY(frame);
@@ -2767,7 +2767,7 @@ io_stats_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 io_stats_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
                   dict_t *xdata)
 {
@@ -2778,7 +2778,7 @@ io_stats_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int
+static int
 io_stats_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                dev_t dev, mode_t umask, dict_t *xdata)
 {
@@ -2789,7 +2789,7 @@ io_stats_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 io_stats_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                mode_t umask, dict_t *xdata)
 {
@@ -2803,7 +2803,7 @@ io_stats_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 io_stats_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
                 dict_t *xdata)
 {
@@ -2814,7 +2814,7 @@ io_stats_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
     return 0;
 }
 
-int
+static int
 io_stats_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                dict_t *xdata)
 {
@@ -2825,7 +2825,7 @@ io_stats_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
     return 0;
 }
 
-int
+static int
 io_stats_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
                  loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -2836,7 +2836,7 @@ io_stats_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
     return 0;
 }
 
-int
+static int
 io_stats_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                 loc_t *newloc, dict_t *xdata)
 {
@@ -2847,7 +2847,7 @@ io_stats_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
     return 0;
 }
 
-int
+static int
 io_stats_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
               dict_t *xdata)
 {
@@ -2858,7 +2858,7 @@ io_stats_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int
+static int
 io_stats_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                  struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2869,7 +2869,7 @@ io_stats_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 io_stats_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                   dict_t *xdata)
 {
@@ -2880,7 +2880,7 @@ io_stats_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int
+static int
 io_stats_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
               fd_t *fd, dict_t *xdata)
 {
@@ -2894,7 +2894,7 @@ io_stats_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 io_stats_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
                 mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -2909,7 +2909,7 @@ io_stats_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 io_stats_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -2922,7 +2922,7 @@ io_stats_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 io_stats_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                 struct iovec *vector, int32_t count, off_t offset,
                 uint32_t flags, struct iobref *iobref, dict_t *xdata)
@@ -2942,7 +2942,7 @@ io_stats_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 io_stats_copy_file_range(call_frame_t *frame, xlator_t *this, fd_t *fd_in,
                          off_t off_in, fd_t *fd_out, off_t off_out, size_t len,
                          uint32_t flags, dict_t *xdata)
@@ -2955,7 +2955,7 @@ io_stats_copy_file_range(call_frame_t *frame, xlator_t *this, fd_t *fd_in,
     return 0;
 }
 
-int
+static int
 io_stats_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     START_FOP_LATENCY(frame);
@@ -2965,7 +2965,7 @@ io_stats_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 io_stats_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     START_FOP_LATENCY(frame);
@@ -2975,7 +2975,7 @@ io_stats_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 io_stats_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
                dict_t *xdata)
 {
@@ -2986,7 +2986,7 @@ io_stats_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int
+static int
 conditional_dump(dict_t *dict, char *key, data_t *value, void *data)
 {
     struct {
@@ -3093,7 +3093,7 @@ conditional_dump(dict_t *dict, char *key, data_t *value, void *data)
     return 0;
 }
 
-int
+static int
 _ios_destroy_dump_thread(struct ios_conf *conf)
 {
     conf->dump_thread_should_die = _gf_true;
@@ -3104,7 +3104,7 @@ _ios_destroy_dump_thread(struct ios_conf *conf)
     return 0;
 }
 
-void *
+static void *
 _ios_dump_thread(xlator_t *this)
 {
     struct ios_conf *conf = NULL;
@@ -3229,7 +3229,7 @@ match_special_xattr(dict_t *d, char *k, data_t *val, void *mdata)
     return ret;
 }
 
-int
+static int
 io_stats_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                   int32_t flags, dict_t *xdata)
 {
@@ -3253,7 +3253,7 @@ io_stats_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
     return 0;
 }
 
-int
+static int
 io_stats_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   const char *name, dict_t *xdata)
 {
@@ -3264,7 +3264,7 @@ io_stats_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 io_stats_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                      const char *name, dict_t *xdata)
 {
@@ -3275,7 +3275,7 @@ io_stats_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 io_stats_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                    int32_t flags, dict_t *xdata)
 {
@@ -3286,7 +3286,7 @@ io_stats_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     return 0;
 }
 
-int
+static int
 io_stats_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    const char *name, dict_t *xdata)
 {
@@ -3297,7 +3297,7 @@ io_stats_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 io_stats_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                       const char *name, dict_t *xdata)
 {
@@ -3308,7 +3308,7 @@ io_stats_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 io_stats_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
                  dict_t *xdata)
 {
@@ -3319,7 +3319,7 @@ io_stats_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int
+static int
 io_stats_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                   off_t offset, dict_t *dict)
 {
@@ -3331,7 +3331,7 @@ io_stats_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 io_stats_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                  off_t offset, dict_t *xdata)
 {
@@ -3342,7 +3342,7 @@ io_stats_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 io_stats_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd,
                   int32_t datasync, dict_t *xdata)
 {
@@ -3353,7 +3353,7 @@ io_stats_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 io_stats_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
                 dict_t *xdata)
 {
@@ -3364,7 +3364,7 @@ io_stats_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int
+static int
 io_stats_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                    dict_t *xdata)
 {
@@ -3375,7 +3375,7 @@ io_stats_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 io_stats_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                   struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -3386,7 +3386,7 @@ io_stats_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 io_stats_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     START_FOP_LATENCY(frame);
@@ -3396,7 +3396,7 @@ io_stats_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 io_stats_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
                    off_t offset, size_t len, dict_t *xdata)
 {
@@ -3409,7 +3409,7 @@ io_stats_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
     return 0;
 }
 
-int
+static int
 io_stats_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                  size_t len, dict_t *xdata)
 {
@@ -3421,7 +3421,7 @@ io_stats_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 io_stats_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                   off_t len, dict_t *xdata)
 {
@@ -3433,7 +3433,7 @@ io_stats_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 io_stats_ipc(call_frame_t *frame, xlator_t *this, int32_t op, dict_t *xdata)
 {
     START_FOP_LATENCY(frame);
@@ -3443,7 +3443,7 @@ io_stats_ipc(call_frame_t *frame, xlator_t *this, int32_t op, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 io_stats_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
             struct gf_flock *lock, dict_t *xdata)
 {
@@ -3454,7 +3454,7 @@ io_stats_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int
+static int
 io_stats_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                    int32_t len, dict_t *xdata)
 {
@@ -3465,7 +3465,7 @@ io_stats_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 io_stats_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
               gf_seek_what_t what, dict_t *xdata)
 {
@@ -3476,7 +3476,7 @@ io_stats_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 io_stats_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
                struct gf_lease *lease, dict_t *xdata)
 {
@@ -3487,7 +3487,7 @@ io_stats_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 io_stats_getactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc,
                      dict_t *xdata)
 {
@@ -3498,7 +3498,7 @@ io_stats_getactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 io_stats_setactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc,
                      lock_migration_info_t *locklist, dict_t *xdata)
 {
@@ -3509,7 +3509,7 @@ io_stats_setactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 io_stats_compound(call_frame_t *frame, xlator_t *this, void *args,
                   dict_t *xdata)
 {
@@ -3520,7 +3520,7 @@ io_stats_compound(call_frame_t *frame, xlator_t *this, void *args,
     return 0;
 }
 
-int
+static int
 io_stats_release(xlator_t *this, fd_t *fd)
 {
     struct ios_fd *iosfd = NULL;
@@ -3548,7 +3548,7 @@ io_stats_release(xlator_t *this, fd_t *fd)
     return 0;
 }
 
-int
+static int
 io_stats_releasedir(xlator_t *this, fd_t *fd)
 {
     BUMP_FOP(RELEASEDIR);
@@ -3556,7 +3556,7 @@ io_stats_releasedir(xlator_t *this, fd_t *fd)
     return 0;
 }
 
-int
+static int
 io_stats_forget(xlator_t *this, inode_t *inode)
 {
     BUMP_FOP(FORGET);
@@ -3679,7 +3679,7 @@ io_stats_clear(struct ios_conf *conf)
     UNLOCK(&conf->lock);
 }
 
-int32_t
+static int32_t
 io_priv(xlator_t *this)
 {
     int i;
@@ -3787,7 +3787,7 @@ xlator_set_loglevel(xlator_t *this, int log_level)
     }
 }
 
-void
+static void
 ios_sample_buf_size_configure(char *name, struct ios_conf *conf)
 {
     conf->ios_sample_buf_size = 1024;
@@ -3833,7 +3833,7 @@ gf_check_logger(const char *value)
     return logger;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     struct ios_conf *conf = NULL;
@@ -3938,7 +3938,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -3968,7 +3968,7 @@ gf_dnscache_deinit(struct dnscache *cache)
     GF_FREE(cache);
 }
 
-void
+static void
 ios_conf_destroy(struct ios_conf *conf)
 {
     if (!conf)
@@ -4031,7 +4031,7 @@ gf_dnscache_init(time_t ttl)
     return cache;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     struct ios_conf *conf = NULL;
@@ -4185,7 +4185,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     struct ios_conf *conf = NULL;
@@ -4201,7 +4201,7 @@ fini(xlator_t *this)
     return;
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     int ret = 0;

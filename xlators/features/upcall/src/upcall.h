@@ -95,8 +95,6 @@ upcall_local_wipe(upcall_local_t *local);
 int
 upcall_cleanup_inode_ctx(xlator_t *this, inode_t *inode);
 
-void *
-upcall_reaper_thread(void *data);
 int
 upcall_reaper_thread_init(xlator_t *this);
 

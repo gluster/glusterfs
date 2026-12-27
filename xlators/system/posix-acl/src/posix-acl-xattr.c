@@ -19,7 +19,7 @@
 #include "posix-acl.h"
 #include "posix-acl-xattr.h"
 
-int
+static int
 posix_ace_cmp(const void *val1, const void *val2)
 {
     const struct posix_ace *ace1 = NULL;
@@ -36,7 +36,7 @@ posix_ace_cmp(const void *val1, const void *val2)
     return ret;
 }
 
-void
+static void
 posix_acl_normalize(xlator_t *this, struct posix_acl *acl)
 {
     qsort(acl->entries, acl->count, sizeof(struct posix_ace *), posix_ace_cmp);

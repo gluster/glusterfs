@@ -16,7 +16,10 @@
 
 #include <netdb.h>
 
-void
+static void
+glusterd_peer_hostname_free(glusterd_peer_hostname_t *name);
+
+static void
 glusterd_peerinfo_destroy(struct rcu_head *head)
 {
     int32_t ret = -1;
@@ -571,7 +574,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_peer_hostname_new(const char *hostname,
                            glusterd_peer_hostname_t **name)
 {
@@ -600,7 +603,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_peer_hostname_free(glusterd_peer_hostname_t *name)
 {
     if (!name)

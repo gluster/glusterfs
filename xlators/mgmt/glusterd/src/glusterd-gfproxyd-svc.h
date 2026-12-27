@@ -27,17 +27,5 @@ void
 glusterd_gfproxydsvc_build(glusterd_svc_t *svc);
 
 int
-glusterd_gfproxydsvc_manager(glusterd_svc_t *svc, void *data, int flags);
-
-int
-glusterd_gfproxydsvc_start(glusterd_svc_t *svc, int flags);
-
-int
-glusterd_gfproxydsvc_stop(glusterd_svc_t *svc, int sig);
-
-int
-glusterd_gfproxydsvc_reconfigure(glusterd_volinfo_t *volinfo);
-
-int
 glusterd_gfproxydsvc_restart(void);
 #endif

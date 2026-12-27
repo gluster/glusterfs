@@ -19,6 +19,9 @@
 #include "glusterd-snapshot-utils.h"
 #include <sys/uio.h>
 
+static void
+glusterd_set_opinfo(char *errstr, int32_t op_errno, int32_t op_ret);
+
 #define SERVER_PATH_MAX (16 * 1024)
 
 #define GLUSTERD_STACK_DESTROY(frame)                                          \
@@ -210,7 +213,7 @@ glusterd_big_locked_cbk(struct rpc_req *req, struct iovec *iov, int count,
     return ret;
 }
 
-int
+static int
 __glusterd_probe_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -409,7 +412,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_probe_cbk(struct rpc_req *req, struct iovec *iov, int count,
                    void *myframe)
 {
@@ -417,7 +420,7 @@ glusterd_probe_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_probe_cbk);
 }
 
-int
+static int
 __glusterd_friend_add_cbk(struct rpc_req *req, struct iovec *iov, int count,
                           void *myframe)
 {
@@ -519,7 +522,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_friend_add_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -527,7 +530,7 @@ glusterd_friend_add_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_friend_add_cbk);
 }
 
-int
+static int
 __glusterd_friend_remove_cbk(struct rpc_req *req, struct iovec *iov, int count,
                              void *myframe)
 {
@@ -630,7 +633,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_friend_remove_cbk(struct rpc_req *req, struct iovec *iov, int count,
                            void *myframe)
 {
@@ -638,7 +641,7 @@ glusterd_friend_remove_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_friend_remove_cbk);
 }
 
-int32_t
+static int32_t
 __glusterd_friend_update_cbk(struct rpc_req *req, struct iovec *iov, int count,
                              void *myframe)
 {
@@ -673,7 +676,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_friend_update_cbk(struct rpc_req *req, struct iovec *iov, int count,
                            void *myframe)
 {
@@ -681,7 +684,7 @@ glusterd_friend_update_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_friend_update_cbk);
 }
 
-int32_t
+static int32_t
 __glusterd_cluster_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                             void *myframe)
 {
@@ -778,7 +781,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_cluster_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                           void *myframe)
 {
@@ -786,7 +789,7 @@ glusterd_cluster_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_cluster_lock_cbk);
 }
 
-void
+static void
 glusterd_set_opinfo(char *errstr, int32_t op_errno, int32_t op_ret)
 {
     opinfo.op_errstr = gf_strdup(errstr);
@@ -892,7 +895,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_mgmt_v3_lock_peers_cbk(struct rpc_req *req, struct iovec *iov,
                                 int count, void *myframe)
 {
@@ -999,7 +1002,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_mgmt_v3_unlock_peers_cbk(struct rpc_req *req, struct iovec *iov,
                                   int count, void *myframe)
 {
@@ -1007,7 +1010,7 @@ glusterd_mgmt_v3_unlock_peers_cbk(struct rpc_req *req, struct iovec *iov,
                                    glusterd_mgmt_v3_unlock_peers_cbk_fn);
 }
 
-int32_t
+static int32_t
 __glusterd_cluster_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                               void *myframe)
 {
@@ -1097,7 +1100,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_cluster_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                             void *myframe)
 {
@@ -1105,7 +1108,7 @@ glusterd_cluster_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_cluster_unlock_cbk);
 }
 
-int32_t
+static int32_t
 __glusterd_stage_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1234,7 +1237,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_stage_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -1242,7 +1245,7 @@ glusterd_stage_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_stage_op_cbk);
 }
 
-int32_t
+static int32_t
 __glusterd_commit_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                          void *myframe)
 {
@@ -1404,7 +1407,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_commit_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1412,7 +1415,7 @@ glusterd_commit_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_commit_op_cbk);
 }
 
-int32_t
+static int32_t
 glusterd_rpc_probe(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_probe_req req = {
@@ -1466,7 +1469,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_rpc_friend_add(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_friend_req req = {
@@ -1572,7 +1575,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_rpc_friend_remove(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_friend_req req = {
@@ -1618,7 +1621,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_rpc_friend_update(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_friend_update req = {
@@ -1662,7 +1665,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_cluster_lock(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_cluster_lock_req req = {
@@ -1692,7 +1695,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_mgmt_v3_lock_peers(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_v3_lock_req req = {
@@ -1764,7 +1767,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_mgmt_v3_unlock_peers(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_v3_unlock_req req = {
@@ -1837,7 +1840,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_cluster_unlock(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_cluster_lock_req req = {
@@ -1868,7 +1871,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_stage_op(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_stage_op_req req = {
@@ -1940,7 +1943,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_commit_op(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_commit_op_req req = {
@@ -2012,7 +2015,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 __glusterd_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -2133,7 +2136,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -2141,7 +2144,7 @@ glusterd_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    __glusterd_brick_op_cbk);
 }
 
-int32_t
+static int32_t
 glusterd_brick_op(call_frame_t *frame, xlator_t *this, void *data)
 {
     gd1_mgmt_brick_op_req *req = NULL;

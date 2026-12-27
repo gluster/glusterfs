@@ -32,7 +32,7 @@ typedef struct _fuse_async {
 
 static int gf_fuse_xattr_enotsup_log;
 
-void
+static void
 fini(xlator_t *this_xl);
 
 static int32_t
@@ -75,7 +75,7 @@ fuse_forget_cbk(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-fuse_fd_ctx_t *
+static fuse_fd_ctx_t *
 __fuse_fd_ctx_check_n_create(xlator_t *this, fd_t *fd)
 {
     int32_t ret = 0;
@@ -99,7 +99,7 @@ out:
     return fd_ctx;
 }
 
-fuse_fd_ctx_t *
+static fuse_fd_ctx_t *
 fuse_fd_ctx_check_n_create(xlator_t *this, fd_t *fd)
 {
     fuse_fd_ctx_t *fd_ctx = NULL;
@@ -591,7 +591,7 @@ send_fuse_timed(xlator_t *this, fuse_timed_message_t *dmsg)
     pthread_mutex_unlock(&priv->timed_mutex);
 }
 
-fuse_interrupt_record_t *
+static fuse_interrupt_record_t *
 fuse_interrupt_record_new(fuse_in_header_t *finh,
                           fuse_interrupt_handler_t handler)
 {
@@ -631,7 +631,7 @@ fuse_interrupt_record_free(fuse_interrupt_record_t *fir, void **datap)
     GF_FREE(fir);
 }
 
-void
+static void
 fuse_interrupt_record_insert(xlator_t *this, fuse_interrupt_record_t *fir)
 {
     fuse_private_t *priv = NULL;
@@ -776,7 +776,7 @@ out:
  * Function to be called in fop cbk context (if the fop engages
  * with interrupt handling).
  */
-gf_boolean_t
+static gf_boolean_t
 fuse_interrupt_finish_fop(call_frame_t *frame, xlator_t *this,
                           gf_boolean_t sync, void **datap)
 {
@@ -862,7 +862,7 @@ fuse_interrupt_finish_fop(call_frame_t *frame, xlator_t *this,
 /*
  * Function to be called in interrupt handler context.
  */
-void
+static void
 fuse_interrupt_finish_interrupt(xlator_t *this, fuse_interrupt_record_t *fir,
                                 fuse_interrupt_state_t intstat,
                                 gf_boolean_t sync, void **datap)
@@ -1135,7 +1135,7 @@ fuse_fop_resume(fuse_state_t *state)
     fn(state);
 }
 
-void
+static void
 fuse_lookup_resume(fuse_state_t *state)
 {
     if (!state->loc.parent && !state->loc.inode) {
@@ -1424,7 +1424,7 @@ fuse_root_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_getattr_resume(fuse_state_t *state)
 {
     if (!state->loc.inode && !(state->fd && state->fd->inode)) {
@@ -1548,7 +1548,7 @@ out:
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 direct_io_mode(dict_t *xdata)
 {
     if (xdata && dict_get(xdata, "direct-io-mode"))
@@ -1782,7 +1782,7 @@ fattr_to_gf_set_attr(int32_t valid)
     (FATTR_SIZE | FATTR_UID | FATTR_GID | FATTR_ATIME | FATTR_MTIME |          \
      FATTR_MODE)
 
-void
+static void
 fuse_setattr_resume(fuse_state_t *state)
 {
     if (!state->fd && !state->loc.inode) {
@@ -2081,7 +2081,7 @@ fuse_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_access_resume(fuse_state_t *state)
 {
     if (!state->loc.inode) {
@@ -2166,7 +2166,7 @@ fuse_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_readlink_resume(fuse_state_t *state)
 {
     if (!state->loc.inode) {
@@ -2206,7 +2206,7 @@ fuse_readlink(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_mknod_resume(fuse_state_t *state)
 {
     if (!state->loc.parent) {
@@ -2280,7 +2280,7 @@ fuse_mknod(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_mkdir_resume(fuse_state_t *state)
 {
     if (!state->loc.parent) {
@@ -2349,7 +2349,7 @@ fuse_mkdir(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_unlink_resume(fuse_state_t *state)
 {
     if (!state->loc.parent || !state->loc.inode) {
@@ -2385,7 +2385,7 @@ fuse_unlink(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_rmdir_resume(fuse_state_t *state)
 {
     if (!state->loc.parent || !state->loc.inode) {
@@ -2421,7 +2421,7 @@ fuse_rmdir(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_symlink_resume(fuse_state_t *state)
 {
     if (!state->loc.parent) {
@@ -2480,7 +2480,7 @@ fuse_symlink(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-int
+static int
 fuse_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *buf,
                 struct iatt *preoldparent, struct iatt *postoldparent,
@@ -2543,7 +2543,7 @@ fuse_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_rename_resume(fuse_state_t *state)
 {
     char loc_uuid[64] = {
@@ -2614,7 +2614,7 @@ fuse_rename(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_link_resume(fuse_state_t *state)
 {
     if (!state->loc2.inode || !state->loc.parent) {
@@ -2776,7 +2776,7 @@ out:
     return 0;
 }
 
-void
+static void
 fuse_create_resume(fuse_state_t *state)
 {
     fd_t *fd = NULL;
@@ -2884,7 +2884,7 @@ fuse_create(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_open_resume(fuse_state_t *state)
 {
     fd_t *fd = NULL;
@@ -3006,7 +3006,7 @@ fuse_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_readv_resume(fuse_state_t *state)
 {
     gf_log("glusterfs-fuse", GF_LOG_TRACE,
@@ -3094,7 +3094,7 @@ fuse_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_write_resume(fuse_state_t *state)
 {
     struct iobref *iobref = NULL;
@@ -3238,7 +3238,7 @@ fuse_copy_file_range_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_copy_file_range_resume(fuse_state_t *state)
 {
     char fd_uuid_str[64] = {0}, fd_dst_uuid_str[64] = {0};
@@ -3350,7 +3350,7 @@ fuse_lseek(xlator_t *this, fuse_in_header_t *finh, void *msg,
 }
 #endif /* FUSE_KERNEL_MINOR_VERSION >= 24 && HAVE_SEEK_HOLE */
 
-void
+static void
 fuse_flush_resume(fuse_state_t *state)
 {
     FUSE_FOP(state, fuse_flush_cbk, GF_FOP_FLUSH, flush, state->fd,
@@ -3414,7 +3414,7 @@ fuse_flush(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-int
+static int
 fuse_internal_release(xlator_t *this, fd_t *fd)
 {
     /* This is important we cleanup our context here to avoid a leak
@@ -3466,7 +3466,7 @@ out:
     return;
 }
 
-void
+static void
 fuse_fsync_resume(fuse_state_t *state)
 {
     gf_log("glusterfs-fuse", GF_LOG_TRACE, "%" PRIu64 ": FSYNC %p",
@@ -3497,7 +3497,7 @@ fuse_fsync(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_opendir_resume(fuse_state_t *state)
 {
     fd_t *fd = NULL;
@@ -3649,7 +3649,7 @@ out:
     return 0;
 }
 
-void
+static void
 fuse_readdir_resume(fuse_state_t *state)
 {
     gf_log("glusterfs-fuse", GF_LOG_TRACE,
@@ -3803,7 +3803,7 @@ out:
     return 0;
 }
 
-void
+static void
 fuse_readdirp_resume(fuse_state_t *state)
 {
     gf_log("glusterfs-fuse", GF_LOG_TRACE,
@@ -3919,7 +3919,7 @@ out:
     return;
 }
 
-void
+static void
 fuse_fsyncdir_resume(fuse_state_t *state)
 {
     FUSE_FOP(state, fuse_err_cbk, GF_FOP_FSYNCDIR, fsyncdir, state->fd,
@@ -3999,7 +3999,7 @@ fuse_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_statfs_resume(fuse_state_t *state)
 {
     if (!state->loc.inode) {
@@ -4036,7 +4036,7 @@ fuse_statfs(xlator_t *this, fuse_in_header_t *finh, void *msg,
     fuse_resolve_and_resume(state, fuse_statfs_resume);
 }
 
-void
+static void
 fuse_setxattr_resume(fuse_state_t *state)
 {
     if (!state->loc.inode) {
@@ -4359,7 +4359,7 @@ out:
     return 0;
 }
 
-void
+static void
 fuse_getxattr_resume(fuse_state_t *state)
 {
     char *value = NULL;
@@ -4509,7 +4509,7 @@ err:
     return;
 }
 
-void
+static void
 fuse_listxattr_resume(fuse_state_t *state)
 {
     if (!state->loc.inode) {
@@ -4566,7 +4566,7 @@ fuse_listxattr(xlator_t *this, fuse_in_header_t *finh, void *msg,
     return;
 }
 
-void
+static void
 fuse_removexattr_resume(fuse_state_t *state)
 {
     if (!state->loc.inode) {
@@ -4699,7 +4699,7 @@ fuse_getlk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 fuse_getlk_resume(fuse_state_t *state)
 {
     gf_log("glusterfs-fuse", GF_LOG_TRACE, "%" PRIu64 ": GETLK %p",
@@ -4866,7 +4866,7 @@ err:
     }
 }
 
-void
+static void
 fuse_setlk_resume(fuse_state_t *state)
 {
     fuse_interrupt_record_t *fir = NULL;
@@ -5335,7 +5335,7 @@ fuse_destroy(xlator_t *this, fuse_in_header_t *finh, void *msg,
     GF_FREE(finh);
 }
 
-int
+static int
 fuse_first_lookup(xlator_t *this)
 {
     fuse_private_t *priv = NULL;
@@ -5383,7 +5383,7 @@ out:
     return ret;
 }
 
-int
+static int
 fuse_nameless_lookup(xlator_t *this, xlator_t *xl, uuid_t gfid, loc_t *loc)
 {
     int ret = -1;
@@ -5435,7 +5435,7 @@ out:
     return ret;
 }
 
-int
+static int
 fuse_migrate_fd_open(xlator_t *this, fd_t *basefd, fd_t *oldfd,
                      xlator_t *old_subvol, xlator_t *new_subvol)
 {
@@ -5547,7 +5547,7 @@ out:
     return ret;
 }
 
-int
+static int
 fuse_migrate_locks(xlator_t *this, fd_t *basefd, fd_t *oldfd,
                    xlator_t *old_subvol, xlator_t *new_subvol)
 {
@@ -5739,7 +5739,7 @@ out:
     return ret;
 }
 
-int
+static int
 fuse_handle_opened_fds(xlator_t *this, xlator_t *old_subvol,
                        xlator_t *new_subvol)
 {
@@ -5819,7 +5819,7 @@ out:
     return 0;
 }
 
-fuse_graph_switch_args_t *
+static fuse_graph_switch_args_t *
 fuse_graph_switch_args_alloc(void)
 {
     fuse_graph_switch_args_t *args = NULL;
@@ -5833,7 +5833,7 @@ out:
     return args;
 }
 
-void
+static void
 fuse_graph_switch_args_destroy(fuse_graph_switch_args_t *args)
 {
     if (args == NULL) {
@@ -5845,7 +5845,7 @@ out:
     return;
 }
 
-int
+static int
 fuse_handle_graph_switch(xlator_t *this, xlator_t *old_subvol,
                          xlator_t *new_subvol)
 {
@@ -5889,7 +5889,7 @@ out:
     return ret;
 }
 
-int
+static int
 fuse_graph_sync(xlator_t *this)
 {
     fuse_private_t *priv = NULL;
@@ -5954,7 +5954,7 @@ unlock:
     return 0;
 }
 
-int
+static int
 fuse_get_mount_status(xlator_t *this)
 {
     int kid_status = -1;
@@ -6324,7 +6324,7 @@ fuse_thread_proc(void *data)
     return NULL;
 }
 
-int32_t
+static int32_t
 fuse_itable_dump(xlator_t *this)
 {
     fuse_private_t *priv = NULL;
@@ -6342,7 +6342,7 @@ fuse_itable_dump(xlator_t *this)
     return 0;
 }
 
-int32_t
+static int32_t
 fuse_priv_dump(xlator_t *this)
 {
     fuse_private_t *private = NULL;
@@ -6400,7 +6400,7 @@ dump_history_fuse(circular_buffer_t *cb, void *data)
     gf_proc_dump_write("message", "%s\n", (char *)cb->data);
 }
 
-int
+static int
 fuse_history_dump(xlator_t *this)
 {
     int ret = -1;
@@ -6425,7 +6425,7 @@ out:
     return ret;
 }
 
-int
+static int
 fuse_graph_setup(xlator_t *this, glusterfs_graph_t *graph)
 {
     inode_table_t *itable = NULL;
@@ -6493,7 +6493,7 @@ unlock:
     return ret;
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     int i = 0;
@@ -6608,7 +6608,7 @@ notify(xlator_t *this, int32_t event, void *data, ...)
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -6672,7 +6672,7 @@ fuse_dumper(xlator_t *this, fuse_in_header_t *finh, void *msg,
     priv->fuse_ops0[finh->opcode](this, finh, msg, iobuf);
 }
 
-int
+static int
 init(xlator_t *this_xl)
 {
     int ret = 0;
@@ -7053,7 +7053,7 @@ cleanup_exit:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this_xl)
 {
     fuse_private_t *priv = NULL;

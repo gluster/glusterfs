@@ -38,7 +38,7 @@ nfs3_fh_validate(struct nfs3_fh *fh)
     return 1;
 }
 
-void
+static void
 nfs3_fh_init(struct nfs3_fh *fh, struct iatt *buf)
 {
     if ((!fh) || (!buf))

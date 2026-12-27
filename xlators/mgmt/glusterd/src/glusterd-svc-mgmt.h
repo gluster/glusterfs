@@ -89,12 +89,6 @@ void
 glusterd_svc_build_logfile_path(char *server, char *logdir, char *logfile,
                                 size_t len);
 
-void
-glusterd_svc_build_svcdir(char *server, char *workdir, char *path, size_t len);
-
-void
-glusterd_svc_build_rundir(char *server, char *workdir, char *path, size_t len);
-
 int
 glusterd_svc_reconfigure(int (*create_volfile)(void));
 

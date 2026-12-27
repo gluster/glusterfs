@@ -460,7 +460,7 @@ shard_inode_ctx_get_all(inode_t *inode, xlator_t *this,
     return ret;
 }
 
-int
+static int
 __shard_inode_ctx_fill_iatt_from_cache(inode_t *inode, xlator_t *this,
                                        struct iatt *buf,
                                        gf_boolean_t *need_refresh)
@@ -483,7 +483,7 @@ __shard_inode_ctx_fill_iatt_from_cache(inode_t *inode, xlator_t *this,
     return 0;
 }
 
-int
+static int
 shard_inode_ctx_fill_iatt_from_cache(inode_t *inode, xlator_t *this,
                                      struct iatt *buf,
                                      gf_boolean_t *need_refresh)
@@ -500,7 +500,7 @@ shard_inode_ctx_fill_iatt_from_cache(inode_t *inode, xlator_t *this,
     return ret;
 }
 
-void
+static void
 shard_local_wipe(shard_local_t *local)
 {
     int i = 0;
@@ -1007,11 +1007,11 @@ shard_initiate_evicted_inode_fsync(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 shard_common_inode_write_post_lookup_shards_handler(call_frame_t *frame,
                                                     xlator_t *this);
 
-int
+static int
 shard_common_resolve_shards(call_frame_t *frame, xlator_t *this,
                             shard_post_resolve_fop_handler_t post_res_handler)
 {
@@ -1146,7 +1146,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_set_size_attrs(int64_t size, int64_t block_count, int64_t **size_attr_p)
 {
     int ret = -1;
@@ -1174,7 +1174,7 @@ out:
     return ret;
 }
 
-int
+static int
 shard_update_file_size(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        loc_t *loc, shard_post_update_size_fop_handler_t handler)
 {
@@ -1309,7 +1309,7 @@ out:
     return 0;
 }
 
-int
+static int
 shard_refresh_internal_dir(call_frame_t *frame, xlator_t *this,
                            shard_internal_dir_type_t type)
 {
@@ -1362,7 +1362,7 @@ out:
     return 0;
 }
 
-int
+static int
 shard_lookup_internal_dir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                               int32_t op_ret, int32_t op_errno, inode_t *inode,
                               struct iatt *buf, dict_t *xdata,
@@ -1405,7 +1405,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 shard_lookup_internal_dir(call_frame_t *frame, xlator_t *this,
                           shard_post_resolve_fop_handler_t post_res_handler,
                           shard_internal_dir_type_t type)
@@ -1503,13 +1503,13 @@ shard_inode_ctx_update(inode_t *inode, xlator_t *this, dict_t *xdata,
     }
 }
 
-int
+static int
 shard_delete_shards(void *opaque);
 
 static int
 shard_delete_shards_cbk(int ret, call_frame_t *frame, void *data);
 
-int
+static int
 shard_start_background_deletion(xlator_t *this)
 {
     int ret = 0;
@@ -1635,7 +1635,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 shard_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr_req)
 {
     int ret = -1;
@@ -1694,7 +1694,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_set_iattr_invoke_post_handler(call_frame_t *frame, xlator_t *this,
                                     inode_t *inode, int32_t op_ret,
                                     int32_t op_errno, struct iatt *buf,
@@ -1745,7 +1745,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 shard_fstat_base_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *buf,
                           dict_t *xdata)
@@ -1757,7 +1757,7 @@ shard_fstat_base_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 shard_lookup_base_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                            int32_t op_ret, int32_t op_errno, inode_t *inode,
                            struct iatt *buf, dict_t *xdata,
@@ -1782,7 +1782,7 @@ shard_lookup_base_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * If fd == NULL and loc != NULL then call is for file based
  * lookup. Please pass args based on the requirement.
  */
-int
+static int
 shard_refresh_base_file(call_frame_t *frame, xlator_t *this, loc_t *loc,
                         fd_t *fd, shard_post_fop_handler_t handler)
 {
@@ -1867,7 +1867,7 @@ shard_post_stat_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_common_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *buf,
                       dict_t *xdata)
@@ -1907,7 +1907,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 shard_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int ret = -1;
@@ -1964,7 +1964,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     int ret = -1;
@@ -2039,7 +2039,7 @@ shard_post_update_size_truncate_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_truncate_last_shard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                               int32_t op_ret, int32_t op_errno,
                               struct iatt *prebuf, struct iatt *postbuf,
@@ -2125,7 +2125,7 @@ shard_truncate_last_shard(call_frame_t *frame, xlator_t *this, inode_t *inode)
     return 0;
 }
 
-void
+static void
 shard_unlink_block_inode(shard_local_t *local, int shard_block_num);
 
 static int
@@ -2168,7 +2168,7 @@ done:
     return 0;
 }
 
-int
+static int
 shard_truncate_htol(call_frame_t *frame, xlator_t *this, inode_t *inode)
 {
     int i = 1;
@@ -2288,7 +2288,7 @@ shard_truncate_htol(call_frame_t *frame, xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 shard_truncate_do(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -2372,7 +2372,7 @@ shard_link_block_inode(shard_local_t *local, int block_num, inode_t *inode,
         shard_initiate_evicted_inode_fsync(this, fsync_inode);
 }
 
-int
+static int
 shard_common_lookup_shards_cbk(call_frame_t *frame, void *cookie,
                                xlator_t *this, int32_t op_ret, int32_t op_errno,
                                inode_t *inode, struct iatt *buf, dict_t *xdata,
@@ -2447,7 +2447,7 @@ done:
     return 0;
 }
 
-dict_t *
+static dict_t *
 shard_create_gfid_dict(dict_t *dict)
 {
     int ret = 0;
@@ -2764,7 +2764,7 @@ shard_post_lookup_truncate_handler(call_frame_t *frame, xlator_t *this)
  * Fix updates to size and block count with racing write(s) and truncate(s).
  */
 
-int
+static int
 shard_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                dict_t *xdata)
 {
@@ -2823,7 +2823,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 dict_t *xdata)
 {
@@ -2883,7 +2883,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *buf, struct iatt *preparent,
@@ -2912,7 +2912,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 shard_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -2938,7 +2938,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 shard_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *buf, struct iatt *preparent,
@@ -2982,7 +2982,7 @@ shard_post_lookup_link_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int32_t
+static int32_t
 shard_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
            dict_t *xdata)
 {
@@ -3074,7 +3074,7 @@ shard_post_resolve_unlink_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-void
+static void
 shard_unlink_block_inode(shard_local_t *local, int shard_block_num)
 {
     char block_bname[256] = {
@@ -3701,7 +3701,7 @@ out:
     return ret;
 }
 
-int
+static int
 shard_delete_shards(void *opaque)
 {
     int ret = 0;
@@ -3851,7 +3851,7 @@ err:
     return ret;
 }
 
-int
+static int
 shard_unlock_inodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -3887,13 +3887,13 @@ shard_unlock_inodelk(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_rename_src_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *buf,
                      struct iatt *preoldparent, struct iatt *postoldparent,
                      struct iatt *prenewparent, struct iatt *postnewparent,
                      dict_t *xdata);
-int
+static int
 shard_rename_src_base_file(call_frame_t *frame, xlator_t *this)
 {
     int ret = 0;
@@ -3938,10 +3938,10 @@ err:
     return 0;
 }
 
-int
+static int
 shard_unlink_base_file(call_frame_t *frame, xlator_t *this);
 
-int
+static int
 shard_set_size_attrs_on_marker_file_cbk(call_frame_t *frame, void *cookie,
                                         xlator_t *this, int32_t op_ret,
                                         int32_t op_errno, dict_t *dict,
@@ -3973,7 +3973,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_set_size_attrs_on_marker_file(call_frame_t *frame, xlator_t *this)
 {
     int op_errno = ENOMEM;
@@ -4004,7 +4004,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_lookup_marker_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                              int32_t op_ret, int32_t op_errno, inode_t *inode,
                              struct iatt *buf, dict_t *xdata,
@@ -4036,7 +4036,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_lookup_marker_file(call_frame_t *frame, xlator_t *this)
 {
     int op_errno = ENOMEM;
@@ -4058,7 +4058,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_create_marker_file_under_remove_me_cbk(
     call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     int32_t op_errno, inode_t *inode, struct iatt *buf, struct iatt *preparent,
@@ -4102,7 +4102,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_create_marker_file_under_remove_me(call_frame_t *frame, xlator_t *this,
                                          loc_t *loc)
 {
@@ -4182,7 +4182,7 @@ shard_unlock_entrylk(call_frame_t *frame, xlator_t *this);
 static int
 shard_unlink_handler_spawn(xlator_t *this);
 
-int
+static int
 shard_unlink_base_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                            int32_t op_ret, int32_t op_errno,
                            struct iatt *preparent, struct iatt *postparent,
@@ -4224,7 +4224,7 @@ shard_unlink_base_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 shard_unlink_base_file(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = frame->local;
@@ -4236,7 +4236,7 @@ shard_unlink_base_file(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_unlock_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4272,7 +4272,7 @@ shard_unlock_entrylk(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_post_entrylk_fop_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -4294,7 +4294,7 @@ shard_post_entrylk_fop_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_acquire_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4316,7 +4316,7 @@ shard_acquire_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 shard_acquire_entrylk(call_frame_t *frame, xlator_t *this, inode_t *inode,
                       uuid_t gfid)
 {
@@ -4362,7 +4362,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_post_lookup_base_shard_rm_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -4397,7 +4397,7 @@ shard_post_lookup_base_shard_rm_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_post_inodelk_fop_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -4419,7 +4419,7 @@ shard_post_inodelk_fop_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_acquire_inodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4484,7 +4484,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_post_mkdir_rm_handler(call_frame_t *frame, xlator_t *this)
 {
     loc_t *loc = NULL;
@@ -4553,7 +4553,7 @@ shard_begin_rm_resolution(call_frame_t *frame, xlator_t *this)
     }
 }
 
-int
+static int
 shard_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
              dict_t *xdata)
 {
@@ -4604,14 +4604,14 @@ err:
     return 0;
 }
 
-int
+static int
 shard_post_rename_lookup_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_rename_cbk(frame, this);
     return 0;
 }
 
-int
+static int
 shard_rename_src_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *buf,
                      struct iatt *preoldparent, struct iatt *postoldparent,
@@ -4702,7 +4702,7 @@ shard_post_lookup_dst_base_file_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
              dict_t *xdata)
 {
@@ -4781,7 +4781,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                  struct iatt *stbuf, struct iatt *preparent,
@@ -4809,7 +4809,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 shard_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
              mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -4837,7 +4837,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -4846,7 +4846,7 @@ shard_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 shard_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -4854,7 +4854,7 @@ shard_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 shard_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
            fd_t *fd, dict_t *xdata)
 {
@@ -4863,7 +4863,7 @@ shard_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 shard_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
               dict_t *xdata)
 {
@@ -4900,7 +4900,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_readv_do_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iovec *vector,
                    int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -4988,7 +4988,7 @@ out:
     return 0;
 }
 
-int
+static int
 shard_readv_do(call_frame_t *frame, xlator_t *this)
 {
     int i = 0;
@@ -5059,7 +5059,7 @@ shard_readv_do(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_common_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, inode_t *inode,
                        struct iatt *buf, struct iatt *preparent,
@@ -5100,7 +5100,7 @@ done:
     return 0;
 }
 
-int
+static int
 shard_common_resume_mknod(call_frame_t *frame, xlator_t *this,
                           shard_post_mknod_fop_handler_t post_mknod_handler)
 {
@@ -5221,10 +5221,10 @@ err:
     return 0;
 }
 
-int
+static int
 shard_post_mknod_readv_handler(call_frame_t *frame, xlator_t *this);
 
-int
+static int
 shard_post_lookup_shards_readv_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -5246,7 +5246,7 @@ shard_post_lookup_shards_readv_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_post_mknod_readv_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -5269,7 +5269,7 @@ shard_post_mknod_readv_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_post_resolve_readv_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -5305,7 +5305,7 @@ shard_post_resolve_readv_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_post_lookup_readv_handler(call_frame_t *frame, xlator_t *this)
 {
     int ret = 0;
@@ -5398,7 +5398,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -5491,7 +5491,7 @@ shard_is_appending_write(shard_local_t *local)
     return _gf_false;
 }
 
-int
+static int
 __shard_get_delta_size_from_inode_ctx(shard_local_t *local, inode_t *inode,
                                       xlator_t *this)
 {
@@ -5519,7 +5519,7 @@ __shard_get_delta_size_from_inode_ctx(shard_local_t *local, inode_t *inode,
     return 0;
 }
 
-int
+static int
 shard_get_delta_size_from_inode_ctx(shard_local_t *local, inode_t *inode,
                                     xlator_t *this)
 {
@@ -5534,7 +5534,7 @@ shard_get_delta_size_from_inode_ctx(shard_local_t *local, inode_t *inode,
     return ret;
 }
 
-int
+static int
 shard_common_inode_write_do_cbk(call_frame_t *frame, void *cookie,
                                 xlator_t *this, int32_t op_ret,
                                 int32_t op_errno, struct iatt *pre,
@@ -5590,7 +5590,7 @@ shard_common_inode_write_do_cbk(call_frame_t *frame, void *cookie,
     return 0;
 }
 
-int
+static int
 shard_common_inode_write_wind(call_frame_t *frame, xlator_t *this, fd_t *fd,
                               struct iovec *vec, int count, off_t shard_offset,
                               size_t size)
@@ -5632,7 +5632,7 @@ shard_common_inode_write_wind(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 shard_common_inode_write_do(call_frame_t *frame, xlator_t *this)
 {
     int i = 0;
@@ -5750,7 +5750,7 @@ static int
 shard_common_inode_write_post_mknod_handler(call_frame_t *frame,
                                             xlator_t *this);
 
-int
+static int
 shard_common_inode_write_post_lookup_shards_handler(call_frame_t *frame,
                                                     xlator_t *this)
 {
@@ -5882,7 +5882,7 @@ shard_common_inode_write_post_lookup_handler(call_frame_t *frame,
     return 0;
 }
 
-int
+static int
 shard_mkdir_internal_dir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                              int32_t op_ret, int32_t op_errno, inode_t *inode,
                              struct iatt *buf, struct iatt *preparent,
@@ -6007,7 +6007,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -6016,7 +6016,7 @@ shard_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 shard_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     STACK_WIND(frame, shard_flush_cbk, FIRST_CHILD(this),
@@ -6024,7 +6024,7 @@ shard_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 __shard_get_timestamps_from_inode_ctx(shard_local_t *local, inode_t *inode,
                                       xlator_t *this)
 {
@@ -6507,7 +6507,7 @@ err:
     return -1;
 }
 
-int32_t
+static int32_t
 shard_common_remove_xattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                               int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -6705,7 +6705,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 shard_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -6725,7 +6725,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 shard_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *dict,
                    dict_t *xdata)
@@ -6743,7 +6743,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 shard_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -6800,7 +6800,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 shard_post_lookup_set_xattr_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
@@ -6918,7 +6918,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 shard_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                 int32_t flags, dict_t *xdata)
 {
@@ -6927,7 +6927,7 @@ shard_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     return 0;
 }
 
-int32_t
+static int32_t
 shard_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                int32_t flags, dict_t *xdata)
 {
@@ -6960,7 +6960,7 @@ shard_post_setattr_handler(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_common_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                          struct iatt *postbuf, dict_t *xdata)
@@ -6992,7 +6992,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 shard_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
               struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -7050,7 +7050,7 @@ err:
     return 0;
 }
 
-int
+static int
 shard_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -7226,7 +7226,7 @@ out:
     return 0;
 }
 
-int
+static int
 shard_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
              struct iovec *vector, int32_t count, off_t offset, uint32_t flags,
              struct iobref *iobref, dict_t *xdata)
@@ -7236,7 +7236,7 @@ shard_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 shard_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd,
                 int32_t keep_size, off_t offset, size_t len, dict_t *xdata)
 {
@@ -7252,7 +7252,7 @@ out:
     return 0;
 }
 
-int
+static int
 shard_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                off_t len, dict_t *xdata)
 {
@@ -7261,7 +7261,7 @@ shard_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 shard_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
               size_t len, dict_t *xdata)
 {
@@ -7270,7 +7270,7 @@ shard_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 shard_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            gf_seek_what_t what, dict_t *xdata)
 {
@@ -7407,7 +7407,7 @@ shard_unlink_handler_fini(shard_unlink_thread_t *ti)
     pthread_mutex_destroy(&ti->mutex);
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -7427,7 +7427,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int ret = -1;
@@ -7491,7 +7491,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     shard_priv_t *priv = NULL;
@@ -7518,7 +7518,7 @@ out:
     return;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int ret = -1;
@@ -7536,7 +7536,7 @@ out:
     return ret;
 }
 
-int
+static int
 shard_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t ctx_uint = 0;
@@ -7569,14 +7569,14 @@ shard_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 shard_release(xlator_t *this, fd_t *fd)
 {
     /* TBD */
     return 0;
 }
 
-int
+static int
 shard_priv_dump(xlator_t *this)
 {
     shard_priv_t *priv = NULL;
@@ -7600,7 +7600,7 @@ shard_priv_dump(xlator_t *this)
     return 0;
 }
 
-int
+static int
 shard_releasedir(xlator_t *this, fd_t *fd)
 {
     return 0;

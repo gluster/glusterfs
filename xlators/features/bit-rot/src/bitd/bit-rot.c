@@ -628,7 +628,7 @@ __br_pick_object(br_private_t *priv)
 /**
  * This is the place where the signing of the objects is triggered.
  */
-void *
+static void *
 br_process_object(void *arg)
 {
     xlator_t *this = NULL;
@@ -1053,7 +1053,7 @@ out:
 #define BR_CRAWL_THROTTLE_COUNT 50
 #define BR_CRAWL_THROTTLE_ZZZ 5
 
-void *
+static void *
 br_oneshot_signer(void *arg)
 {
     loc_t loc = {
@@ -1427,7 +1427,7 @@ br_brick_disconnect(xlator_t *this, br_child_t *child)
  * brick from where CHILD_UP has received from the queue and gets the
  * information regarding that brick (such as brick path).
  */
-void *
+static void *
 br_handle_events(void *arg)
 {
     int32_t ret = 0;
@@ -1470,7 +1470,7 @@ br_handle_events(void *arg)
     return NULL;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -1571,7 +1571,7 @@ out:
     return ret;
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     int idx = -1;
@@ -1957,7 +1957,7 @@ err:
     return -1;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -2035,7 +2035,7 @@ out:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     br_private_t *priv = this->private;
@@ -2106,7 +2106,7 @@ br_reconfigure_signer(xlator_t *this, dict_t *options)
     return br_signer_handle_options(this, priv, options);
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int ret = 0;

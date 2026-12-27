@@ -23,9 +23,16 @@
 #include "bit-rot-stub-messages.h"
 #include "bit-rot-common.h"
 
+static int32_t
+br_stub_add_fd_to_inode(xlator_t *this, fd_t *fd, br_stub_inode_ctx_t *ctx);
+
+static br_sign_state_t
+__br_stub_inode_sign_state(br_stub_inode_ctx_t *ctx, glusterfs_fop_t fop,
+                           fd_t *fd);
+
 #define BR_STUB_REQUEST_COOKIE 0x1
 
-void
+static void
 br_stub_lock_cleaner(void *arg)
 {
     pthread_mutex_t *clean_mutex = arg;
@@ -34,7 +41,7 @@ br_stub_lock_cleaner(void *arg)
     return;
 }
 
-void *
+static void *
 br_stub_signth(void *);
 
 struct br_stub_signentry {
@@ -45,7 +52,7 @@ struct br_stub_signentry {
     struct list_head list;
 };
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -63,7 +70,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 br_stub_bad_object_container_init(xlator_t *this, br_stub_private_t *priv)
 {
     pthread_attr_t w_attr;
@@ -118,7 +125,7 @@ out:
     return -1;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int ret = 0;
@@ -214,7 +221,7 @@ error_return:
  * enabled despite bit-rot detection is not needed.
  * Ex: ICAP.
  */
-int32_t
+static int32_t
 reconfigure(xlator_t *this, dict_t *options)
 {
     int32_t ret = -1;
@@ -281,7 +288,7 @@ err:
     return ret;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     br_stub_private_t *priv = NULL;
@@ -297,7 +304,7 @@ notify(xlator_t *this, int event, void *data, ...)
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     int32_t ret = 0;
@@ -728,7 +735,7 @@ br_stub_check_bad_object(xlator_t *this, inode_t *inode, int32_t *op_ret,
 /**
  * callback for inode/fd versioning
  */
-int
+static int
 br_stub_fd_incversioning_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                              int op_ret, int op_errno, dict_t *xdata)
 {
@@ -793,7 +800,7 @@ done:
  * writeback is triggered.
  */
 
-int
+static int
 br_stub_fd_versioning(xlator_t *this, call_frame_t *frame, call_stub_t *stub,
                       dict_t *dict, fd_t *fd, br_stub_version_cbk *callback,
                       unsigned long memversion, int versioningtype, int durable)
@@ -891,7 +898,7 @@ out:
 
 /* fsetxattr() */
 
-int32_t
+static int32_t
 br_stub_perform_objsign(call_frame_t *frame, xlator_t *this, fd_t *fd,
                         dict_t *dict, int flags, dict_t *xdata)
 {
@@ -902,7 +909,7 @@ br_stub_perform_objsign(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-void *
+static void *
 br_stub_signth(void *arg)
 {
     xlator_t *this = arg;
@@ -963,7 +970,7 @@ br_stub_internal_xattr(dict_t *dict)
     return _gf_false;
 }
 
-int
+static int
 orderq(struct list_head *elem1, struct list_head *elem2)
 {
     struct br_stub_signentry *s1 = NULL;
@@ -1135,7 +1142,7 @@ dofop:
     STACK_UNWIND_STRICT(fsetxattr, frame, op_ret, op_errno, NULL);
 }
 
-int32_t
+static int32_t
 br_stub_fsetxattr_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1259,7 +1266,7 @@ unwind:
  * So this callback is called only when the fsetxattr is sent by the scrubber
  * to mark the object as bad.
  */
-int
+static int
 br_stub_fsetxattr_bad_object_cbk(call_frame_t *frame, void *cookie,
                                  xlator_t *this, int32_t op_ret,
                                  int32_t op_errno, dict_t *xdata)
@@ -1387,7 +1394,7 @@ out:
     return;
 }
 
-int
+static int
 br_stub_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                   int flags, dict_t *xdata)
 {
@@ -1474,7 +1481,7 @@ done:
  * Later, if BitD or Scrubber does setxattr of those keys, then appropriate
  * check has to be added below.
  */
-int
+static int
 br_stub_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                  int flags, dict_t *xdata)
 {
@@ -1500,7 +1507,7 @@ unwind:
 
 /* {f}removexattr() */
 
-int32_t
+static int32_t
 br_stub_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     const char *name, dict_t *xdata)
 {
@@ -1523,7 +1530,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                      const char *name, dict_t *xdata)
 {
@@ -1553,7 +1560,7 @@ unwind:
 
 /* {f}getxattr() */
 
-int
+static int
 br_stub_listxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int op_ret, int op_errno, dict_t *xattr, dict_t *xdata)
 {
@@ -1602,7 +1609,7 @@ unwind:
  * If the ondisk ongoingversion and the ondisk signed version does not match,
  * then treat the object as stale.
  */
-char
+static char
 br_stub_is_object_stale(xlator_t *this, call_frame_t *frame, inode_t *inode,
                         br_version_t *obuf, br_signature_t *sbuf)
 {
@@ -1641,7 +1648,7 @@ out:
     return stale;
 }
 
-int
+static int
 br_stub_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int op_ret, int op_errno, dict_t *xattr, dict_t *xdata)
 {
@@ -1788,7 +1795,7 @@ unwind:
         dict_unref(xattr);
 }
 
-int
+static int
 br_stub_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                  const char *name, dict_t *xdata)
 {
@@ -1869,7 +1876,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 br_stub_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                   const char *name, dict_t *xdata)
 {
@@ -1945,7 +1952,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -1986,7 +1993,7 @@ unwind:
  * the fd. The inode-modified flag is unset only upon release of all the
  * fds.
  */
-int32_t
+static int32_t
 br_stub_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -2016,7 +2023,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_writev_resume(call_frame_t *frame, xlator_t *this, fd_t *fd,
                       struct iovec *vector, int32_t count, off_t offset,
                       uint32_t flags, struct iobref *iobref, dict_t *xdata)
@@ -2037,7 +2044,7 @@ br_stub_writev_resume(call_frame_t *frame, xlator_t *this, fd_t *fd,
  * (writev() in this case) which on a success marks the inode as modified.
  * This prevents signing of objects that have not been modified.
  */
-int32_t
+static int32_t
 br_stub_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iovec *vector, int32_t count, off_t offset,
                uint32_t flags, struct iobref *iobref, dict_t *xdata)
@@ -2124,7 +2131,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                       struct iatt *postbuf, dict_t *xdata)
@@ -2154,7 +2161,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_ftruncate_resume(call_frame_t *frame, xlator_t *this, fd_t *fd,
                          off_t offset, dict_t *xdata)
 {
@@ -2164,7 +2171,7 @@ br_stub_ftruncate_resume(call_frame_t *frame, xlator_t *this, fd_t *fd,
 }
 
 /* c.f. br_stub_writev() for explanation */
-int32_t
+static int32_t
 br_stub_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                   dict_t *xdata)
 {
@@ -2237,7 +2244,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -2265,7 +2272,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_truncate_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
                         off_t offset, dict_t *xdata)
 {
@@ -2291,7 +2298,7 @@ br_stub_truncate_resume(call_frame_t *frame, xlator_t *this, loc_t *loc,
  *
  * c.f. br_writev_cbk() for explanation
  */
-int32_t
+static int32_t
 br_stub_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                  dict_t *xdata)
 {
@@ -2396,7 +2403,7 @@ unwind:
  * threby finding non-empty fd list.
  */
 
-int
+static int
 br_stub_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
              fd_t *fd, dict_t *xdata)
 {
@@ -2469,7 +2476,7 @@ unwind:
  * This routine registers a release callback for the given fd and adds the
  * fd to the inode context fd tracking list.
  */
-int32_t
+static int32_t
 br_stub_add_fd_to_inode(xlator_t *this, fd_t *fd, br_stub_inode_ctx_t *ctx)
 {
     int32_t ret = -1;
@@ -2494,7 +2501,7 @@ out:
     return ret;
 }
 
-int
+static int
 br_stub_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int op_ret, int op_errno, fd_t *fd, inode_t *inode,
                    struct iatt *stbuf, struct iatt *preparent,
@@ -2533,7 +2540,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 br_stub_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
                mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -2553,7 +2560,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 br_stub_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                   int op_errno, inode_t *inode, struct iatt *stbuf,
                   struct iatt *preparent, struct iatt *postparent,
@@ -2587,7 +2594,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 br_stub_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
               dev_t dev, mode_t umask, dict_t *xdata)
 {
@@ -2667,7 +2674,7 @@ br_stub_lookup_version(xlator_t *this, uuid_t gfid, inode_t *inode,
 
 /** {{{ */
 
-int32_t
+static int32_t
 br_stub_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
                 dict_t *xdata)
 {
@@ -2711,7 +2718,7 @@ normal:
     return 0;
 }
 
-int32_t
+static int32_t
 br_stub_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                 off_t off, dict_t *xdata)
 {
@@ -2738,7 +2745,7 @@ out:
     return 0;
 }
 
-int
+static int
 br_stub_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int op_ret, int op_errno, gf_dirent_t *entries,
                      dict_t *dict)
@@ -2816,7 +2823,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 br_stub_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                  off_t offset, dict_t *dict)
 {
@@ -2880,7 +2887,7 @@ unref_dict:
  * link for the bad object from quarantine directory. So whoever comes first
  * either forget () or lookup () will take care of removing the link.
  */
-void
+static void
 br_stub_handle_lookup_error(xlator_t *this, inode_t *inode, int32_t op_errno)
 {
     int32_t ret = -1;
@@ -2922,7 +2929,7 @@ out:
     return;
 }
 
-int
+static int
 br_stub_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int op_ret, int op_errno, inode_t *inode, struct iatt *stbuf,
                    dict_t *xattr, struct iatt *postparent)
@@ -3008,7 +3015,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 br_stub_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int32_t ret = 0;
@@ -3095,7 +3102,7 @@ dealloc_dict:
 /** {{{ */
 
 /* stat */
-int
+static int
 br_stub_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int32_t ret = 0;
@@ -3126,7 +3133,7 @@ unwind:
 }
 
 /* fstat */
-int
+static int
 br_stub_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     int32_t ret = 0;
@@ -3162,7 +3169,7 @@ unwind:
 
 /* unlink() */
 
-int
+static int
 br_stub_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                    struct iatt *postparent, dict_t *xdata)
@@ -3232,7 +3239,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 br_stub_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int flag,
                dict_t *xdata)
 {
@@ -3277,7 +3284,7 @@ unwind:
 
 /* forget() */
 
-int
+static int
 br_stub_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t ctx_addr = 0;
@@ -3298,7 +3305,7 @@ br_stub_forget(xlator_t *this, inode_t *inode)
 
 /** {{{ */
 
-int32_t
+static int32_t
 br_stub_noop(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, dict_t *xdata)
 {
@@ -3373,7 +3380,7 @@ out:
  *  if (state == BR_SIGN_REOPEN_WAIT); then
  *     set state = BR_SIGN_QUICK;
  */
-br_sign_state_t
+static br_sign_state_t
 __br_stub_inode_sign_state(br_stub_inode_ctx_t *ctx, glusterfs_fop_t fop,
                            fd_t *fd)
 {
@@ -3402,7 +3409,7 @@ __br_stub_inode_sign_state(br_stub_inode_ctx_t *ctx, glusterfs_fop_t fop,
     return sign_info;
 }
 
-int32_t
+static int32_t
 br_stub_release(xlator_t *this, fd_t *fd)
 {
     int32_t ret = 0;
@@ -3486,7 +3493,7 @@ out:
 
 /* ictxmerge */
 
-void
+static void
 br_stub_ictxmerge(xlator_t *this, fd_t *fd, inode_t *inode,
                   inode_t *linked_inode)
 {

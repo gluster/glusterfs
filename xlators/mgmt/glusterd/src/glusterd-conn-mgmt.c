@@ -15,6 +15,10 @@
 #include "glusterd-utils.h"
 #include "glusterd-messages.h"
 
+static int
+glusterd_conn_common_notify(struct rpc_clnt *rpc, void *mydata,
+                            rpc_clnt_event_t event, void *data);
+
 int
 glusterd_conn_init(glusterd_conn_t *conn, char *sockpath, time_t frame_timeout,
                    glusterd_conn_notify_t notify)
@@ -102,7 +106,7 @@ glusterd_conn_disconnect(glusterd_conn_t *conn)
     return 0;
 }
 
-int
+static int
 __glusterd_conn_common_notify(struct rpc_clnt *rpc, void *mydata,
                               rpc_clnt_event_t event, void *data)
 {
@@ -116,7 +120,7 @@ __glusterd_conn_common_notify(struct rpc_clnt *rpc, void *mydata,
     return conn->notify(conn, event);
 }
 
-int
+static int
 glusterd_conn_common_notify(struct rpc_clnt *rpc, void *mydata,
                             rpc_clnt_event_t event, void *data)
 {
@@ -139,7 +143,7 @@ glusterd_conn_build_socket_filepath(char *rundir, uuid_t uuid, char *socketpath,
     return 0;
 }
 
-int
+static int
 __glusterd_muxsvc_conn_common_notify(struct rpc_clnt *rpc, void *mydata,
                                      rpc_clnt_event_t event, void *data)
 {

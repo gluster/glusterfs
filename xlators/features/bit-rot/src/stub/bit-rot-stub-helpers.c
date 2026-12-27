@@ -12,6 +12,18 @@
 #include <glusterfs/syncop-utils.h>
 #include "bit-rot-stub.h"
 
+static int
+br_stub_bad_objects_path(xlator_t *this, fd_t *fd, gf_dirent_t *entries,
+                         dict_t **dict);
+
+static int
+br_stub_get_path_of_gfid(xlator_t *this, inode_t *parent, inode_t *inode,
+                         uuid_t gfid, char **path);
+
+static void
+br_stub_entry_xattr_fill(xlator_t *this, char *hpath, gf_dirent_t *entry,
+                         dict_t *dict);
+
 br_stub_fd_t *
 br_stub_fd_new(void)
 {
@@ -22,7 +34,7 @@ br_stub_fd_new(void)
     return br_stub_fd;
 }
 
-int
+static int
 __br_stub_fd_ctx_set(xlator_t *this, fd_t *fd, br_stub_fd_t *br_stub_fd)
 {
     uint64_t value = 0;
@@ -40,7 +52,7 @@ out:
     return ret;
 }
 
-br_stub_fd_t *
+static br_stub_fd_t *
 __br_stub_fd_ctx_get(xlator_t *this, fd_t *fd)
 {
     br_stub_fd_t *br_stub_fd = NULL;
@@ -276,7 +288,7 @@ out:
     return -1;
 }
 
-call_stub_t *
+static call_stub_t *
 __br_stub_dequeue(struct list_head *callstubs)
 {
     call_stub_t *stub = NULL;
@@ -289,7 +301,7 @@ __br_stub_dequeue(struct list_head *callstubs)
     return stub;
 }
 
-void
+static void
 __br_stub_enqueue(struct list_head *callstubs, call_stub_t *stub)
 {
     list_add_tail(&stub->list, callstubs);
@@ -641,7 +653,7 @@ done:
  *    happened to populate the inode in the inode table, then the
  *    path will not be printed in scrub and only the gfid will be there.
  **/
-int
+static int
 br_stub_bad_objects_path(xlator_t *this, fd_t *fd, gf_dirent_t *entries,
                          dict_t **dict)
 {
@@ -711,7 +723,7 @@ out:
     return ret;
 }
 
-int
+static int
 br_stub_get_path_of_gfid(xlator_t *this, inode_t *parent, inode_t *inode,
                          uuid_t gfid, char **path)
 {
@@ -769,7 +781,7 @@ out:
  * the user to find the remaining hardlinks (using find -samefile)
  * and remove them.
  **/
-void
+static void
 br_stub_entry_xattr_fill(xlator_t *this, char *hpath, gf_dirent_t *entry,
                          dict_t *dict)
 {

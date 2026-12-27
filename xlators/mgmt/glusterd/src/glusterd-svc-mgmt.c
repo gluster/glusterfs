@@ -20,6 +20,12 @@
 #include <glusterfs/syscall.h>
 #include "glusterd-shd-svc-helper.h"
 
+static void
+glusterd_svc_build_svcdir(char *server, char *workdir, char *path, size_t len);
+
+static void
+glusterd_svc_build_rundir(char *server, char *workdir, char *path, size_t len);
+
 int
 glusterd_svc_create_rundir(char *rundir)
 {
@@ -40,7 +46,7 @@ glusterd_svc_build_logfile_path(char *server, char *logdir, char *logfile,
     snprintf(logfile, len, "%s/%s.log", logdir, server);
 }
 
-void
+static void
 glusterd_svc_build_volfileid_path(char *server, char *volfileid, size_t len)
 {
     snprintf(volfileid, len, "gluster/%s", server);
@@ -298,7 +304,7 @@ glusterd_svc_build_volfile_path(char *server, char *workdir, char *volfile,
         snprintf(volfile, len, "%s/%s-server.vol", dir, server);
 }
 
-void
+static void
 glusterd_svc_build_svcdir(char *server, char *workdir, char *path, size_t len)
 {
     GF_ASSERT(len == PATH_MAX);
@@ -306,7 +312,7 @@ glusterd_svc_build_svcdir(char *server, char *workdir, char *path, size_t len)
     snprintf(path, len, "%s/%s", workdir, server);
 }
 
-void
+static void
 glusterd_svc_build_rundir(char *server, char *workdir, char *path, size_t len)
 {
     char dir[PATH_MAX] = {0};

@@ -883,9 +883,6 @@ glusterd_op_stop_volume(dict_t *dict);
 int
 glusterd_op_delete_volume(dict_t *dict);
 int
-glusterd_handle_ganesha_op(dict_t *dict, char **op_errstr, char *key,
-                           char *value);
-int
 glusterd_check_ganesha_cmd(char *key, char *value, char **errstr, dict_t *dict);
 int
 glusterd_op_stage_set_ganesha(dict_t *dict, char **op_errstr);
@@ -950,9 +947,6 @@ glusterd_op_perform_remove_brick(glusterd_volinfo_t *volinfo, char *brick,
                                  int force, int *need_migrate);
 int
 glusterd_op_stop_volume_args_get(dict_t *dict, char **volname, int *flags);
-int
-glusterd_op_statedump_volume_args_get(dict_t *dict, char **volname,
-                                      char **options, int *option_cnt);
 
 int
 glusterd_op_gsync_args_get(dict_t *dict, char **op_errstr, char **primary,

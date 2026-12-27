@@ -18,18 +18,18 @@
 #define internal_op_gfid                                                       \
     (uuid_t) { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6 }
 
-int32_t
+static int32_t
 trash_truncate_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                           struct iatt *postbuf, dict_t *xdata);
 
-int32_t
+static int32_t
 trash_truncate_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, inode_t *inode,
                          struct iatt *stbuf, struct iatt *preparent,
                          struct iatt *postparent, dict_t *xdata);
 
-int32_t
+static int32_t
 trash_unlink_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, struct iatt *buf,
                         struct iatt *preoldparent, struct iatt *postoldparent,
@@ -42,7 +42,7 @@ trash_unlink_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * the same permission as before. This function will fetch permission from
  * the existing directory and returns the same
  */
-mode_t
+static mode_t
 get_permission(char *path)
 {
     mode_t mode = 0755;
@@ -71,7 +71,7 @@ get_permission(char *path)
  * '/trash_directory/'. As a result the trailing and leading slashes are being
  * striped out for additional usage.
  */
-int
+static int
 extract_trash_directory(char *priv_value, const char **trash_directory)
 {
     char *tmp = NULL;
@@ -103,7 +103,7 @@ out:
  * trash directory and trashing done by internal operations are moved to
  * internal_op directory inside trash.
  */
-void
+static void
 copy_trash_path(const char *priv_value, gf_boolean_t internal, char *path,
                 size_t path_size)
 {
@@ -126,7 +126,7 @@ copy_trash_path(const char *priv_value, gf_boolean_t internal, char *path,
  * out a pointer, whose starting value will be the path inside trash directory,
  * similar to original path.
  */
-void
+static void
 remove_trash_path(const char *path, gf_boolean_t internal, char **rem_path)
 {
     if (rem_path == NULL) {
@@ -141,7 +141,7 @@ remove_trash_path(const char *path, gf_boolean_t internal, char **rem_path)
 /**
  * Checks whether the given path reside under the specified eliminate path
  */
-int
+static int
 check_whether_eliminate_path(trash_elim_path *trav, const char *path)
 {
     int match = 0;
@@ -155,7 +155,7 @@ check_whether_eliminate_path(trash_elim_path *trav, const char *path)
     }
     return match;
 }
-int32_t
+static int32_t
 check_pathbuf(inode_t *inode, xlator_t *this, char **pathbuf,
               trash_local_t **local, const char *name)
 {
@@ -192,7 +192,7 @@ check_pathbuf(inode_t *inode, xlator_t *this, char **pathbuf,
 /**
  * Stores the eliminate path into internal eliminate path structure
  */
-int
+static int
 store_eliminate_path(char *str, trash_elim_path **eliminate)
 {
     trash_elim_path *trav = NULL;
@@ -241,7 +241,7 @@ out:
 /**
  * Appends time stamp to given string
  */
-void
+static void
 append_time_stamp(char *name, size_t name_size)
 {
     int i;
@@ -265,7 +265,7 @@ append_time_stamp(char *name, size_t name_size)
  * trash directory
  */
 
-gf_boolean_t
+static gf_boolean_t
 check_whether_op_permitted(trash_private_t *priv, loc_t *loc)
 {
     if ((priv->state && (gf_uuid_compare(loc->inode->gfid, trash_gfid) == 0)))
@@ -280,7 +280,7 @@ check_whether_op_permitted(trash_private_t *priv, loc_t *loc)
 /**
  * Wipe the memory used by trash location variable
  */
-void
+static void
 trash_local_wipe(trash_local_t *local)
 {
     if (!local)
@@ -303,7 +303,7 @@ out:
  * Wipe the memory used by eliminate path through a
  * recursive call
  */
-void
+static void
 wipe_eliminate_path(trash_elim_path **trav)
 {
     if (trav == NULL) {
@@ -327,7 +327,7 @@ wipe_eliminate_path(trash_elim_path **trav)
  * This frame  must destroyed from this function itself since it was
  * created by trash xlator
  */
-int32_t
+static int32_t
 trash_dir_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *buf,
                      struct iatt *preoldparent, struct iatt *postoldparent,
@@ -364,7 +364,7 @@ out:
     return op_ret;
 }
 
-int
+static int
 rename_trash_directory(xlator_t *this)
 {
     trash_private_t *priv = NULL;
@@ -446,7 +446,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 trash_internal_op_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                             int32_t op_ret, int32_t op_errno, inode_t *inode,
                             struct iatt *buf, struct iatt *preparent,
@@ -474,7 +474,7 @@ trash_internal_op_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * destroyed from this function itself since it was created by trash xlator
  */
 
-int32_t
+static int32_t
 trash_dir_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -509,7 +509,7 @@ trash_dir_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * This getxattr calls returns existing trash directory path in
  * the dictionary
  */
-int32_t
+static int32_t
 trash_dir_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, dict_t *dict,
                        dict_t *xdata)
@@ -562,7 +562,7 @@ out:
  * The lookup is based on gfid, because internal op directory
  * has fixed gfid.
  */
-int32_t
+static int32_t
 trash_internalop_dir_lookup_cbk(call_frame_t *frame, void *cookie,
                                 xlator_t *this, int32_t op_ret,
                                 int32_t op_errno, inode_t *inode,
@@ -649,7 +649,7 @@ out:
  * The lookup is based on gfid, because trash directory
  * has fixed gfid.
  */
-int32_t
+static int32_t
 trash_dir_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, inode_t *inode,
                      struct iatt *buf, dict_t *xdata, struct iatt *postparent)
@@ -752,7 +752,7 @@ out:
     return ret;
 }
 
-int
+static int
 create_or_rename_trash_directory(xlator_t *this)
 {
     trash_private_t *priv = NULL;
@@ -792,7 +792,7 @@ out:
     return ret;
 }
 
-int
+static int
 create_internalop_directory(xlator_t *this)
 {
     trash_private_t *priv = NULL;
@@ -833,7 +833,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 trash_common_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, inode_t *inode,
                        struct iatt *buf, struct iatt *preparent,
@@ -844,7 +844,7 @@ trash_common_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 trash_common_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, struct iatt *buf,
                         struct iatt *preoldparent, struct iatt *postoldparent,
@@ -856,7 +856,7 @@ trash_common_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 trash_common_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                        struct iatt *postparent, dict_t *xdata)
@@ -869,7 +869,7 @@ trash_common_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
 /**
  * move backs from trash translator to unlink call
  */
-int32_t
+static int32_t
 trash_common_unwind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno,
                         struct iatt *preparent, struct iatt *postparent,
@@ -885,7 +885,7 @@ trash_common_unwind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
  * call this call-back and one by one directories will be created from
  * the starting
  */
-int32_t
+static int32_t
 trash_unlink_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int32_t op_ret, int32_t op_errno, inode_t *inode,
                        struct iatt *stbuf, struct iatt *preparent,
@@ -1069,7 +1069,7 @@ out:
  * The name of unlinking file should be renamed as starting
  * from trash directory as mentioned in the mount point
  */
-int32_t
+static int32_t
 trash_unlink_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, struct iatt *buf,
                         struct iatt *preoldparent, struct iatt *postoldparent,
@@ -1229,7 +1229,7 @@ out:
 /**
  * move backs from trash translator to truncate call
  */
-int32_t
+static int32_t
 trash_common_unwind_buf_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                             int32_t op_ret, int32_t op_errno,
                             struct iatt *prebuf, struct iatt *postbuf,
@@ -1240,7 +1240,7 @@ trash_common_unwind_buf_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 trash_unlink_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *buf,
                       dict_t *xdata)
@@ -1308,7 +1308,7 @@ out:
  * Unlink is called internally by rm system call and also
  * by internal operations of gluster such as self-heal
  */
-int32_t
+static int32_t
 trash_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
              dict_t *xdata)
 {
@@ -1403,7 +1403,7 @@ out:
 /**
  * Use this when a failure occurs, and delete the newly created file
  */
-int32_t
+static int32_t
 trash_truncate_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno,
                           struct iatt *preparent, struct iatt *postparent,
@@ -1429,7 +1429,7 @@ out:
 /**
  * Read from source file
  */
-int32_t
+static int32_t
 trash_truncate_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, struct iovec *vector,
                          int32_t count, struct iatt *stbuf,
@@ -1461,7 +1461,7 @@ out:
 /**
  * Write to file created in trash directory
  */
-int32_t
+static int32_t
 trash_truncate_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                           struct iatt *postbuf, dict_t *xdata)
@@ -1502,7 +1502,7 @@ out:
 /**
  * The source file is opened for reading and writing
  */
-int32_t
+static int32_t
 trash_truncate_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, fd_t *fd,
                         dict_t *xdata)
@@ -1538,7 +1538,7 @@ out:
  * Creates new file descriptor for read and write operations,
  * if the path is present in trash directory
  */
-int32_t
+static int32_t
 trash_truncate_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, fd_t *fd,
                           inode_t *inode, struct iatt *buf,
@@ -1644,7 +1644,7 @@ out:
  * this call-back and one by one directories will be created from the
  * beginning
  */
-int32_t
+static int32_t
 trash_truncate_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, inode_t *inode,
                          struct iatt *stbuf, struct iatt *preparent,
@@ -1829,7 +1829,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 trash_truncate_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, struct iatt *buf,
                         dict_t *xdata)
@@ -1962,7 +1962,7 @@ out:
  * Truncate can be explicitly called or implicitly by some other applications
  * like text editors etc..
  */
-int32_t
+static int32_t
 trash_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                dict_t *xdata)
 {
@@ -2024,7 +2024,7 @@ out:
  * Since truncate internally calls ftruncate and we receive fd of the file,
  * other than that it also called by Rebalance operation
  */
-int32_t
+static int32_t
 trash_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 dict_t *xdata)
 {
@@ -2089,7 +2089,7 @@ out:
  * The mkdir call is intercepted to avoid creation of
  * trash directory in the mount by the user
  */
-int32_t
+static int32_t
 trash_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             mode_t umask, dict_t *xdata)
 {
@@ -2122,7 +2122,7 @@ out:
  * The rename call is intercepted to avoid renaming
  * of trash directory in the mount by the user
  */
-int
+static int
 trash_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
              dict_t *xdata)
 {
@@ -2155,7 +2155,7 @@ out:
  * The rmdir call is intercepted to avoid deletion of
  * trash directory in the mount by the user
  */
-int32_t
+static int32_t
 trash_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
             dict_t *xdata)
 {
@@ -2188,7 +2188,7 @@ out:
  * Here we checks whether each option is set or not ,if it
  * sets then corresponding modifciations will be made
  */
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     uint64_t max_fsize = 0;
@@ -2315,7 +2315,7 @@ out:
  * Notify is used to create the trash directory with fixed gfid
  * using STACK_WIND only when posix xlator is up
  */
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     trash_private_t *priv = NULL;
@@ -2356,7 +2356,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2377,7 +2377,7 @@ out:
 /**
  * trash_init
  */
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     trash_private_t *priv = NULL;
@@ -2536,7 +2536,7 @@ out:
 /**
  * trash_fini
  */
-void
+static void
 fini(xlator_t *this)
 {
     trash_private_t *priv = NULL;

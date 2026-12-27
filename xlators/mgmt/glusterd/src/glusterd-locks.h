@@ -47,6 +47,4 @@ glusterd_multiple_mgmt_v3_lock(dict_t *dict, uuid_t uuid, uint32_t *op_errno);
 int32_t
 glusterd_multiple_mgmt_v3_unlock(dict_t *dict, uuid_t uuid);
 
-void
-gd_mgmt_v3_unlock_timer_cbk(void *data);
 #endif

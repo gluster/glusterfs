@@ -25,7 +25,7 @@
         nfs_fop_local_wipe(nflocal->nfsx, nflocal);                            \
     } while (0)
 
-void
+static void
 nfl_inodes_init(struct nfs_fop_local *nfl, inode_t *inode, inode_t *parent,
                 inode_t *newparent, const char *name, const char *newname)
 {
@@ -49,7 +49,7 @@ nfl_inodes_init(struct nfs_fop_local *nfl, inode_t *inode, inode_t *parent,
     return;
 }
 
-int32_t
+static int32_t
 nfs_inode_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                      struct iatt *buf, struct iatt *preparent,
@@ -119,7 +119,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -169,7 +169,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -226,7 +226,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *buf,
                      struct iatt *preoldparent, struct iatt *postoldparent,
@@ -274,7 +274,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, struct iatt *preparent,
@@ -325,7 +325,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                      struct iatt *postparent, dict_t *xdata)
@@ -371,7 +371,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                     struct iatt *postparent, dict_t *xdata)
@@ -418,7 +418,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -473,7 +473,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, inode_t *inode,
                       struct iatt *buf, struct iatt *preparent,
@@ -526,7 +526,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_inode_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {

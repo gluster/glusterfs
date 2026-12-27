@@ -11,7 +11,7 @@
 #include "afr-transaction.h"
 #include "afr-messages.h"
 
-void
+static void
 afr_pending_read_increment(afr_private_t *priv, int child_index)
 {
     if (child_index < 0 || child_index > priv->child_count)
@@ -29,7 +29,7 @@ afr_pending_read_decrement(afr_private_t *priv, int child_index)
     GF_ATOMIC_DEC(priv->pending_reads[child_index]);
 }
 
-void
+static void
 afr_read_txn_wind(call_frame_t *frame, xlator_t *this, int subvol)
 {
     afr_local_t *local = NULL;

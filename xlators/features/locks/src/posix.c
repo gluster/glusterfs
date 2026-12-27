@@ -33,7 +33,7 @@ static int
 __rw_allowable(pl_inode_t *, posix_lock_t *, glusterfs_fop_t);
 static int
 format_brickname(char *);
-int
+static int
 pl_lockinfo_get_brickname(xlator_t *, inode_t *, int32_t *);
 static int
 fetch_pathinfo(xlator_t *, inode_t *, int32_t *, char **);
@@ -242,7 +242,7 @@ pl_get_xdata_requests(pl_local_t *local, dict_t *xdata)
     }
 }
 
-gf_boolean_t
+static gf_boolean_t
 pl_needs_xdata_response(pl_local_t *local)
 {
     if (!local)
@@ -254,7 +254,7 @@ pl_needs_xdata_response(pl_local_t *local)
     return _gf_false;
 }
 
-void
+static void
 pl_get_xdata_rsp_args(pl_local_t *local, char *fop, inode_t **parent,
                       inode_t **inode, char **name, int i)
 {
@@ -320,7 +320,7 @@ __get_posixlk_count(pl_inode_t *pl_inode)
     return count;
 }
 
-int32_t
+static int32_t
 get_posixlk_count(xlator_t *this, inode_t *inode)
 {
     pl_inode_t *pl_inode = NULL;
@@ -344,7 +344,7 @@ out:
     return count;
 }
 
-void
+static void
 pl_parent_entrylk_xattr_fill(xlator_t *this, inode_t *parent, char *basename,
                              dict_t *dict, gf_boolean_t keep_max)
 {
@@ -371,7 +371,7 @@ out:
     }
 }
 
-void
+static void
 pl_entrylk_xattr_fill(xlator_t *this, inode_t *inode, dict_t *dict,
                       gf_boolean_t keep_max)
 {
@@ -396,7 +396,7 @@ pl_entrylk_xattr_fill(xlator_t *this, inode_t *inode, dict_t *dict,
     }
 }
 
-void
+static void
 pl_inodelk_xattr_fill(xlator_t *this, inode_t *inode, dict_t *dict,
                       char *domname, gf_boolean_t keep_max)
 {
@@ -425,7 +425,7 @@ pl_inodelk_xattr_fill(xlator_t *this, inode_t *inode, dict_t *dict,
     return;
 }
 
-void
+static void
 pl_posixlk_xattr_fill(xlator_t *this, inode_t *inode, dict_t *dict,
                       gf_boolean_t keep_max)
 {
@@ -450,7 +450,7 @@ pl_posixlk_xattr_fill(xlator_t *this, inode_t *inode, dict_t *dict,
     }
 }
 
-void
+static void
 pl_inodelk_xattr_fill_each(xlator_t *this, inode_t *inode, dict_t *dict,
                            char *domname, gf_boolean_t keep_max, char *key)
 {
@@ -508,7 +508,7 @@ pl_inodelk_xattr_fill_multiple(dict_t *this, char *key, data_t *value,
     return 0;
 }
 
-void
+static void
 pl_fill_multiple_dom_lk_requests(xlator_t *this, pl_local_t *local,
                                  inode_t *inode, dict_t *dict,
                                  gf_boolean_t keep_max)
@@ -524,7 +524,7 @@ pl_fill_multiple_dom_lk_requests(xlator_t *this, pl_local_t *local,
                          pl_inodelk_xattr_fill_multiple, &data);
 }
 
-void
+static void
 pl_set_xdata_response(xlator_t *this, pl_local_t *local, inode_t *parent,
                       inode_t *inode, char *name, dict_t *xdata,
                       gf_boolean_t max_lock)
@@ -562,7 +562,7 @@ pl_set_xdata_response(xlator_t *this, pl_local_t *local, inode_t *parent,
  * 1 else returns 0 with can_block boolean set accordingly to
  * indicate block/fail the fop.
  */
-int
+static int
 pl_is_fop_allowed(pl_inode_t *pl_inode, posix_lock_t *region, fd_t *fd,
                   glusterfs_fop_t op, gf_boolean_t *can_block)
 {
@@ -634,7 +634,7 @@ out:
     return fdctx;
 }
 
-int32_t
+static int32_t
 pl_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                struct iatt *postbuf, dict_t *xdata)
@@ -646,7 +646,7 @@ pl_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_discard_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 size_t len, dict_t *xdata)
 {
@@ -657,7 +657,7 @@ pl_discard_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            size_t len, dict_t *xdata)
 {
@@ -760,7 +760,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -772,7 +772,7 @@ pl_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_zerofill_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                  off_t len, dict_t *xdata)
 {
@@ -783,7 +783,7 @@ pl_zerofill_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             off_t len, dict_t *xdata)
 {
@@ -886,7 +886,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -904,7 +904,7 @@ pl_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_ftruncate_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                   dict_t *xdata)
 {
@@ -915,7 +915,7 @@ pl_ftruncate_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 pl_truncate_cont(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                  dict_t *xdata)
 {
@@ -1066,7 +1066,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -1101,7 +1101,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -1134,7 +1134,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_locks_by_fd(pl_inode_t *pl_inode, fd_t *fd)
 {
     posix_lock_t *l = NULL;
@@ -1225,7 +1225,7 @@ __delete_locks_of_owner(pl_inode_t *pl_inode, client_t *client,
     return;
 }
 
-int32_t
+static int32_t
 pl_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -1354,7 +1354,7 @@ out:
     return op_ret;
 }
 
-int32_t
+static int32_t
 pl_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
             dict_t *xdata)
 {
@@ -1472,7 +1472,7 @@ out:
     return ret;
 }
 
-int
+static int
 pl_lockinfo_get_brickname(xlator_t *this, inode_t *inode, int32_t *op_errno)
 {
     posix_locks_private_t *priv = this->private;
@@ -1505,7 +1505,7 @@ out:
     return ret;
 }
 
-char *
+static char *
 pl_lockinfo_key(xlator_t *this, inode_t *inode, int32_t *op_errno)
 {
     posix_locks_private_t *priv = this->private;
@@ -1525,7 +1525,7 @@ out:
     return key;
 }
 
-int32_t
+static int32_t
 pl_fgetxattr_handle_lockinfo(xlator_t *this, fd_t *fd, dict_t *dict,
                              int32_t *op_errno)
 {
@@ -1611,7 +1611,7 @@ out:
     return op_ret;
 }
 
-int32_t
+static int32_t
 pl_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
              dict_t *xdata)
 {
@@ -1682,7 +1682,7 @@ usual:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_migrate_locks(call_frame_t *frame, fd_t *newfd, uint64_t oldfd_num,
                  int32_t *op_errno)
 {
@@ -1714,7 +1714,7 @@ out:
     return op_ret;
 }
 
-int32_t
+static int32_t
 pl_fsetxattr_handle_lockinfo(call_frame_t *frame, fd_t *fd, char *lockinfo_buf,
                              int len, int32_t *op_errno)
 {
@@ -1764,7 +1764,7 @@ out:
     return op_ret;
 }
 
-int32_t
+static int32_t
 pl_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1794,7 +1794,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
              int32_t flags, dict_t *xdata)
 {
@@ -1832,7 +1832,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -1854,7 +1854,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
            dict_t *xdata)
 {
@@ -1864,7 +1864,7 @@ pl_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int
+static int
 pl_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, dict_t *xdata)
 {
@@ -1873,7 +1873,7 @@ pl_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     pl_inode_t *pl_inode = pl_inode_get(this, fd->inode, NULL);
@@ -1922,7 +1922,7 @@ wind:
     return 0;
 }
 
-int
+static int
 pl_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -1944,7 +1944,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
         fd_t *fd, dict_t *xdata)
 {
@@ -2010,7 +2010,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, fd_t *fd, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -2034,7 +2034,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
           mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -2046,7 +2046,7 @@ pl_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 pl_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iovec *vector, int32_t count,
              struct iatt *stbuf, struct iobref *iobref, dict_t *xdata)
@@ -2059,7 +2059,7 @@ pl_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *prebuf, struct iatt *postbuf,
               dict_t *xdata)
@@ -2189,7 +2189,7 @@ __rw_allowable(pl_inode_t *pl_inode, posix_lock_t *region, glusterfs_fop_t op)
     return ret;
 }
 
-int
+static int
 pl_readv_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -2201,7 +2201,7 @@ pl_readv_cont(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 pl_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -2304,7 +2304,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_writev_cont(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iovec *vector, int count, off_t offset, uint32_t flags,
                struct iobref *iobref, dict_t *xdata)
@@ -2318,7 +2318,7 @@ pl_writev_cont(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 pl_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -2602,7 +2602,7 @@ __pl_queue_lock(pl_inode_t *pl_inode, posix_lock_t *reqlock)
     list_add_tail(&reqlock->list, &pl_inode->queued_locks);
 }
 
-int
+static int
 pl_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
       struct gf_flock *flock, dict_t *xdata)
 {
@@ -2831,7 +2831,7 @@ out:
 }
 
 /* TODO: this function just logs, no action required?? */
-int
+static int
 pl_forget(xlator_t *this, inode_t *inode)
 {
     pl_inode_t *pl_inode = NULL;
@@ -2970,7 +2970,7 @@ pl_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 pl_release(xlator_t *this, fd_t *fd)
 {
     pl_inode_t *pl_inode = NULL;
@@ -3009,7 +3009,7 @@ out:
     return ret;
 }
 
-int
+static int
 pl_releasedir(xlator_t *this, fd_t *fd)
 {
     int ret = -1;
@@ -3031,7 +3031,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 pl_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *buf, dict_t *xdata,
               struct iatt *postparent)
@@ -3042,7 +3042,7 @@ pl_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     PL_LOCAL_GET_REQUESTS(frame, this, xdata, ((fd_t *)NULL), loc, NULL);
@@ -3052,7 +3052,7 @@ pl_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -3060,7 +3060,7 @@ pl_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     PL_LOCAL_GET_REQUESTS(frame, this, xdata, fd, NULL, NULL);
@@ -3069,7 +3069,7 @@ pl_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 pl_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                 int op_errno, gf_dirent_t *entries, dict_t *xdata)
 {
@@ -3095,7 +3095,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, dict_t *xdata)
 {
@@ -3106,7 +3106,7 @@ pl_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-lock_migration_info_t *
+static lock_migration_info_t *
 gf_mig_info_for_lock(posix_lock_t *lock)
 {
     lock_migration_info_t *new = GF_MALLOC(sizeof(lock_migration_info_t),
@@ -3127,7 +3127,7 @@ out:
     return new;
 }
 
-int
+static int
 pl_fill_active_locks(pl_inode_t *pl_inode, lock_migration_info_t *lmi)
 {
     posix_lock_t *temp = NULL;
@@ -3198,7 +3198,7 @@ out:
     return 0;
 }
 
-void
+static void
 pl_metalk_unref(pl_meta_lock_t *lock)
 {
     lock->ref--;
@@ -3208,13 +3208,13 @@ pl_metalk_unref(pl_meta_lock_t *lock)
     }
 }
 
-void
+static void
 __pl_metalk_ref(pl_meta_lock_t *lock)
 {
     lock->ref++;
 }
 
-pl_meta_lock_t *
+static pl_meta_lock_t *
 new_meta_lock(call_frame_t *frame, xlator_t *this)
 {
     pl_meta_lock_t *lock = GF_CALLOC(1, sizeof(*lock),
@@ -3245,7 +3245,7 @@ out:
     return lock;
 }
 
-int
+static int
 pl_insert_metalk(pl_inode_t *pl_inode, pl_ctx_t *ctx, pl_meta_lock_t *lock)
 {
     int ret = 0;
@@ -3284,7 +3284,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 pl_metalk(call_frame_t *frame, xlator_t *this, inode_t *inode)
 {
     pl_inode_t *pl_inode = NULL;
@@ -3394,7 +3394,7 @@ __unwind_blocked_locks(pl_inode_t *pl_inode, struct list_head *tmp_list)
     }
 }
 
-int
+static int
 pl_metaunlock(call_frame_t *frame, xlator_t *this, inode_t *inode, dict_t *dict)
 {
     pl_inode_t *pl_inode = NULL;
@@ -3494,7 +3494,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 pl_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -3530,7 +3530,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
             int flags, dict_t *xdata)
 {
@@ -3569,7 +3569,7 @@ unwind:
     return 0;
 }
 
-void
+static void
 pl_dump_lock(char *str, int size, struct gf_flock *flock, gf_lkowner_t *owner,
              void *trans, char *conn_id, time_t *granted_time,
              time_t *blkd_time, gf_boolean_t active)
@@ -3624,7 +3624,7 @@ pl_dump_lock(char *str, int size, struct gf_flock *flock, gf_lkowner_t *owner,
     }
 }
 
-void
+static void
 __dump_entrylks(pl_inode_t *pl_inode)
 {
     pl_dom_list_t *dom = NULL;
@@ -3705,7 +3705,7 @@ dump_entrylks(pl_inode_t *pl_inode)
     pthread_mutex_unlock(&pl_inode->mutex);
 }
 
-void
+static void
 __dump_inodelks(pl_inode_t *pl_inode)
 {
     pl_dom_list_t *dom = NULL;
@@ -3761,7 +3761,7 @@ dump_inodelks(pl_inode_t *pl_inode)
     pthread_mutex_unlock(&pl_inode->mutex);
 }
 
-void
+static void
 __dump_posixlks(pl_inode_t *pl_inode)
 {
     posix_lock_t *lock = NULL;
@@ -3794,7 +3794,7 @@ dump_posixlks(pl_inode_t *pl_inode)
     pthread_mutex_unlock(&pl_inode->mutex);
 }
 
-int32_t
+static int32_t
 pl_dump_inode_priv(xlator_t *this, inode_t *inode)
 {
     int ret = -1;
@@ -3883,7 +3883,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -3937,7 +3937,7 @@ out:
     return ctx;
 }
 
-int
+static int
 pl_metalk_client_cleanup(xlator_t *this, pl_ctx_t *ctx)
 {
     pl_meta_lock_t *meta_lock = NULL;
@@ -4041,7 +4041,7 @@ pl_client_destroy_cbk(xlator_t *this, client_t *client)
     return 0;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     posix_locks_private_t *priv = this->private;
@@ -4088,7 +4088,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     posix_locks_private_t *priv = NULL;
@@ -4169,7 +4169,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     posix_locks_private_t *priv = this->private;
@@ -4204,7 +4204,7 @@ pl_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             const char *basename, entrylk_cmd cmd, entrylk_type type,
             dict_t *xdata);
 
-int32_t
+static int32_t
 pl_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *buf, struct iatt *preoldparent,
               struct iatt *postoldparent, struct iatt *prenewparent,
@@ -4218,7 +4218,7 @@ pl_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -4234,7 +4234,7 @@ pl_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-posix_lock_t *
+static posix_lock_t *
 gf_lkmig_info_to_posix_lock(call_frame_t *frame, lock_migration_info_t *lmi)
 {
     posix_lock_t *lock = GF_CALLOC(1, sizeof(posix_lock_t),
@@ -4273,7 +4273,7 @@ out:
 /* This function is supposed to write the active locks from the source brick(in
  * rebalance context) and write here. Hence, will add the locks directly to the
  * pl_inode->ext_list*/
-int
+static int
 pl_write_active_locks(call_frame_t *frame, pl_inode_t *pl_inode,
                       lock_migration_info_t *locklist)
 {
@@ -4349,7 +4349,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *preparent, struct iatt *postparent,
               dict_t *xdata)
@@ -4362,7 +4362,7 @@ pl_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
           dict_t *xdata)
 {
@@ -4377,7 +4377,7 @@ pl_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, inode_t *inode, struct iatt *buf,
              struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -4397,7 +4397,7 @@ pl_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -4406,7 +4406,7 @@ pl_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     PL_LOCAL_GET_REQUESTS(frame, this, xdata, ((fd_t *)NULL), loc, NULL);
@@ -4415,7 +4415,7 @@ pl_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 pl_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, inode_t *inode, struct iatt *buf,
              struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -4425,7 +4425,7 @@ pl_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -4435,7 +4435,7 @@ pl_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *preparent, struct iatt *postparent,
              dict_t *xdata)
@@ -4448,7 +4448,7 @@ pl_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
          dict_t *xdata)
 {
@@ -4463,7 +4463,7 @@ pl_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *buf, struct iatt *preparent,
@@ -4474,7 +4474,7 @@ pl_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
            loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -4484,7 +4484,7 @@ pl_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, inode_t *inode, struct iatt *buf,
             struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -4495,7 +4495,7 @@ pl_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
         dict_t *xdata)
 {
@@ -4506,7 +4506,7 @@ pl_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *prebuf, struct iatt *postbuf,
              dict_t *xdata)
@@ -4516,7 +4516,7 @@ pl_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
          dict_t *xdata)
 {
@@ -4526,7 +4526,7 @@ pl_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                dict_t *xdata)
@@ -4536,7 +4536,7 @@ pl_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
            off_t offset, dict_t *xdata)
 {
@@ -4546,7 +4546,7 @@ pl_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4554,7 +4554,7 @@ pl_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
             dict_t *xdata)
 {
@@ -4564,7 +4564,7 @@ pl_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct statvfs *buf, dict_t *xdata)
 {
@@ -4573,7 +4573,7 @@ pl_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     PL_LOCAL_GET_REQUESTS(frame, this, xdata, ((fd_t *)NULL), loc, NULL);
@@ -4582,7 +4582,7 @@ pl_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 pl_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4613,7 +4613,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -4637,7 +4637,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4667,7 +4667,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 pl_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -4690,7 +4690,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 pl_rchecksum_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, uint32_t weak_cksum,
                  uint8_t *strong_cksum, dict_t *xdata)
@@ -4700,7 +4700,7 @@ pl_rchecksum_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              int32_t len, dict_t *xdata)
 {
@@ -4710,7 +4710,7 @@ pl_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -4719,7 +4719,7 @@ pl_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
            gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -4729,7 +4729,7 @@ pl_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fxattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -4738,7 +4738,7 @@ pl_fxattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
             gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -4748,7 +4748,7 @@ pl_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                struct iatt *statpost, dict_t *xdata)
@@ -4758,7 +4758,7 @@ pl_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
            int32_t valid, dict_t *xdata)
 {
@@ -4768,7 +4768,7 @@ pl_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                 struct iatt *statpost, dict_t *xdata)
@@ -4778,7 +4778,7 @@ pl_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
@@ -4788,7 +4788,7 @@ pl_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *pre,
                  struct iatt *post, dict_t *xdata)
@@ -4798,7 +4798,7 @@ pl_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
              off_t offset, size_t len, dict_t *xdata)
 {
@@ -4809,7 +4809,7 @@ pl_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, const char *path,
                 struct iatt *buf, dict_t *xdata)
@@ -4819,7 +4819,7 @@ pl_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 pl_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
             dict_t *xdata)
 {
@@ -4829,7 +4829,7 @@ pl_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, dict_t *xdata)
 {
@@ -4837,7 +4837,7 @@ pl_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 pl_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
           dict_t *xdata)
 {
@@ -4847,7 +4847,7 @@ pl_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_seek_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, off_t offset, dict_t *xdata)
 {
@@ -4856,7 +4856,7 @@ pl_seek_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 pl_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
         gf_seek_what_t what, dict_t *xdata)
 {

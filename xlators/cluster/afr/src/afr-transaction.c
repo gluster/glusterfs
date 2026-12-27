@@ -17,6 +17,9 @@
 
 #include <signal.h>
 
+static int
+afr_lock(call_frame_t *frame, xlator_t *this);
+
 typedef enum {
     AFR_TRANSACTION_PRE_OP,
     AFR_TRANSACTION_POST_OP,
@@ -296,7 +299,7 @@ afr_is_write_subvol_valid(call_frame_t *frame, xlator_t *this)
     return _gf_false;
 }
 
-int
+static int
 afr_transaction_fop(call_frame_t *frame, xlator_t *this)
 {
     afr_local_t *local = NULL;
@@ -473,7 +476,7 @@ afr_restore_lk_owner(call_frame_t *frame)
     lk_owner_copy(&frame->root->lk_owner, &local->saved_lk_owner);
 }
 
-void
+static void
 __mark_all_success(call_frame_t *frame, xlator_t *this)
 {
     afr_private_t *priv = NULL;
@@ -773,7 +776,7 @@ afr_changelog_post_op_fail(call_frame_t *frame, xlator_t *this, int op_errno)
     afr_changelog_post_op_done(frame, this);
 }
 
-unsigned char *
+static unsigned char *
 afr_locked_nodes_get(afr_transaction_type type, afr_internal_lock_t *int_lock)
 {
     /*Because same set of subvols participate in all lockee
@@ -1908,7 +1911,7 @@ afr_init_optimistic_changelog_for_txn(xlator_t *this, afr_local_t *local)
     return;
 }
 
-int
+static int
 afr_changelog_pre_op(call_frame_t *frame, xlator_t *this)
 {
     afr_private_t *priv = this->private;
@@ -2081,7 +2084,7 @@ afr_set_transaction_flock(xlator_t *this, afr_local_t *local,
     return 0;
 }
 
-int
+static int
 afr_lock(call_frame_t *frame, xlator_t *this)
 {
     afr_internal_lock_t *int_lock = NULL;
@@ -2138,7 +2141,7 @@ afr_locals_overlap(afr_local_t *local1, afr_local_t *local2)
     return ((end1 >= start2) && (end2 >= start1));
 }
 
-gf_boolean_t
+static gf_boolean_t
 afr_has_lock_conflict(afr_local_t *local, gf_boolean_t waitlist_check)
 {
     afr_local_t *each = NULL;
@@ -2553,7 +2556,7 @@ afr_changelog_post_op_safe(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-void
+static void
 afr_changelog_post_op(call_frame_t *frame, xlator_t *this)
 {
     struct timespec delta = {

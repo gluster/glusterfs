@@ -31,18 +31,9 @@ glusterd_shdsvc_init(void *data, glusterd_conn_t *mux_conn,
                      glusterd_svc_proc_t *svc_proc);
 
 int
-glusterd_shdsvc_manager(glusterd_svc_t *svc, void *data, int flags);
-
-int
-glusterd_shdsvc_start(glusterd_svc_t *svc, int flags);
-
-int
 glusterd_shdsvc_reconfigure(glusterd_volinfo_t *volinfo);
 
 int
 glusterd_shdsvc_restart(void);
-
-int
-glusterd_shdsvc_stop(glusterd_svc_t *svc, int sig);
 
 #endif

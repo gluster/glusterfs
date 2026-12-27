@@ -139,7 +139,7 @@ out:
     return ret;
 }
 
-int
+static int
 snap_max_limits_display_commit(dict_t *rsp_dict, char *volname, char *op_errstr,
                                int len)
 {
@@ -371,7 +371,7 @@ out:
  * directory, we are excliding these 2 files.
  * "file_select" function here does the job of filtering.
  */
-int
+static int
 file_select(const struct dirent *entry)
 {
     if (entry == NULL)
@@ -383,7 +383,7 @@ file_select(const struct dirent *entry)
         return (TRUE);
 }
 
-int32_t
+static int32_t
 glusterd_copy_geo_rep_session_files(char *session, glusterd_volinfo_t *snap_vol)
 {
     int32_t ret = -1;
@@ -498,7 +498,7 @@ out:
  *
  * @return 0 on success and -1 on failure
  */
-int
+static int
 glusterd_snapshot_backup_vol(glusterd_volinfo_t *volinfo)
 {
     char pathname[PATH_MAX] = "";
@@ -666,7 +666,7 @@ out:
  *                      in this variable
  * @return              Negative value on Failure and 0 in success
  */
-int
+static int
 glusterd_snapshot_restore(dict_t *dict, char **op_errstr, dict_t *rsp_dict)
 {
     int ret = -1;
@@ -821,7 +821,7 @@ out:
  * @param rsp_dict      response dictionary
  * @return              Negative value on Failure and 0 in success
  */
-int32_t
+static int32_t
 glusterd_snapshot_restore_prevalidate(dict_t *dict, char **op_errstr,
                                       uint32_t *op_errno, dict_t *rsp_dict)
 {
@@ -1052,7 +1052,7 @@ out:
     return ret;
 }
 
-int
+static int
 snap_max_hard_limits_validate(dict_t *dict, char *volname, uint64_t value,
                               char **op_errstr)
 {
@@ -1128,7 +1128,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapshot_config_prevalidate(dict_t *dict, char **op_errstr,
                                      uint32_t *op_errno)
 {
@@ -1300,7 +1300,7 @@ out:
  *              request and response key-pair values.
  * @return -1 on error and 0 on success
  */
-int
+static int
 glusterd_handle_snapshot_config(rpcsvc_request_t *req, glusterd_op_t op,
                                 dict_t *dict, char *err_str, size_t len)
 {
@@ -1369,7 +1369,7 @@ glusterd_handle_snapshot_config(rpcsvc_request_t *req, glusterd_op_t op,
 out:
     return ret;
 }
-int
+static int
 glusterd_snap_create_clone_pre_val_use_rsp_dict(dict_t *dst, dict_t *src)
 {
     char *snap_brick_dir = NULL;
@@ -1557,7 +1557,7 @@ out:
 }
 
 /* Aggregate brickinfo's of the snap volumes to be restored from */
-int32_t
+static int32_t
 glusterd_snap_restore_use_rsp_dict(dict_t *dst, dict_t *src)
 {
     char key[64] = "";
@@ -1796,7 +1796,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snap_create_clone_common_prevalidate(
     dict_t *rsp_dict, int flags, char *snapname, char *err_str,
     char *snap_volname, int64_t volcount, glusterd_volinfo_t *volinfo,
@@ -1975,7 +1975,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapshot_clone_prevalidate(dict_t *dict, char **op_errstr,
                                     dict_t *rsp_dict, uint32_t *op_errno)
 {
@@ -2115,7 +2115,7 @@ gd_vol_is_geo_rep_active(glusterd_volinfo_t *volinfo)
     return active;
 }
 
-int
+static int
 glusterd_snapshot_create_prevalidate(dict_t *dict, char **op_errstr,
                                      dict_t *rsp_dict, uint32_t *op_errno)
 {
@@ -2431,7 +2431,7 @@ out:
     return snap;
 }
 
-int
+static int
 glusterd_snapshot_umount(glusterd_volinfo_t *snap_vol,
                          glusterd_brickinfo_t *brickinfo, int32_t brick_count)
 {
@@ -2651,7 +2651,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snap_volume_remove(dict_t *rsp_dict, glusterd_volinfo_t *snap_vol,
                             gf_boolean_t remove_snapshot, gf_boolean_t force)
 {
@@ -3180,7 +3180,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapshot_get_info_by_volume(dict_t *dict, char *volname, char *err_str,
                                      size_t len)
 {
@@ -3306,7 +3306,7 @@ out:
  *              request and response key-pair values.
  * @return -1 on error and 0 on success
  */
-int
+static int
 glusterd_handle_snapshot_info(rpcsvc_request_t *req, glusterd_op_t op,
                               dict_t *dict, char *err_str, size_t len)
 {
@@ -3421,7 +3421,7 @@ out:
 }
 
 /* This function sets all the snapshot names in the dictionary */
-int
+static int
 glusterd_snapshot_get_all_snapnames(dict_t *dict)
 {
     int ret = -1;
@@ -3473,7 +3473,7 @@ out:
 
 /* This function sets all the snapshot names
    under a given volume in the dictionary */
-int
+static int
 glusterd_snapshot_get_vol_snapnames(dict_t *dict, glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -3518,7 +3518,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_snapshot_list(rpcsvc_request_t *req, glusterd_op_t op,
                               dict_t *dict, char *err_str, size_t len,
                               uint32_t *op_errno)
@@ -3589,7 +3589,7 @@ out:
  *
  * @return              Negative value on Failure and 0 in success
  */
-int
+static int
 glusterd_handle_snapshot_create(rpcsvc_request_t *req, glusterd_op_t op,
                                 dict_t *dict, char *err_str, size_t len)
 {
@@ -3784,7 +3784,7 @@ out:
  *          -1  in case of failure.
  *
  */
-int
+static int
 glusterd_handle_snapshot_status(rpcsvc_request_t *req, glusterd_op_t op,
                                 dict_t *dict, char *err_str, size_t len)
 {
@@ -3819,7 +3819,7 @@ out:
  *
  * @return              Negative value on Failure and 0 in success
  */
-int
+static int
 glusterd_handle_snapshot_clone(rpcsvc_request_t *req, glusterd_op_t op,
                                dict_t *dict, char *err_str, size_t len)
 {
@@ -3967,7 +3967,7 @@ out:
  *
  * @return              Negative value on Failure and 0 in success
  */
-int
+static int
 glusterd_handle_snapshot_restore(rpcsvc_request_t *req, glusterd_op_t op,
                                  dict_t *dict, char *err_str,
                                  uint32_t *op_errno, size_t len)
@@ -4049,7 +4049,7 @@ out:
     return ret;
 }
 
-glusterd_snap_t *
+static glusterd_snap_t *
 glusterd_create_snap_object(dict_t *dict, dict_t *rsp_dict)
 {
     char *snapname = NULL;
@@ -4778,7 +4778,7 @@ out:
     return ret;
 }
 
-glusterd_volinfo_t *
+static glusterd_volinfo_t *
 glusterd_do_snap_vol(glusterd_volinfo_t *origin_vol, glusterd_snap_t *snap,
                      dict_t *dict, dict_t *rsp_dict, int64_t volcount,
                      int clone)
@@ -5099,7 +5099,7 @@ out:
  * For Activate operation pass is_op_activate as _gf_true
  * For Deactivate operation pass is_op_activate as _gf_false
  * */
-int
+static int
 glusterd_snapshot_activate_deactivate_prevalidate(dict_t *dict,
                                                   char **op_errstr,
                                                   uint32_t *op_errno,
@@ -5207,7 +5207,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_handle_snapshot_delete_vol(dict_t *dict, char *err_str,
                                     uint32_t *op_errno, int len)
 {
@@ -5300,7 +5300,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_handle_snapshot_delete_type_snap(rpcsvc_request_t *req,
                                           glusterd_op_t op, dict_t *dict,
                                           char *err_str, uint32_t *op_errno,
@@ -5394,7 +5394,7 @@ out:
  *
  * @return              Negative value on Failure and 0 in success
  */
-int
+static int
 glusterd_handle_snapshot_delete(rpcsvc_request_t *req, glusterd_op_t op,
                                 dict_t *dict, char *err_str, uint32_t *op_errno,
                                 size_t len)
@@ -5471,7 +5471,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapshot_remove_prevalidate(dict_t *dict, char **op_errstr,
                                      uint32_t *op_errno, dict_t *rsp_dict)
 {
@@ -5520,7 +5520,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapshot_status_prevalidate(dict_t *dict, char **op_errstr,
                                      uint32_t *op_errno, dict_t *rsp_dict)
 {
@@ -5619,7 +5619,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snapshot_activate_commit(dict_t *dict, char **op_errstr,
                                   dict_t *rsp_dict)
 {
@@ -5722,7 +5722,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snapshot_deactivate_commit(dict_t *dict, char **op_errstr,
                                     dict_t *rsp_dict)
 {
@@ -5814,7 +5814,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snapshot_remove_commit(dict_t *dict, char **op_errstr,
                                 dict_t *rsp_dict)
 {
@@ -5934,7 +5934,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_do_snap_cleanup(dict_t *dict, char **op_errstr, dict_t *rsp_dict)
 {
     int32_t ret = -1;
@@ -6003,7 +6003,7 @@ out:
 
 /* In case of a successful, delete or create operation, during post_validate
  * * look for missed snap operations and update the missed snap lists */
-int32_t
+static int32_t
 glusterd_snapshot_update_snaps_post_validate(dict_t *dict, char **op_errstr,
                                              dict_t *rsp_dict)
 {
@@ -6041,7 +6041,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_take_brick_snapshot_task(void *opaque)
 {
     int ret = 0;
@@ -6094,7 +6094,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_take_brick_snapshot_cbk(int ret, call_frame_t *frame, void *opaque)
 {
     snap_create_args_t *snap_args = NULL;
@@ -6113,7 +6113,7 @@ glusterd_take_brick_snapshot_cbk(int ret, call_frame_t *frame, void *opaque)
     return 0;
 }
 
-int32_t
+static int32_t
 glusterd_schedule_brick_snapshot(dict_t *dict, dict_t *rsp_dict,
                                  glusterd_snap_t *snap)
 {
@@ -6230,7 +6230,7 @@ out:
     return ret;
 }
 
-glusterd_snap_t *
+static glusterd_snap_t *
 glusterd_create_snap_object_for_clone(dict_t *dict, dict_t *rsp_dict)
 {
     char *snapname = NULL;
@@ -6279,7 +6279,7 @@ out:
     return snap;
 }
 
-int32_t
+static int32_t
 glusterd_snapshot_clone_commit(dict_t *dict, char **op_errstr, dict_t *rsp_dict)
 {
     int ret = -1;
@@ -6440,7 +6440,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snapshot_create_commit(dict_t *dict, char **op_errstr,
                                 uint32_t *op_errno, dict_t *rsp_dict)
 {
@@ -6625,7 +6625,7 @@ out:
     return ret;
 }
 
-int
+static int
 snap_max_hard_limit_set_commit(dict_t *dict, uint64_t value, char *volname,
                                char **op_errstr)
 {
@@ -6707,7 +6707,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapshot_config_commit(dict_t *dict, char **op_errstr,
                                 dict_t *rsp_dict)
 {
@@ -7193,7 +7193,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_get_snap_status_of_volume(char **op_errstr, dict_t *rsp_dict,
                                    char *volname, char *keyprefix)
 {
@@ -7255,7 +7255,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_get_all_snapshot_status(dict_t *dict, char **op_errstr,
                                  dict_t *rsp_dict)
 {
@@ -7304,7 +7304,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapshot_status_commit(dict_t *dict, char **op_errstr,
                                 dict_t *rsp_dict)
 {
@@ -7538,7 +7538,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snapshot_clone_postvalidate(dict_t *dict, int32_t op_ret,
                                      char **op_errstr, dict_t *rsp_dict)
 {
@@ -7614,7 +7614,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snapshot_create_postvalidate(dict_t *dict, int32_t op_ret,
                                       char **op_errstr, dict_t *rsp_dict)
 {
@@ -8157,7 +8157,7 @@ out:
  *
  * @return 0 on success or -1 on failure
  */
-int
+static int
 glusterd_remove_trashpath(char *volname)
 {
     int ret = -1;
@@ -8265,7 +8265,7 @@ out:
  *
  * @return 0 on success and -1 on failure
  */
-int
+static int
 glusterd_snapshot_revert_partial_restored_vol(glusterd_volinfo_t *volinfo)
 {
     int ret = 0;
@@ -8426,7 +8426,7 @@ out:
  *
  * @return 0 on success and -1 on failure
  */
-int
+static int
 glusterd_snapshot_restore_postop(dict_t *dict, int32_t op_ret, char **op_errstr,
                                  dict_t *rsp_dict)
 {
@@ -8662,7 +8662,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_snapshot_fn(rpcsvc_request_t *req)
 {
     int32_t ret = 0;
@@ -8884,7 +8884,7 @@ glusterd_free_missed_snapinfo(glusterd_missed_snap_info *missed_snapinfo)
 }
 
 /* Look for duplicates and accordingly update the list */
-int32_t
+static int32_t
 glusterd_update_missed_snap_entry(glusterd_missed_snap_info *missed_snapinfo,
                                   glusterd_snap_op_t *missed_snap_op)
 {

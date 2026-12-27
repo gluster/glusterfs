@@ -16,7 +16,7 @@
 #include "ec-method.h"
 #include "ec-fops.h"
 
-int
+static int
 ec_dir_write_cbk(call_frame_t *frame, xlator_t *this, void *cookie, int op_ret,
                  int op_errno, struct iatt *poststat, struct iatt *preparent,
                  struct iatt *postparent, struct iatt *preparent2,
@@ -75,7 +75,7 @@ out:
 
 /* FOP: create */
 
-int32_t
+static int32_t
 ec_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, fd_t *fd, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -84,7 +84,7 @@ ec_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
                             preparent, postparent, NULL, NULL, xdata);
 }
 
-void
+static void
 ec_wind_create(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -95,7 +95,7 @@ ec_wind_create(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->fd, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_create(ec_fop_data_t *fop, int32_t state)
 {
     ec_config_t config;
@@ -327,7 +327,7 @@ out:
 
 /* FOP: link */
 
-int32_t
+static int32_t
 ec_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, inode_t *inode, struct iatt *buf,
             struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -336,7 +336,7 @@ ec_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
                             preparent, postparent, NULL, NULL, xdata);
 }
 
-void
+static void
 ec_wind_link(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -346,7 +346,7 @@ ec_wind_link(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], &fop->loc[1], fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_link(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -492,7 +492,7 @@ out:
 
 /* FOP: mkdir */
 
-int32_t
+static int32_t
 ec_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, inode_t *inode, struct iatt *buf,
              struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -501,7 +501,7 @@ ec_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
                             preparent, postparent, NULL, NULL, xdata);
 }
 
-void
+static void
 ec_wind_mkdir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -511,7 +511,7 @@ ec_wind_mkdir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->mode[0], fop->mode[1], fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_mkdir(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -669,7 +669,7 @@ out:
 
 /* FOP: mknod */
 
-int32_t
+static int32_t
 ec_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, inode_t *inode, struct iatt *buf,
              struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -678,7 +678,7 @@ ec_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
                             preparent, postparent, NULL, NULL, xdata);
 }
 
-void
+static void
 ec_wind_mknod(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -689,7 +689,7 @@ ec_wind_mknod(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_mknod(ec_fop_data_t *fop, int32_t state)
 {
     ec_config_t config;
@@ -873,7 +873,7 @@ out:
 
 /* FOP: rename */
 
-int32_t
+static int32_t
 ec_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *buf, struct iatt *preoldparent,
               struct iatt *postoldparent, struct iatt *prenewparent,
@@ -884,7 +884,7 @@ ec_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
                             postnewparent, xdata);
 }
 
-void
+static void
 ec_wind_rename(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -894,7 +894,7 @@ ec_wind_rename(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], &fop->loc[1], fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_rename(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -1037,7 +1037,7 @@ out:
 
 /* FOP: rmdir */
 
-int32_t
+static int32_t
 ec_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *preparent, struct iatt *postparent,
              dict_t *xdata)
@@ -1046,7 +1046,7 @@ ec_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
                             preparent, postparent, NULL, NULL, xdata);
 }
 
-void
+static void
 ec_wind_rmdir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -1056,7 +1056,7 @@ ec_wind_rmdir(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->int32, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_rmdir(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -1181,7 +1181,7 @@ out:
 
 /* FOP: symlink */
 
-int32_t
+static int32_t
 ec_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *buf, struct iatt *preparent,
@@ -1191,7 +1191,7 @@ ec_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                             preparent, postparent, NULL, NULL, xdata);
 }
 
-void
+static void
 ec_wind_symlink(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -1201,7 +1201,7 @@ ec_wind_symlink(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       fop->str[0], &fop->loc[0], fop->mode[0], fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_symlink(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;
@@ -1346,7 +1346,7 @@ out:
 
 /* FOP: unlink */
 
-int32_t
+static int32_t
 ec_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *preparent, struct iatt *postparent,
               dict_t *xdata)
@@ -1355,7 +1355,7 @@ ec_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
                             preparent, postparent, NULL, NULL, xdata);
 }
 
-void
+static void
 ec_wind_unlink(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 {
     ec_trace("WIND", fop, "idx=%d", idx);
@@ -1365,7 +1365,7 @@ ec_wind_unlink(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
                       &fop->loc[0], fop->int32, fop->xdata);
 }
 
-int32_t
+static int32_t
 ec_manager_unlink(ec_fop_data_t *fop, int32_t state)
 {
     ec_cbk_data_t *cbk;

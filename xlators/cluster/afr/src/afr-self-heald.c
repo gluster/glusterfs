@@ -397,7 +397,7 @@ afr_shd_sweep_done(struct subvol_healer *healer)
     _unmask_cancellation();
 }
 
-int
+static int
 afr_shd_index_heal(xlator_t *subvol, gf_dirent_t *entry, loc_t *parent,
                    void *data)
 {
@@ -1008,7 +1008,7 @@ out:
     return;
 }
 
-void *
+static void *
 afr_shd_index_healer(void *data)
 {
     struct subvol_healer *healer = NULL;

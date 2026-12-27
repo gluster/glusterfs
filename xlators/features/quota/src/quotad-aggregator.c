@@ -22,7 +22,7 @@ static char *qd_ext_xattrs[] = {
 
 static struct rpcsvc_program quotad_aggregator_prog;
 
-struct iobuf *
+static struct iobuf *
 quotad_serialize_reply(rpcsvc_request_t *req, void *arg, struct iovec *outmsg,
                        xdrproc_t xdrproc)
 {
@@ -67,7 +67,7 @@ ret:
     return iob;
 }
 
-int
+static int
 quotad_aggregator_submit_reply(call_frame_t *frame, rpcsvc_request_t *req,
                                void *arg, struct iovec *payload,
                                int payloadcount, struct iobref *iobref,
@@ -126,7 +126,7 @@ ret:
     return ret;
 }
 
-int
+static int
 quotad_aggregator_getlimit_cbk(xlator_t *this, call_frame_t *frame,
                                void *lookup_rsp)
 {
@@ -185,7 +185,7 @@ reply:
     return 0;
 }
 
-int
+static int
 quotad_aggregator_getlimit(rpcsvc_request_t *req)
 {
     call_frame_t *frame = NULL;
@@ -290,7 +290,7 @@ errx:
     return ret;
 }
 
-int
+static int
 quotad_aggregator_lookup_cbk(xlator_t *this, call_frame_t *frame, void *rsp)
 {
     quotad_aggregator_submit_reply(frame, frame ? frame->local : NULL, rsp,
@@ -300,7 +300,7 @@ quotad_aggregator_lookup_cbk(xlator_t *this, call_frame_t *frame, void *rsp)
     return 0;
 }
 
-int
+static int
 quotad_aggregator_lookup(rpcsvc_request_t *req)
 {
     call_frame_t *frame = NULL;

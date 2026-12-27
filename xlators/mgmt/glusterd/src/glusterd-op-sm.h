@@ -165,9 +165,6 @@ glusterd_op_commit_hook(glusterd_op_t op, dict_t *op_ctx,
                         glusterd_commit_hook_type_t type);
 
 int
-glusterd_op_sm_new_event(glusterd_op_sm_event_type_t event_type,
-                         glusterd_op_sm_event_t **new_event);
-int
 glusterd_op_sm_inject_event(glusterd_op_sm_event_type_t event_type,
                             uuid_t *txn_id, void *ctx);
 
@@ -176,9 +173,6 @@ glusterd_op_sm_init(void);
 
 int
 glusterd_op_sm(void);
-
-int32_t
-glusterd_op_set_ctx(void *ctx);
 
 int32_t
 glusterd_op_set_op(glusterd_op_t op);
@@ -193,13 +187,6 @@ glusterd_op_stage_validate(glusterd_op_t op, dict_t *req, char **op_errstr,
 int32_t
 glusterd_op_commit_perform(glusterd_op_t op, dict_t *req, char **op_errstr,
                            dict_t *dict);
-
-int32_t
-glusterd_op_txn_begin(rpcsvc_request_t *req, glusterd_op_t op, void *ctx,
-                      char *err_str, size_t err_len);
-
-int32_t
-glusterd_op_txn_complete(uuid_t *txn_id);
 
 void *
 glusterd_op_get_ctx(void);
@@ -242,20 +229,12 @@ int
 glusterd_node_op_build_payload(glusterd_op_t op, gd1_mgmt_brick_op_req **req,
                                dict_t *dict);
 
-dict_t *
-glusterd_op_init_commit_rsp_dict(glusterd_op_t op);
-
 void
 glusterd_op_modify_op_ctx(glusterd_op_t op, void *op_ctx);
-
-gf_boolean_t
-glusterd_is_volume_started(glusterd_volinfo_t *volinfo);
 
 int
 glusterd_start_bricks(glusterd_volinfo_t *volinfo);
 
-gf_boolean_t
-glusterd_are_all_volumes_stopped(void);
 int
 glusterd_stop_bricks(glusterd_volinfo_t *volinfo);
 int
@@ -284,9 +263,6 @@ glusterd_clear_txn_opinfo(uuid_t *txn_id);
 
 int32_t
 glusterd_generate_txn_id(dict_t *dict, uuid_t **txn_id);
-
-void
-glusterd_set_opinfo(char *errstr, int32_t op_errno, int32_t op_ret);
 
 int
 glusterd_dict_set_volid(dict_t *dict, char *volname, char **op_errstr);

@@ -139,12 +139,6 @@ typedef struct br_stub_private {
 br_stub_fd_t *
 br_stub_fd_new(void);
 
-int
-__br_stub_fd_ctx_set(xlator_t *this, fd_t *fd, br_stub_fd_t *br_stub_fd);
-
-br_stub_fd_t *
-__br_stub_fd_ctx_get(xlator_t *this, fd_t *fd);
-
 br_stub_fd_t *
 br_stub_fd_ctx_get(xlator_t *this, fd_t *fd);
 
@@ -452,13 +446,6 @@ br_stub_mark_xdata_bad_object(xlator_t *this, inode_t *inode, dict_t *xdata)
     return ret;
 }
 
-int32_t
-br_stub_add_fd_to_inode(xlator_t *this, fd_t *fd, br_stub_inode_ctx_t *ctx);
-
-br_sign_state_t
-__br_stub_inode_sign_state(br_stub_inode_ctx_t *ctx, glusterfs_fop_t fop,
-                           fd_t *fd);
-
 int
 br_stub_dir_create(xlator_t *this, br_stub_private_t *priv);
 
@@ -467,15 +454,6 @@ br_stub_add(xlator_t *this, uuid_t gfid);
 
 int32_t
 br_stub_create_stub_gfid(xlator_t *this, char *stub_gfid_path, uuid_t gfid);
-
-int
-br_stub_dir_create(xlator_t *this, br_stub_private_t *priv);
-
-call_stub_t *
-__br_stub_dequeue(struct list_head *callstubs);
-
-void
-__br_stub_enqueue(struct list_head *callstubs, call_stub_t *stub);
 
 void
 br_stub_worker_enqueue(xlator_t *this, call_stub_t *stub);
@@ -493,17 +471,5 @@ br_stub_readdir_wrapper(call_frame_t *frame, xlator_t *this, fd_t *fd,
 
 int
 br_stub_del(xlator_t *this, uuid_t gfid);
-
-int
-br_stub_bad_objects_path(xlator_t *this, fd_t *fd, gf_dirent_t *entries,
-                         dict_t **dict);
-
-void
-br_stub_entry_xattr_fill(xlator_t *this, char *hpath, gf_dirent_t *entry,
-                         dict_t *dict);
-
-int
-br_stub_get_path_of_gfid(xlator_t *this, inode_t *parent, inode_t *inode,
-                         uuid_t gfid, char **path);
 
 #endif /* __BIT_ROT_STUB_H__ */

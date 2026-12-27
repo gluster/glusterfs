@@ -42,7 +42,7 @@ char mnthost[INET_ADDRSTRLEN + 1];
 
 #define MNT3UDP_AUTH_LEN 1 /* Only AUTH_UNIX for now */
 
-mountres3 *
+static mountres3 *
 mountudpproc3_mnt_3_svc(dirpath **dpp, struct svc_req *req)
 {
     struct mountres3 *res = NULL;
@@ -102,7 +102,7 @@ err:
     return NULL;
 }
 
-mountstat3 *
+static mountstat3 *
 mountudpproc3_umnt_3_svc(dirpath **dp, struct svc_req *req)
 {
     mountstat3 *stat = NULL;

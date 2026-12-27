@@ -19,16 +19,17 @@
 #include "glusterd-messages.h"
 #include "glusterd-server-quorum.h"
 #include "glusterd-mgmt.h"
+#include "glusterd-locks.h"
 #include <glusterfs/run.h>
 #include <glusterfs/syscall.h>
 
 #include <signal.h>
 
-int
+static int
 glusterd_mgmt_v3_initiate_replace_brick_cmd_phases(rpcsvc_request_t *req,
                                                    glusterd_op_t op,
                                                    dict_t *dict);
-int
+static int
 __glusterd_handle_replace_brick(rpcsvc_request_t *req)
 {
     int32_t ret = -1;
@@ -595,7 +596,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_mgmt_v3_initiate_replace_brick_cmd_phases(rpcsvc_request_t *req,
                                                    glusterd_op_t op,
                                                    dict_t *dict)

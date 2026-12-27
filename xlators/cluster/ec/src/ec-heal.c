@@ -248,7 +248,7 @@ ec_heal_lock(ec_heal_t *heal, int32_t type, fd_t *fd, loc_t *loc, off_t offset,
     }
 }
 
-void
+static void
 ec_heal_inodelk(ec_heal_t *heal, int32_t type, int32_t use_fd, off_t offset,
                 size_t size)
 {
@@ -256,7 +256,7 @@ ec_heal_inodelk(ec_heal_t *heal, int32_t type, int32_t use_fd, off_t offset,
                  size);
 }
 
-int32_t
+static int32_t
 ec_heal_xattr_clean(dict_t *dict, char *key, data_t *data, void *arg)
 {
     dict_t *base = arg;
@@ -278,7 +278,7 @@ ec_heal_xattr_clean(dict_t *dict, char *key, data_t *data, void *arg)
  *    in parallel.
  *
  *******************************************************************/
-void
+static void
 ec_wind_xattrop_parallel(call_frame_t *frame, xlator_t *subvol, int child_index,
                          loc_t *loc, gf_xattrop_flags_t flags, dict_t **dict,
                          dict_t *xdata)
@@ -289,7 +289,7 @@ ec_wind_xattrop_parallel(call_frame_t *frame, xlator_t *subvol, int child_index,
         subvol->fops->xattrop, loc, flags, dict[child_index], xdata);
 }
 
-int32_t
+static int32_t
 ec_heal_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -307,7 +307,7 @@ ec_heal_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_heal_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iovec *vector,
                   int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -342,7 +342,7 @@ ec_heal_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-void
+static void
 ec_heal_data_block(ec_heal_t *heal)
 {
     ec_trace("DATA", heal->fop, "good=%lX, bad=%lX", heal->good, heal->bad);
@@ -372,7 +372,7 @@ ec_fheal(call_frame_t *frame, xlator_t *this, uintptr_t target,
 }
 
 /* Common heal code */
-void
+static void
 ec_mask_to_char_array(uintptr_t mask, unsigned char *array, int numsubvols)
 {
     int i = 0;
@@ -381,7 +381,7 @@ ec_mask_to_char_array(uintptr_t mask, unsigned char *array, int numsubvols)
         array[i] = ((mask >> i) & 1);
 }
 
-uintptr_t
+static uintptr_t
 ec_char_array_to_mask(unsigned char *array, int numsubvols)
 {
     int i = 0;
@@ -397,7 +397,7 @@ out:
     return mask;
 }
 
-int
+static int
 ec_heal_entry_find_direction(ec_t *ec, default_args_cbk_t *replies,
                              uint64_t *versions, uint64_t *dirty,
                              unsigned char *sources,
@@ -457,7 +457,7 @@ out:
     return source;
 }
 
-int
+static int
 ec_adjust_versions(call_frame_t *frame, ec_t *ec, ec_txn_t type, inode_t *inode,
                    int source, unsigned char *sources,
                    unsigned char *healed_sinks, uint64_t *versions,
@@ -583,7 +583,7 @@ out:
     return op_ret;
 }
 
-int
+static int
 ec_heal_metadata_find_direction(ec_t *ec, default_args_cbk_t *replies,
                                 uint64_t *versions, uint64_t *dirty,
                                 unsigned char *sources,
@@ -672,7 +672,7 @@ out:
     return ret;
 }
 
-int
+static int
 __ec_heal_metadata_prepare(call_frame_t *frame, ec_t *ec, inode_t *inode,
                            unsigned char *locked_on,
                            default_args_cbk_t *replies, uint64_t *versions,
@@ -730,7 +730,7 @@ out:
 }
 
 /* Metadata heal */
-int
+static int
 __ec_removexattr_sinks(call_frame_t *frame, ec_t *ec, inode_t *inode,
                        int source, unsigned char *sources,
                        unsigned char *healed_sinks, default_args_cbk_t *replies)
@@ -778,7 +778,7 @@ __ec_removexattr_sinks(call_frame_t *frame, ec_t *ec, inode_t *inode,
     return 0;
 }
 
-int
+static int
 __ec_heal_metadata(call_frame_t *frame, ec_t *ec, inode_t *inode,
                    unsigned char *locked_on, unsigned char *sources,
                    unsigned char *healed_sinks)
@@ -861,7 +861,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_heal_metadata(call_frame_t *frame, ec_t *ec, inode_t *inode,
                  unsigned char *sources, unsigned char *healed_sinks)
 {
@@ -899,7 +899,7 @@ unlock:
 }
 
 /*entry heal*/
-int
+static int
 __ec_heal_entry_prepare(call_frame_t *frame, ec_t *ec, inode_t *inode,
                         unsigned char *locked_on, uint64_t *versions,
                         uint64_t *dirty, unsigned char *sources,
@@ -950,7 +950,7 @@ out:
     cluster_replies_wipe(replies, ec->nodes);
     return ret;
 }
-int32_t
+static int32_t
 ec_set_new_entry_dirty(ec_t *ec, loc_t *loc, struct iatt *ia,
                        call_frame_t *frame, xlator_t *this, unsigned char *on)
 {
@@ -996,7 +996,7 @@ out:
 }
 
 /*Name heal*/
-int
+static int
 ec_delete_stale_name(dict_t *gfid_db, char *key, data_t *d, void *data)
 {
     struct ec_name_data *name_data = data;
@@ -1117,7 +1117,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_delete_stale_names(call_frame_t *frame, ec_t *ec, inode_t *parent,
                       char *name, default_args_cbk_t *replies, dict_t *gfid_db,
                       unsigned char *enoent, unsigned char *gfidless,
@@ -1135,7 +1135,7 @@ ec_delete_stale_names(call_frame_t *frame, ec_t *ec, inode_t *parent,
     return dict_foreach(gfid_db, ec_delete_stale_name, &name_data);
 }
 
-int
+static int
 _assign_same(dict_t *dict, char *key, data_t *value, void *data)
 {
     struct ec_name_data *name_data = data;
@@ -1144,7 +1144,7 @@ _assign_same(dict_t *dict, char *key, data_t *value, void *data)
     return 0;
 }
 
-int
+static int
 ec_create_name(call_frame_t *frame, ec_t *ec, inode_t *parent, char *name,
                default_args_cbk_t *lookup_replies, dict_t *gfid_db,
                unsigned char *enoent, unsigned char *participants)
@@ -1310,7 +1310,7 @@ out:
     return ret;
 }
 
-int
+static int
 __ec_heal_name(call_frame_t *frame, ec_t *ec, inode_t *parent, char *name,
                unsigned char *participants)
 {
@@ -1424,7 +1424,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_heal_name(call_frame_t *frame, ec_t *ec, inode_t *parent, char *name,
              unsigned char *participants)
 {
@@ -1469,7 +1469,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_name_heal_handler(xlator_t *subvol, gf_dirent_t *entry, loc_t *parent,
                      void *data)
 {
@@ -1504,7 +1504,7 @@ ec_name_heal_handler(xlator_t *subvol, gf_dirent_t *entry, loc_t *parent,
     return 0;
 }
 
-int
+static int
 ec_heal_names(call_frame_t *frame, ec_t *ec, inode_t *inode,
               unsigned char *participants, uint32_t *pending)
 {
@@ -1544,7 +1544,7 @@ ec_heal_names(call_frame_t *frame, ec_t *ec, inode_t *inode,
     return ret;
 }
 
-int
+static int
 __ec_heal_entry(call_frame_t *frame, ec_t *ec, inode_t *inode,
                 unsigned char *heal_on, unsigned char *sources,
                 unsigned char *healed_sinks, uint32_t *pending)
@@ -1613,7 +1613,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_heal_entry(call_frame_t *frame, ec_t *ec, inode_t *inode,
               unsigned char *sources, unsigned char *healed_sinks,
               uint32_t *pending)
@@ -1657,7 +1657,7 @@ unlock:
 }
 
 /*Find direction for data heal and heal info*/
-int
+static int
 ec_heal_data_find_direction(ec_t *ec, default_args_cbk_t *replies,
                             uint64_t *data_versions, uint64_t *dirty,
                             uint64_t *size, unsigned char *sources,
@@ -1776,7 +1776,7 @@ out:
     return ret;
 }
 
-int
+static int
 __ec_heal_data_prepare(call_frame_t *frame, ec_t *ec, fd_t *fd,
                        unsigned char *locked_on, uint64_t *versions,
                        uint64_t *dirty, uint64_t *size, unsigned char *sources,
@@ -1870,7 +1870,7 @@ out:
     return ret;
 }
 
-int
+static int
 __ec_heal_mark_sinks(call_frame_t *frame, ec_t *ec, fd_t *fd,
                      uint64_t *versions, unsigned char *healed_sinks)
 {
@@ -1936,7 +1936,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 ec_manager_heal_block(ec_fop_data_t *fop, int32_t state)
 {
     ec_heal_t *heal = fop->data;
@@ -1988,7 +1988,7 @@ ec_manager_heal_block(ec_fop_data_t *fop, int32_t state)
 }
 
 /*Takes lock */
-void
+static void
 ec_heal_block(call_frame_t *frame, xlator_t *this, uintptr_t target,
               uint32_t fop_flags, fop_heal_cbk_t func, ec_heal_t *heal)
 {
@@ -2016,7 +2016,7 @@ out:
     }
 }
 
-int32_t
+static int32_t
 ec_heal_block_done(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, uintptr_t mask,
                    uintptr_t good, uintptr_t bad, uint32_t pending,
@@ -2033,7 +2033,7 @@ ec_heal_block_done(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 ec_sync_heal_block(call_frame_t *frame, xlator_t *this, ec_heal_t *heal)
 {
     ec_heal_block(frame, this, heal->bad | heal->good, EC_MINIMUM_ONE,
@@ -2047,7 +2047,7 @@ ec_sync_heal_block(call_frame_t *frame, xlator_t *this, ec_heal_t *heal)
     return 0;
 }
 
-int
+static int
 ec_rebuild_data(call_frame_t *frame, ec_t *ec, fd_t *fd, uint64_t size,
                 unsigned char *sources, unsigned char *healed_sinks)
 {
@@ -2109,7 +2109,7 @@ ec_rebuild_data(call_frame_t *frame, ec_t *ec, fd_t *fd, uint64_t size,
     return ret;
 }
 
-int
+static int
 __ec_heal_trim_sinks(call_frame_t *frame, ec_t *ec, fd_t *fd,
                      unsigned char *healed_sinks, unsigned char *trim,
                      uint64_t size)
@@ -2149,7 +2149,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_data_undo_pending(call_frame_t *frame, ec_t *ec, fd_t *fd, dict_t *xattr,
                      uint64_t *versions, uint64_t *dirty, uint64_t *size,
                      int source, gf_boolean_t erase_dirty, int idx)
@@ -2193,7 +2193,7 @@ out:
     return ret;
 }
 
-int
+static int
 __ec_fd_data_adjust_versions(call_frame_t *frame, ec_t *ec, fd_t *fd,
                              unsigned char *sources,
                              unsigned char *healed_sinks, uint64_t *versions,
@@ -2256,7 +2256,7 @@ out:
     return op_ret;
 }
 
-int
+static int
 ec_restore_time_and_adjust_versions(call_frame_t *frame, ec_t *ec, fd_t *fd,
                                     unsigned char *sources,
                                     unsigned char *healed_sinks,
@@ -2337,7 +2337,7 @@ unlock:
     return ret;
 }
 
-int
+static int
 __ec_heal_data(call_frame_t *frame, ec_t *ec, fd_t *fd, unsigned char *heal_on,
                unsigned char *sources, unsigned char *healed_sinks)
 {
@@ -2417,7 +2417,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_heal_data(call_frame_t *frame, ec_t *ec, gf_boolean_t block, inode_t *inode,
              unsigned char *sources, unsigned char *healed_sinks)
 {
@@ -2488,7 +2488,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_heal_purge_stale_index(call_frame_t *frame, ec_t *ec, inode_t *inode)
 {
     int i = 0;
@@ -2540,7 +2540,7 @@ out:
     return ret;
 }
 
-void
+static void
 ec_heal_do(xlator_t *this, void *data, loc_t *loc, int32_t partial)
 {
     call_frame_t *frame = NULL;
@@ -2676,7 +2676,7 @@ out:
     return;
 }
 
-int
+static int
 ec_synctask_heal_wrap(void *opaque)
 {
     ec_fop_data_t *fop = opaque;
@@ -2684,7 +2684,7 @@ ec_synctask_heal_wrap(void *opaque)
     return 0;
 }
 
-int
+static int
 ec_heal_done(int ret, call_frame_t *heal, void *opaque)
 {
     if (opaque)
@@ -2694,7 +2694,7 @@ ec_heal_done(int ret, call_frame_t *heal, void *opaque)
     return 0;
 }
 
-ec_fop_data_t *
+static ec_fop_data_t *
 __ec_dequeue_heals(ec_t *ec)
 {
     ec_fop_data_t *fop = NULL;
@@ -2717,7 +2717,7 @@ none:
     return NULL;
 }
 
-void
+static void
 ec_heal_fail(ec_t *ec, ec_fop_data_t *fop)
 {
     if (fop->cbks.heal) {
@@ -2727,7 +2727,7 @@ ec_heal_fail(ec_t *ec, ec_fop_data_t *fop)
     ec_fop_data_release(fop);
 }
 
-void
+static void
 ec_launch_heal(ec_t *ec, ec_fop_data_t *fop)
 {
     int ret = 0;
@@ -3261,7 +3261,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 ec_heal_locked_inspect(call_frame_t *frame, ec_t *ec, inode_t *inode,
                        ec_heal_need_t *need_heal)
 {

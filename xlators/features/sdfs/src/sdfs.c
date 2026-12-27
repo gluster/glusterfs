@@ -207,7 +207,7 @@ err:
     return ret;
 }
 
-int
+static int
 sdfs_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -234,7 +234,7 @@ sdfs_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *stbuf, struct iatt *preparent,
@@ -254,7 +254,7 @@ sdfs_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_mkdir_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                   mode_t umask, dict_t *xdata)
 {
@@ -288,7 +288,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
            mode_t umask, dict_t *xdata)
 {
@@ -327,7 +327,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                struct iatt *postparent, dict_t *xdata)
@@ -346,7 +346,7 @@ sdfs_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_rmdir_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                   dict_t *xdata)
 {
@@ -378,7 +378,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
            dict_t *xdata)
 {
@@ -415,7 +415,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                 struct iatt *stbuf, struct iatt *preparent,
@@ -435,7 +435,7 @@ sdfs_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_create_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    int32_t flags, mode_t mode, mode_t umask, fd_t *fd,
                    dict_t *xdata)
@@ -469,7 +469,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
             mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -508,7 +508,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                 struct iatt *postparent, dict_t *xdata)
@@ -527,7 +527,7 @@ sdfs_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_unlink_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                    dict_t *xdata)
 {
@@ -559,7 +559,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
             dict_t *xdata)
 {
@@ -596,7 +596,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *stbuf, struct iatt *preparent,
@@ -616,7 +616,7 @@ sdfs_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_symlink_helper(call_frame_t *frame, xlator_t *this, const char *linkname,
                     loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -648,7 +648,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
              loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -687,7 +687,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_common_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -730,7 +730,7 @@ sdfs_common_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *stbuf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -759,7 +759,7 @@ sdfs_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 sdfs_link_helper(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                  loc_t *newloc, dict_t *xdata)
 {
@@ -827,7 +827,7 @@ sdfs_init_entry_lock(sdfs_entry_lock_t *lock, loc_t *loc)
     return 0;
 }
 
-int
+static int
 sdfs_entry_lock_cmp(const void *l1, const void *l2)
 {
     const sdfs_entry_lock_t *r1 = l1;
@@ -854,7 +854,7 @@ sdfs_entry_lock_cmp(const void *l1, const void *l2)
         return 1;
 }
 
-int
+static int
 sdfs_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -918,7 +918,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *stbuf, struct iatt *preparent,
@@ -938,7 +938,7 @@ sdfs_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_mknod_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                   dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -970,7 +970,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
            dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -1009,7 +1009,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                 struct iatt *preoldparent, struct iatt *postoldparent,
@@ -1043,7 +1043,7 @@ sdfs_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_rename_helper(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                    loc_t *newloc, dict_t *xdata)
 {
@@ -1095,7 +1095,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
             dict_t *xdata)
 {
@@ -1170,7 +1170,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *stbuf, dict_t *xdata, struct iatt *postparent)
@@ -1197,7 +1197,7 @@ sdfs_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 sdfs_lookup_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    dict_t *xdata)
 {
@@ -1229,7 +1229,7 @@ err:
     return 0;
 }
 
-int
+static int
 sdfs_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     sdfs_local_t *local = NULL;
@@ -1278,7 +1278,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 sdfs_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                   dict_t *xdata)
@@ -1296,7 +1296,7 @@ sdfs_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 sdfs_readdirp_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                      off_t off, dict_t *xdata)
 {
@@ -1329,7 +1329,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 sdfs_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t off, dict_t *xdata)
 {
@@ -1368,7 +1368,7 @@ err:
     return 0;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int ret = -1;
@@ -1396,7 +1396,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int ret = -1;
@@ -1408,7 +1408,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     mem_pool_destroy(this->local_pool);

@@ -13,7 +13,7 @@
 #include <glusterfs/syncop.h>
 #include "worm-helper.h"
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -486,7 +486,7 @@ set_reten_mode(read_only_priv_t *priv, char *reten_mode)
         priv->reten_mode = 1;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int ret = -1;
@@ -533,7 +533,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     read_only_priv_t *priv = NULL;
@@ -560,7 +560,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     read_only_priv_t *priv = NULL;
@@ -599,7 +599,7 @@ struct xlator_fops fops = {
     .lk = ro_lk,
 };
 
-int32_t
+static int32_t
 worm_release(xlator_t *this, fd_t *fd)
 {
     dict_t *dict = NULL;

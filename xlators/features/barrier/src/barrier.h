@@ -70,17 +70,11 @@ typedef struct {
     char _pad[3]; /* manual padding */
 } barrier_priv_t;
 
-int
-__barrier_enable(xlator_t *this, barrier_priv_t *priv);
 void
 __barrier_enqueue(xlator_t *this, call_stub_t *stub);
 void
 __barrier_disable(xlator_t *this, struct list_head *queue);
 void
-barrier_timeout(void *data);
-void
 barrier_dequeue_all(xlator_t *this, struct list_head *queue);
-call_stub_t *
-__barrier_dequeue(xlator_t *this, struct list_head *queue);
 
 #endif

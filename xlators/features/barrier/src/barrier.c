@@ -14,7 +14,7 @@
 
 #include <glusterfs/statedump.h>
 
-void
+static void
 barrier_local_set_gfid(call_frame_t *frame, uuid_t gfid, xlator_t *this)
 {
     if (gfid) {
@@ -30,7 +30,7 @@ barrier_local_set_gfid(call_frame_t *frame, uuid_t gfid, xlator_t *this)
     }
 }
 
-void
+static void
 barrier_local_free_gfid(call_frame_t *frame)
 {
     if (frame->local) {
@@ -39,7 +39,7 @@ barrier_local_free_gfid(call_frame_t *frame)
     }
 }
 
-int32_t
+static int32_t
 barrier_truncate_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                             int32_t op_ret, int32_t op_errno,
                             struct iatt *prebuf, struct iatt *postbuf,
@@ -51,7 +51,7 @@ barrier_truncate_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_ftruncate_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                              int32_t op_ret, int32_t op_errno,
                              struct iatt *prebuf, struct iatt *postbuf,
@@ -63,7 +63,7 @@ barrier_ftruncate_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_unlink_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno,
                           struct iatt *preparent, struct iatt *postparent,
@@ -75,7 +75,7 @@ barrier_unlink_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_rmdir_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno,
                          struct iatt *preparent, struct iatt *postparent,
@@ -87,7 +87,7 @@ barrier_rmdir_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_rename_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *buf,
                           struct iatt *preoldparent, struct iatt *postoldparent,
@@ -100,7 +100,7 @@ barrier_rename_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_writev_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                           int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                           struct iatt *postbuf, dict_t *xdata)
@@ -111,7 +111,7 @@ barrier_writev_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_fsync_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                          struct iatt *postbuf, dict_t *xdata)
@@ -121,7 +121,7 @@ barrier_fsync_cbk_resume(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_removexattr_cbk_resume(call_frame_t *frame, void *cookie,
                                xlator_t *this, int32_t op_ret, int32_t op_errno,
                                dict_t *xdata)
@@ -131,7 +131,7 @@ barrier_removexattr_cbk_resume(call_frame_t *frame, void *cookie,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_fremovexattr_cbk_resume(call_frame_t *frame, void *cookie,
                                 xlator_t *this, int32_t op_ret,
                                 int32_t op_errno, dict_t *xdata)
@@ -141,7 +141,7 @@ barrier_fremovexattr_cbk_resume(call_frame_t *frame, void *cookie,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -152,7 +152,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -161,7 +161,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -170,7 +170,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -181,7 +181,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                       struct iatt *postbuf, dict_t *xdata)
@@ -192,7 +192,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *buf,
                    struct iatt *preoldparent, struct iatt *postoldparent,
@@ -206,7 +206,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                   struct iatt *postparent, dict_t *xdata)
@@ -217,7 +217,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                    struct iatt *postparent, dict_t *xdata)
@@ -228,7 +228,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -239,7 +239,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iovec *vector, int32_t count, off_t off, uint32_t flags,
                struct iobref *iobref, dict_t *xdata)
@@ -259,7 +259,7 @@ barrier_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                      const char *name, dict_t *xdata)
 {
@@ -269,7 +269,7 @@ barrier_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     const char *name, dict_t *xdata)
 {
@@ -279,7 +279,7 @@ barrier_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                  dict_t *xdata)
 {
@@ -289,7 +289,7 @@ barrier_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                loc_t *newloc, dict_t *xdata)
 {
@@ -299,7 +299,7 @@ barrier_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
     return 0;
 }
 
-int
+static int
 barrier_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
               dict_t *xdata)
 {
@@ -309,7 +309,7 @@ barrier_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
                dict_t *xdata)
 {
@@ -319,7 +319,7 @@ barrier_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                   dict_t *xdata)
 {
@@ -329,7 +329,7 @@ barrier_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 barrier_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
               dict_t *xdata)
 {
@@ -339,7 +339,7 @@ barrier_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-call_stub_t *
+static call_stub_t *
 __barrier_dequeue(xlator_t *this, struct list_head *queue)
 {
     call_stub_t *stub = NULL;
@@ -375,7 +375,7 @@ barrier_dequeue_all(xlator_t *this, struct list_head *queue)
     return;
 }
 
-void
+static void
 barrier_timeout(void *data)
 {
     xlator_t *this = NULL;
@@ -438,7 +438,7 @@ __barrier_disable(xlator_t *this, struct list_head *queue)
     priv->barrier_enabled = _gf_false;
 }
 
-int
+static int
 __barrier_enable(xlator_t *this, barrier_priv_t *priv)
 {
     int ret = -1;
@@ -458,7 +458,7 @@ out:
     return ret;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     barrier_priv_t *priv = this->private;
@@ -522,7 +522,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     barrier_priv_t *priv = NULL;
@@ -568,7 +568,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -582,7 +582,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int ret = -1;
@@ -625,7 +625,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     barrier_priv_t *priv = NULL;
@@ -708,7 +708,7 @@ out:
     return;
 }
 
-int
+static int
 barrier_dump_priv(xlator_t *this)
 {
     int ret = -1;

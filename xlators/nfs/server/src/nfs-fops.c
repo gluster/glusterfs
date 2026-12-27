@@ -181,7 +181,7 @@ nfs_frame_getctr()
     return val;
 }
 
-call_frame_t *
+static call_frame_t *
 nfs_create_frame(xlator_t *xl, nfs_user_t *nfu)
 {
     call_frame_t *frame = NULL;
@@ -316,7 +316,7 @@ err:
         }                                                                      \
     } while (0)
 
-dict_t *
+static dict_t *
 nfs_gfid_dict(inode_t *inode)
 {
     uuid_t newgfid = {
@@ -393,7 +393,7 @@ nfs_gfid_dict(inode_t *inode)
  *
  */
 
-int32_t
+static int32_t
 nfs_fop_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *buf, dict_t *xattr, struct iatt *postparent)
@@ -445,7 +445,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -490,7 +490,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *buf,
                  dict_t *xdata)
@@ -535,7 +535,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *buf,
                   dict_t *xdata)
@@ -581,7 +581,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -623,7 +623,7 @@ err:
     return ret;
 }
 
-int
+static int
 nfs_fop_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -664,7 +664,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                      dict_t *xdata)
@@ -710,7 +710,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                    dict_t *xdata)
@@ -753,7 +753,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                    struct iatt *buf, struct iatt *preparent,
@@ -807,7 +807,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *pre,
                     struct iatt *post, dict_t *xdata)
@@ -852,7 +852,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -903,7 +903,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *buf, struct iatt *preparent,
@@ -954,7 +954,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, const char *path,
                      struct iatt *buf, dict_t *xdata)
@@ -998,7 +998,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -1049,7 +1049,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                   struct iatt *postparent, dict_t *xdata)
@@ -1094,7 +1094,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                    struct iatt *postparent, dict_t *xdata)
@@ -1139,7 +1139,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *buf, struct iatt *preparent,
@@ -1190,7 +1190,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *buf,
                    struct iatt *preoldparent, struct iatt *postoldparent,
@@ -1245,7 +1245,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -1287,7 +1287,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -1356,7 +1356,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -1400,7 +1400,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iovec *vector,
                   int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -1446,7 +1446,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct gf_flock *flock,
                dict_t *xdata)
@@ -1498,7 +1498,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *dict,
                      dict_t *xdata)
@@ -1541,7 +1541,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1584,7 +1584,7 @@ err:
     return ret;
 }
 
-int32_t
+static int32_t
 nfs_fop_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)

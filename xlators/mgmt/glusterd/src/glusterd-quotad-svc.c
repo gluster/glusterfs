@@ -16,6 +16,12 @@
 #include "glusterd-messages.h"
 #include "glusterd-svc-helper.h"
 
+static int
+glusterd_quotadsvc_manager(glusterd_svc_t *svc, void *data, int flags);
+
+static int
+glusterd_quotadsvc_start(glusterd_svc_t *svc, int flags);
+
 char *quotad_svc_name = "quotad";
 
 void
@@ -26,7 +32,7 @@ glusterd_quotadsvc_build(glusterd_svc_t *svc)
     svc->stop = glusterd_svc_stop;
 }
 
-int
+static int
 glusterd_quotadsvc_init(glusterd_svc_t *svc)
 {
     int ret = -1;
@@ -52,7 +58,7 @@ glusterd_quotadsvc_create_volfile(void)
     return glusterd_create_global_volfile(build_quotad_graph, filepath, NULL);
 }
 
-int
+static int
 glusterd_quotadsvc_manager(glusterd_svc_t *svc, void *data, int flags)
 {
     int ret = 0;
@@ -116,7 +122,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_quotadsvc_start(glusterd_svc_t *svc, int flags)
 {
     int i = 0;

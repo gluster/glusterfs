@@ -839,14 +839,6 @@ dht_filter_loc_subvol_key(xlator_t *this, loc_t *loc, loc_t *new_loc,
                           xlator_t **subvol);
 
 int
-dht_rename_cleanup(call_frame_t *frame);
-int
-dht_rename_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                    int32_t op_ret, int32_t op_errno, inode_t *inode,
-                    struct iatt *stbuf, struct iatt *preparent,
-                    struct iatt *postparent, dict_t *xdata);
-
-int
 dht_update_commit_hash_for_layout(call_frame_t *frame);
 int
 dht_fix_directory_layout(call_frame_t *frame, dht_selfheal_dir_cbk_t dir_cbk,
@@ -1105,9 +1097,6 @@ gf_defrag_stop(dht_conf_t *conf, gf_defrag_status_t status, dict_t *output);
 void *
 gf_defrag_start(void *this);
 
-int32_t
-gf_defrag_handle_hardlink(xlator_t *this, loc_t *loc, int *fop_errno);
-
 int
 dht_inode_ctx_layout_get(inode_t *inode, xlator_t *this,
                          dht_layout_t **layout_int);
@@ -1123,8 +1112,6 @@ dht_inode_ctx_time_set(inode_t *inode, xlator_t *this, struct iatt *stat);
 int
 dht_inode_ctx_get(inode_t *inode, xlator_t *this, dht_inode_ctx_t **ctx);
 int
-dht_inode_ctx_set(inode_t *inode, xlator_t *this, dht_inode_ctx_t *ctx);
-int
 dht_dir_attr_heal(void *data);
 int
 dht_dir_attr_heal_done(int ret, call_frame_t *sync_frame, void *data);
@@ -1132,9 +1119,6 @@ xlator_t *
 dht_subvol_with_free_space_inodes(xlator_t *this, xlator_t *subvol,
                                   xlator_t *ignore, dht_layout_t *layout,
                                   uint64_t filesize);
-xlator_t *
-dht_subvol_maxspace_nonzeroinode(xlator_t *this, xlator_t *subvol,
-                                 dht_layout_t *layout);
 int
 dht_dir_has_layout(dict_t *xattr, char *name);
 int
@@ -1325,17 +1309,6 @@ dht_pt_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
 
 int32_t
 dht_check_remote_fd_failed_error(dht_local_t *local, int op_ret, int op_errno);
-
-int
-dht_common_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                       int32_t op_ret, int32_t op_errno, dict_t *dict,
-                       dict_t *xdata);
-
-int32_t
-dht_create_lock(call_frame_t *frame, xlator_t *subvol);
-
-int
-dht_set_parent_layout_in_dict(loc_t *loc, xlator_t *this, dht_local_t *local);
 
 int
 dht_dir_layout_error_check(xlator_t *this, inode_t *inode);

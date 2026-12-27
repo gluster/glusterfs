@@ -199,7 +199,7 @@ out:
     return revoke_lock;
 }
 
-void
+static void
 entrylk_contention_notify_check(xlator_t *this, pl_entry_lock_t *lock,
                                 struct timespec *now, struct list_head *contend)
 {
@@ -374,7 +374,7 @@ names_equal(const char *n1, const char *n2)
     return (n1 == NULL && n2 == NULL) || (n1 && n2 && !strcmp(n1, n2));
 }
 
-void
+static void
 pl_print_entrylk(char *str, int size, entrylk_cmd cmd, entrylk_type type,
                  const char *basename, const char *domain)
 {
@@ -416,7 +416,7 @@ pl_print_entrylk(char *str, int size, entrylk_cmd cmd, entrylk_type type,
              type_str, basename, domain);
 }
 
-void
+static void
 entrylk_trace_in(xlator_t *this, call_frame_t *frame, const char *domain,
                  fd_t *fd, loc_t *loc, const char *basename, entrylk_cmd cmd,
                  entrylk_type type)
@@ -565,7 +565,7 @@ out:
  * basename = NULL
  */
 
-int
+static int
 __lock_entrylk(xlator_t *this, pl_inode_t *pinode, pl_entry_lock_t *lock,
                int nonblock, pl_dom_list_t *dom, struct timespec *now,
                struct list_head *contend)
@@ -618,7 +618,7 @@ out:
  *            if null, unlock the entire directory
  */
 
-pl_entry_lock_t *
+static pl_entry_lock_t *
 __unlock_entrylk(pl_dom_list_t *dom, pl_entry_lock_t *lock)
 {
     pl_entry_lock_t *ret_lock = NULL;
@@ -665,7 +665,7 @@ out:
     return entrylk;
 }
 
-void
+static void
 __grant_blocked_entry_locks(xlator_t *this, pl_inode_t *pl_inode,
                             pl_dom_list_t *dom, struct list_head *granted,
                             struct timespec *now, struct list_head *contend)
@@ -731,7 +731,7 @@ grant_blocked_entry_locks(xlator_t *this, pl_inode_t *pl_inode,
 }
 
 /* Common entrylk code called by pl_entrylk and pl_fentrylk */
-int
+static int
 pl_common_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                   inode_t *inode, const char *basename, entrylk_cmd cmd,
                   entrylk_type type, loc_t *loc, fd_t *fd, dict_t *xdata)

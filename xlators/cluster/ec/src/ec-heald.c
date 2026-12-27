@@ -23,7 +23,7 @@
 #define NTH_FULL_HEALER(this, n)                                               \
     (&((((ec_t *)this->private))->shd.full_healers[n]))
 
-gf_boolean_t
+static gf_boolean_t
 ec_shd_is_subvol_local(xlator_t *this, int subvol)
 {
     ec_t *ec = NULL;
@@ -38,7 +38,7 @@ ec_shd_is_subvol_local(xlator_t *this, int subvol)
     return is_local;
 }
 
-char *
+static char *
 ec_subvol_name(xlator_t *this, int subvol)
 {
     ec_t *ec = NULL;
@@ -50,7 +50,7 @@ ec_subvol_name(xlator_t *this, int subvol)
     return ec->xl_list[subvol]->name;
 }
 
-int
+static int
 __ec_shd_healer_wait(struct subvol_healer *healer)
 {
     ec_t *ec = NULL;
@@ -84,7 +84,7 @@ disabled_loop:
     return ret;
 }
 
-int
+static int
 ec_shd_healer_wait(struct subvol_healer *healer)
 {
     int ret = 0;
@@ -98,7 +98,7 @@ ec_shd_healer_wait(struct subvol_healer *healer)
     return ret;
 }
 
-int
+static int
 ec_shd_index_inode(xlator_t *this, xlator_t *subvol, inode_t **inode)
 {
     loc_t rootloc = {
@@ -139,7 +139,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_shd_index_purge(xlator_t *subvol, inode_t *inode, char *name)
 {
     loc_t loc = {
@@ -186,7 +186,7 @@ ec_is_heal_completed(char *status)
     return _gf_false;
 }
 
-int
+static int
 ec_shd_selfheal(struct subvol_healer *healer, int child, loc_t *loc,
                 gf_boolean_t full)
 {
@@ -233,7 +233,7 @@ ec_shd_selfheal(struct subvol_healer *healer, int child, loc_t *loc,
     return ret;
 }
 
-int
+static int
 ec_shd_index_heal(xlator_t *subvol, gf_dirent_t *entry, loc_t *parent,
                   void *data)
 {
@@ -278,7 +278,7 @@ out:
     return 0;
 }
 
-int
+static int
 ec_shd_index_sweep(struct subvol_healer *healer)
 {
     loc_t loc = {0};
@@ -317,7 +317,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_shd_full_heal(xlator_t *subvol, gf_dirent_t *entry, loc_t *parent,
                  void *data)
 {
@@ -370,7 +370,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_shd_full_sweep(struct subvol_healer *healer, inode_t *inode)
 {
     ec_t *ec = NULL;
@@ -386,7 +386,7 @@ ec_shd_full_sweep(struct subvol_healer *healer, inode_t *inode)
     return ret;
 }
 
-void *
+static void *
 ec_shd_index_healer(void *data)
 {
     struct subvol_healer *healer = NULL;
@@ -414,7 +414,7 @@ ec_shd_index_healer(void *data)
     return NULL;
 }
 
-void *
+static void *
 ec_shd_full_healer(void *data)
 {
     struct subvol_healer *healer = NULL;
@@ -453,7 +453,7 @@ ec_shd_full_healer(void *data)
     return NULL;
 }
 
-int
+static int
 ec_shd_healer_init(xlator_t *this, struct subvol_healer *healer)
 {
     int ret = 0;
@@ -473,7 +473,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_shd_healer_spawn(xlator_t *this, struct subvol_healer *healer,
                     void *(threadfn)(void *))
 {
@@ -499,7 +499,7 @@ unlock:
     return ret;
 }
 
-int
+static int
 ec_shd_full_healer_spawn(xlator_t *this, int subvol)
 {
     if (xlator_is_cleanup_starting(this))
@@ -509,7 +509,7 @@ ec_shd_full_healer_spawn(xlator_t *this, int subvol)
                                ec_shd_full_healer);
 }
 
-int
+static int
 ec_shd_index_healer_spawn(xlator_t *this, int subvol)
 {
     if (xlator_is_cleanup_starting(this))
@@ -571,7 +571,7 @@ out:
     return ret;
 }
 
-int
+static int
 ec_heal_op(xlator_t *this, dict_t *output, gf_xl_afr_op_t op, int xl_id)
 {
     char key[64] = {0};
@@ -642,7 +642,7 @@ out:
     return ret;
 }
 
-void
+static void
 ec_destroy_healer_object(xlator_t *this, struct subvol_healer *healer)
 {
     if (!healer)

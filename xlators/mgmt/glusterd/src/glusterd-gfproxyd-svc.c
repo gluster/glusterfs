@@ -19,6 +19,18 @@
 #include "glusterd-gfproxyd-svc-helper.h"
 #include <glusterfs/syscall.h>
 
+static int
+glusterd_gfproxydsvc_stop(glusterd_svc_t *svc, int sig);
+
+static int
+glusterd_gfproxydsvc_manager(glusterd_svc_t *svc, void *data, int flags);
+
+static int
+glusterd_gfproxydsvc_start(glusterd_svc_t *svc, int flags);
+
+static int
+glusterd_gfproxydsvc_reconfigure(glusterd_volinfo_t *volinfo);
+
 void
 glusterd_gfproxydsvc_build(glusterd_svc_t *svc)
 {
@@ -28,7 +40,7 @@ glusterd_gfproxydsvc_build(glusterd_svc_t *svc)
     svc->reconfigure = glusterd_gfproxydsvc_reconfigure;
 }
 
-int
+static int
 glusterd_gfproxydsvc_stop(glusterd_svc_t *svc, int sig)
 {
     glusterd_volinfo_t *volinfo = NULL;
@@ -45,7 +57,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_gfproxydsvc_init(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;
@@ -144,7 +156,7 @@ glusterd_gfproxydsvc_create_volfile(glusterd_volinfo_t *volinfo)
     return ret;
 }
 
-int
+static int
 glusterd_gfproxydsvc_manager(glusterd_svc_t *svc, void *data, int flags)
 {
     int ret = -1;
@@ -249,7 +261,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_gfproxydsvc_start(glusterd_svc_t *svc, int flags)
 {
     int ret = -1;
@@ -386,7 +398,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_gfproxydsvc_reconfigure(glusterd_volinfo_t *volinfo)
 {
     int ret = -1;

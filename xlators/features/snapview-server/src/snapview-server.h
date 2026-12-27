@@ -115,16 +115,7 @@
     } while (0)
 
 int
-svs_mgmt_submit_request(void *req, call_frame_t *frame, glusterfs_ctx_t *ctx,
-                        rpc_clnt_prog_t *prog, int procnum, fop_cbk_fn_t cbkfn,
-                        xdrproc_t xdrproc);
-
-int
 svs_get_snapshot_list(xlator_t *this);
-
-int
-mgmt_get_snapinfo_cbk(struct rpc_req *req, struct iovec *iov, int count,
-                      void *myframe);
 
 typedef enum {
     SNAP_VIEW_ENTRY_POINT_INODE = 0,
@@ -173,12 +164,6 @@ struct svs_private {
 };
 typedef struct svs_private svs_private_t;
 
-int
-__svs_inode_ctx_set(xlator_t *this, inode_t *inode, svs_inode_t *svs_inode);
-
-svs_inode_t *
-__svs_inode_ctx_get(xlator_t *this, inode_t *inode);
-
 svs_inode_t *
 svs_inode_ctx_get(xlator_t *this, inode_t *inode);
 
@@ -188,20 +173,11 @@ svs_inode_ctx_set(xlator_t *this, inode_t *inode, svs_inode_t *svs_inode);
 svs_inode_t *
 svs_inode_ctx_get_or_new(xlator_t *this, inode_t *inode);
 
-int
-__svs_fd_ctx_set(xlator_t *this, fd_t *fd, svs_fd_t *svs_fd);
-
-svs_fd_t *
-__svs_fd_ctx_get(xlator_t *this, fd_t *fd);
-
 svs_fd_t *
 svs_fd_ctx_get(xlator_t *this, fd_t *fd);
 
 int32_t
 svs_fd_ctx_set(xlator_t *this, fd_t *fd, svs_fd_t *svs_fd);
-
-svs_fd_t *
-__svs_fd_ctx_get_or_new(xlator_t *this, fd_t *fd);
 
 svs_fd_t *
 svs_fd_ctx_get_or_new(xlator_t *this, fd_t *fd);
@@ -216,22 +192,12 @@ svs_fill_ino_from_gfid(struct iatt *buf);
 void
 svs_iatt_fill(uuid_t gfid, struct iatt *buf);
 
-snap_dirent_t *
-svs_get_latest_snap_entry(xlator_t *this);
-
 glfs_t *
 svs_get_latest_snapshot(xlator_t *this);
 
 glfs_t *
 svs_initialise_snapshot_volume(xlator_t *this, const char *name,
                                int32_t *op_errno);
-
-glfs_t *
-__svs_initialise_snapshot_volume(xlator_t *this, const char *name,
-                                 int32_t *op_errno);
-
-snap_dirent_t *
-__svs_get_snap_dirent(svs_private_t *private, const char *name);
 
 int
 svs_mgmt_init(xlator_t *this);

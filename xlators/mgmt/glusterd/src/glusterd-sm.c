@@ -92,7 +92,7 @@ glusterd_destroy_probe_ctx(glusterd_probe_ctx_t *ctx)
     GF_FREE(ctx);
 }
 
-void
+static void
 glusterd_destroy_friend_req_ctx(glusterd_friend_req_ctx_t *ctx)
 {
     if (!ctx)
@@ -106,7 +106,7 @@ glusterd_destroy_friend_req_ctx(glusterd_friend_req_ctx_t *ctx)
     GF_FREE(ctx);
 }
 
-void
+static void
 glusterd_destroy_friend_update_ctx(glusterd_friend_update_ctx_t *ctx)
 {
     if (!ctx)
@@ -1385,7 +1385,7 @@ glusterd_friend_sm_inject_event(glusterd_friend_sm_event_t *event)
     return 0;
 }
 
-void
+static void
 glusterd_destroy_friend_event_context(glusterd_friend_sm_event_t *event)
 {
     if (!event)
@@ -1407,7 +1407,7 @@ glusterd_destroy_friend_event_context(glusterd_friend_sm_event_t *event)
     }
 }
 
-gf_boolean_t
+static gf_boolean_t
 gd_does_peer_affect_quorum(glusterd_friend_sm_state_t old_state,
                            glusterd_friend_sm_event_type_t event_type,
                            glusterd_peerinfo_t *peerinfo)

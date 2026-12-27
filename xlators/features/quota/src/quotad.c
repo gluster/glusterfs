@@ -10,7 +10,7 @@
 #include "quota.h"
 #include "quotad-aggregator.h"
 
-int
+static int
 qd_notify(xlator_t *this, int32_t event, void *data, ...)
 {
     switch (event) {
@@ -22,7 +22,7 @@ qd_notify(xlator_t *this, int32_t event, void *data, ...)
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -42,7 +42,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 qd_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *buf, dict_t *xdata,
               struct iatt *postparent)
@@ -74,7 +74,7 @@ out:
     return 0;
 }
 
-xlator_t *
+static xlator_t *
 qd_find_subvol(xlator_t *this, char *volume_uuid)
 {
     xlator_list_t *child = NULL;
@@ -157,14 +157,14 @@ out:
     return 0;
 }
 
-int
+static int
 qd_reconfigure(xlator_t *this, dict_t *options)
 {
     /* As of now quotad is restarted upon alteration of volfile */
     return 0;
 }
 
-void
+static void
 qd_fini(xlator_t *this)
 {
     quota_priv_t *priv = NULL;
@@ -185,7 +185,7 @@ out:
     return;
 }
 
-int32_t
+static int32_t
 qd_init(xlator_t *this)
 {
     int32_t ret = -1;

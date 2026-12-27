@@ -17,6 +17,10 @@
 
 #include <ctype.h>
 
+static int
+glusterd_handle_ganesha_op(dict_t *dict, char **op_errstr, char *key,
+                           char *value);
+
 #define GANESHA_HA_CONF CONFDIR "/ganesha-ha.conf"
 
 static int
@@ -380,7 +384,7 @@ out:
  * VIP_rhs_2="10.x.x.x." */
 
 /* Check if the localhost is listed as one of nfs-ganesha nodes */
-gf_boolean_t
+static gf_boolean_t
 check_host_list(void)
 {
     glusterd_conf_t *priv = NULL;
@@ -666,7 +670,7 @@ exit:
     return ret;
 }
 
-int
+static int
 setup_cluster(gf_boolean_t run_setup)
 {
     int ret = 0;
@@ -861,7 +865,7 @@ pre_setup(gf_boolean_t run_setup, char **op_errstr)
     return ret;
 }
 
-int
+static int
 glusterd_handle_ganesha_op(dict_t *dict, char **op_errstr, char *key,
                            char *value)
 {

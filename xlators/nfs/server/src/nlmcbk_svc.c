@@ -31,7 +31,7 @@
 void
 nlm4svc_sm_notify(struct nlm_sm_status *status);
 
-void *
+static void *
 nlmcbk_sm_notify_0_svc(struct nlm_sm_status *status, struct svc_req *req)
 {
     nlm4svc_sm_notify(status);

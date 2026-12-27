@@ -42,9 +42,6 @@ nfs_loc_wipe(loc_t *loc);
 extern int
 nfs_loc_copy(loc_t *dst, loc_t *src);
 
-extern int
-nfs_loc_fill(loc_t *loc, inode_t *inode, inode_t *parent, char *path);
-
 #define NFS_RESOLVE_EXIST 1
 #define NFS_RESOLVE_CREATE 2
 

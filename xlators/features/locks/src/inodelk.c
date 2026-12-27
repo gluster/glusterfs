@@ -938,7 +938,7 @@ out:
     return lock;
 }
 
-int32_t
+static int32_t
 _pl_convert_volume(const char *volume, char **res)
 {
     const char *mdata_vol = NULL;
@@ -955,7 +955,7 @@ _pl_convert_volume(const char *volume, char **res)
     return 0;
 }
 
-int32_t
+static int32_t
 _pl_convert_volume_for_special_range(struct gf_flock *flock, const char *volume,
                                      char **res)
 {
@@ -969,7 +969,7 @@ _pl_convert_volume_for_special_range(struct gf_flock *flock, const char *volume,
 }
 
 /* Common inodelk code called from pl_inodelk and pl_finodelk */
-int
+static int
 pl_common_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                   inode_t *inode, int32_t cmd, struct gf_flock *flock,
                   loc_t *loc, fd_t *fd, dict_t *xdata)

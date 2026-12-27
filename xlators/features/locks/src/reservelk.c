@@ -15,7 +15,7 @@
 #include "common.h"
 
 /* Return true if the two reservelks have exactly same lock boundaries */
-int
+static int
 reservelks_equal(posix_lock_t *l1, posix_lock_t *l2)
 {
     if ((l1->fl_start == l2->fl_start) && (l1->fl_end == l2->fl_end))
@@ -96,7 +96,7 @@ __reservelk_conflict(xlator_t *this, pl_inode_t *pl_inode, posix_lock_t *lock)
     return ret;
 }
 
-int
+static int
 _pl_verify_reservelk(xlator_t *this, pl_inode_t *pl_inode, posix_lock_t *lock,
                      const int can_block)
 {
@@ -228,7 +228,7 @@ __grant_blocked_reserve_locks(xlator_t *this, pl_inode_t *pl_inode,
 }
 
 /* Grant all reservelks blocked on lock(s) */
-void
+static void
 grant_blocked_reserve_locks(xlator_t *this, pl_inode_t *pl_inode)
 {
     struct list_head granted;
@@ -286,7 +286,7 @@ __grant_blocked_lock_calls(xlator_t *this, pl_inode_t *pl_inode,
     return bl_ret;
 }
 
-void
+static void
 grant_blocked_lock_calls(xlator_t *this, pl_inode_t *pl_inode)
 {
     struct list_head granted;

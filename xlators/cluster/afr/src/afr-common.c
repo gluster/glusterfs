@@ -94,7 +94,7 @@ afr_fill_success_replies(afr_local_t *local, afr_private_t *priv,
     }
 }
 
-int
+static int
 afr_fav_child_reset_sink_xattrs(void *opaque);
 
 static int
@@ -1951,7 +1951,7 @@ afr_inode_refresh_subvol_with_lookup(call_frame_t *frame, xlator_t *this, int i,
     return 0;
 }
 
-int
+static int
 afr_inode_refresh_subvol_with_fstat_cbk(call_frame_t *frame, void *cookie,
                                         xlator_t *this, int32_t op_ret,
                                         int32_t op_errno, struct iatt *buf,
@@ -3357,7 +3357,7 @@ afr_can_start_metadata_self_heal(call_frame_t *frame, xlator_t *this)
     return start;
 }
 
-int
+static int
 afr_lookup_metadata_heal_check(call_frame_t *frame, xlator_t *this)
 
 {
@@ -3390,7 +3390,7 @@ out:
     return ret;
 }
 
-int
+static int
 afr_lookup_selfheal_wrap(void *opaque)
 {
     int ret = 0;
@@ -3541,7 +3541,7 @@ metadata_heal:
     return ret;
 }
 
-int
+static int
 afr_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                int op_errno, inode_t *inode, struct iatt *buf, dict_t *xdata,
                struct iatt *postparent)
@@ -3738,7 +3738,7 @@ unwind:
     afr_discover_unwind(frame, this);
 }
 
-int
+static int
 afr_discover_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                  int op_errno, inode_t *inode, struct iatt *buf, dict_t *xdata,
                  struct iatt *postparent)
@@ -3782,7 +3782,7 @@ afr_discover_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
     return 0;
 }
 
-int
+static int
 afr_discover_do(call_frame_t *frame, xlator_t *this, int err)
 {
     int ret = 0;
@@ -3825,7 +3825,7 @@ out:
     return 0;
 }
 
-int
+static int
 afr_discover(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr_req)
 {
     int op_errno = ENOMEM;
@@ -3964,7 +3964,7 @@ out:
  *   lookup with EIO. Something has gone wrong beyond reasonable action.
  */
 
-int
+static int
 afr_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr_req)
 {
     afr_local_t *local = NULL;
@@ -4056,7 +4056,7 @@ afr_cleanup_fd_ctx(xlator_t *this, fd_t *fd)
         _afr_cleanup_fd_ctx(this, fd_ctx);
 }
 
-int
+static int
 afr_release(xlator_t *this, fd_t *fd)
 {
     afr_cleanup_fd_ctx(this, fd);
@@ -4139,7 +4139,7 @@ afr_fd_ctx_get(fd_t *fd, xlator_t *this)
 
 /* {{{ flush */
 
-int
+static int
 afr_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, dict_t *xdata)
 {
@@ -4253,7 +4253,7 @@ unlock:
     }
 }
 
-int
+static int
 afr_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     afr_local_t *local = NULL;
@@ -4283,7 +4283,7 @@ out:
     return 0;
 }
 
-int
+static int
 afr_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -4312,7 +4312,7 @@ afr_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 afr_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
              dict_t *xdata)
 {
@@ -4840,7 +4840,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 afr_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
             int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -4849,7 +4849,7 @@ afr_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 afr_finodelk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
              int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -4899,7 +4899,7 @@ out:
     return 0;
 }
 
-int
+static int
 afr_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
             const char *basename, entrylk_cmd cmd, entrylk_type type,
             dict_t *xdata)
@@ -4909,7 +4909,7 @@ afr_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
     return 0;
 }
 
-int
+static int
 afr_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
              const char *basename, entrylk_cmd cmd, entrylk_type type,
              dict_t *xdata)
@@ -4919,7 +4919,7 @@ afr_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
     return 0;
 }
 
-int
+static int
 afr_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                int op_errno, struct statvfs *statvfs, dict_t *xdata)
 {
@@ -4966,7 +4966,7 @@ unlock:
     return 0;
 }
 
-int
+static int
 afr_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     afr_local_t *local = NULL;
@@ -5011,7 +5011,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 afr_lk_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct gf_flock *lock,
                   dict_t *xdata)
@@ -5041,7 +5041,7 @@ afr_lk_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 afr_lk_unlock(call_frame_t *frame, xlator_t *this)
 {
     afr_local_t *local = NULL;
@@ -5080,7 +5080,7 @@ afr_lk_unlock(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int32_t
+static int32_t
 afr_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
            int32_t op_errno, struct gf_flock *lock, dict_t *xdata)
 {
@@ -5157,13 +5157,13 @@ afr_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 afr_lk_transaction_cbk(int ret, call_frame_t *frame, void *opaque)
 {
     return 0;
 }
 
-int
+static int
 afr_lk_txn_wind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct gf_flock *lock,
                     dict_t *xdata)
@@ -5184,7 +5184,7 @@ afr_lk_txn_wind_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 afr_lk_txn_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct gf_flock *lock,
                       dict_t *xdata)
@@ -5203,7 +5203,7 @@ afr_lk_txn_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     }
     return 0;
 }
-int
+static int
 afr_lk_transaction(void *opaque)
 {
     call_frame_t *frame = NULL;
@@ -5278,7 +5278,7 @@ err:
     return -1;
 }
 
-int
+static int
 afr_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
        struct gf_flock *flock, dict_t *xdata)
 {
@@ -5356,7 +5356,7 @@ afr_lease_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 afr_lease_unlock(call_frame_t *frame, xlator_t *this)
 {
     afr_local_t *local = NULL;
@@ -5394,7 +5394,7 @@ afr_lease_unlock(call_frame_t *frame, xlator_t *this)
     return 0;
 }
 
-int32_t
+static int32_t
 afr_lease_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct gf_lease *lease, dict_t *xdata)
 {
@@ -5445,7 +5445,7 @@ afr_lease_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 afr_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
           struct gf_lease *lease, dict_t *xdata)
 {
@@ -5483,7 +5483,7 @@ out:
     return 0;
 }
 
-int
+static int
 afr_ipc_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, dict_t *xdata)
 {
@@ -5551,7 +5551,7 @@ out:
     return 0;
 }
 
-int
+static int
 afr_ipc(call_frame_t *frame, xlator_t *this, int32_t op, dict_t *xdata)
 {
     afr_local_t *local = NULL;
@@ -5607,7 +5607,7 @@ wind_default:
     return 0;
 }
 
-int
+static int
 afr_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t ctx_int = 0;
@@ -5623,7 +5623,7 @@ afr_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 afr_priv_dump(xlator_t *this)
 {
     afr_private_t *priv = NULL;
@@ -6036,7 +6036,7 @@ out:
     priv->last_event[idx] = *event;
 }
 
-void
+static void
 __afr_handle_child_down_event(xlator_t *this, xlator_t *child_xlator, int idx,
                               int64_t child_latency_msec, int32_t *event,
                               int32_t *call_psh, int32_t *up_child)
@@ -6222,7 +6222,7 @@ afr_handle_upcall_event(xlator_t *this, struct gf_upcall *upcall, const int idx)
     }
 }
 
-int32_t
+static int32_t
 afr_notify(xlator_t *this, int32_t event, void *data, void *data2)
 {
     afr_private_t *priv = NULL;
@@ -6625,7 +6625,7 @@ out:
     return ret;
 }
 
-void
+static void
 afr_priv_destroy(afr_private_t *priv)
 {
     int i = 0;
@@ -7042,7 +7042,7 @@ out:
     return ret;
 }
 
-int
+static int
 _afr_is_split_brain(call_frame_t *frame, xlator_t *this,
                     struct afr_reply *replies, afr_transaction_type type,
                     gf_boolean_t *spb)
@@ -7299,7 +7299,7 @@ out:
     return index;
 }
 
-void
+static void
 afr_priv_need_heal_set(afr_private_t *priv, gf_boolean_t need_heal)
 {
     LOCK(&priv->lock);
@@ -7361,7 +7361,7 @@ afr_fav_child_reset_sink_xattrs_cbk(int ret, call_frame_t *heal_frame,
     return 0;
 }
 
-int
+static int
 afr_fav_child_reset_sink_xattrs(void *opaque)
 {
     call_frame_t *heal_frame = NULL;
@@ -7592,7 +7592,7 @@ afr_set_inode_local(xlator_t *this, afr_local_t *local, inode_t *inode)
     return 0;
 }
 
-gf_boolean_t
+static gf_boolean_t
 afr_ta_is_fop_called_from_synctask(xlator_t *this)
 {
     struct synctask *task = NULL;

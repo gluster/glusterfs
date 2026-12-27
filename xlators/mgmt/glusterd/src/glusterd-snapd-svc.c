@@ -22,6 +22,15 @@
 #include "glusterd-snapshot-utils.h"
 #include <glusterfs/syscall.h>
 
+static int
+glusterd_snapdsvc_manager(glusterd_svc_t *svc, void *data, int flags);
+
+static int
+glusterd_snapdsvc_start(glusterd_svc_t *svc, int flags);
+
+static int
+glusterd_snapdsvc_rpc_notify(glusterd_conn_t *conn, rpc_clnt_event_t event);
+
 char *snapd_svc_name = "snapd";
 
 static void
@@ -40,7 +49,7 @@ glusterd_snapdsvc_build(glusterd_svc_t *svc)
     svc->stop = glusterd_svc_stop;
 }
 
-int
+static int
 glusterd_snapdsvc_init(void *data)
 {
     int ret = -1;
@@ -133,7 +142,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapdsvc_manager(glusterd_svc_t *svc, void *data, int flags)
 {
     int ret = 0;
@@ -227,7 +236,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 glusterd_snapdsvc_start(glusterd_svc_t *svc, int flags)
 {
     int ret = -1;
@@ -400,7 +409,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapdsvc_rpc_notify(glusterd_conn_t *conn, rpc_clnt_event_t event)
 {
     int ret = 0;

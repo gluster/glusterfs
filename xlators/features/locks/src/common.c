@@ -20,6 +20,9 @@
 #include "locks.h"
 #include "common.h"
 
+static void
+pl_clean_local(pl_local_t *local);
+
 static int
 __is_lock_grantable(pl_inode_t *pl_inode, posix_lock_t *lock);
 static void
@@ -105,7 +108,7 @@ fd_from_fdnum(posix_lock_t *lock)
     return ((fd_t *)lock->fd_num);
 }
 
-int
+static int
 __pl_inode_is_empty(pl_inode_t *pl_inode)
 {
     return (list_empty(&pl_inode->ext_list));
@@ -151,7 +154,7 @@ pl_print_lockee(char *str, int size, fd_t *fd, loc_t *loc)
     GF_FREE(ipath);
 }
 
-void
+static void
 pl_print_lock(char *str, int size, int cmd, struct gf_flock *flock,
               gf_lkowner_t *owner)
 {
@@ -385,7 +388,7 @@ pl_update_refkeeper(xlator_t *this, inode_t *inode)
 }
 
 /* Get lock enforcement info from disk */
-int
+static int
 pl_fetch_mlock_info_from_disk(xlator_t *this, pl_inode_t *pl_inode,
                               pl_local_t *local)
 {
@@ -635,7 +638,7 @@ same_owner(posix_lock_t *l1, posix_lock_t *l2)
 }
 
 /* Delete all F_UNLCK locks */
-void
+static void
 __delete_unlck_locks(pl_inode_t *pl_inode)
 {
     posix_lock_t *l = NULL;
@@ -900,7 +903,7 @@ __insert_and_merge(pl_inode_t *pl_inode, posix_lock_t *lock)
     }
 }
 
-void
+static void
 __grant_blocked_locks(xlator_t *this, pl_inode_t *pl_inode,
                       struct list_head *granted)
 {
@@ -1245,7 +1248,7 @@ pl_is_mandatory_locking_enabled(pl_inode_t *pl_inode)
     return _gf_false;
 }
 
-void
+static void
 pl_clean_local(pl_local_t *local)
 {
     if (!local)

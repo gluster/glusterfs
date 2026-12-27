@@ -72,7 +72,7 @@ posix_io_uring_ctx_free(struct posix_uring_ctx *ctx)
     GF_FREE(ctx);
 }
 
-struct posix_uring_ctx *
+static struct posix_uring_ctx *
 posix_io_uring_ctx_init(call_frame_t *frame, xlator_t *this, fd_t *fd, int op,
                         fop_prep_f prepare, fop_unwind_f unwind,
                         int32_t *op_errno, dict_t *xdata)
@@ -513,7 +513,7 @@ posix_io_uring_thread(void *data)
     return NULL;
 }
 
-int
+static int
 posix_io_uring_init(xlator_t *this)
 {
     int ret = -1;

@@ -23,6 +23,13 @@
 
 #include <fnmatch.h>
 
+static int
+glusterd_hooks_stub_init(glusterd_hooks_stub_t **stub, char *scriptdir,
+                         glusterd_op_t op, dict_t *op_ctx);
+
+static void
+glusterd_hooks_stub_cleanup(glusterd_hooks_stub_t *stub);
+
 #define EMPTY ""
 char glusterd_hook_dirnames[GD_OP_MAX][256] = {
     [GD_OP_NONE] = EMPTY,
@@ -151,19 +158,19 @@ glusterd_hooks_get_hooks_cmd_subdir(glusterd_op_t op)
     return glusterd_hook_dirnames[op];
 }
 
-void
+static void
 glusterd_hooks_add_working_dir(runner_t *runner, glusterd_conf_t *priv)
 {
     runner_argprintf(runner, "--gd-workdir=%s", priv->workdir);
 }
 
-void
+static void
 glusterd_hooks_add_op(runner_t *runner, char *op)
 {
     runner_argprintf(runner, "--volume-op=%s", op);
 }
 
-void
+static void
 glusterd_hooks_add_hooks_version(runner_t *runner)
 {
     runner_argprintf(runner, "--version=%d", GLUSTERD_HOOK_VER);
@@ -192,7 +199,7 @@ out:
     return;
 }
 
-int
+static int
 glusterd_hooks_set_volume_args(dict_t *dict, runner_t *runner)
 {
     int i = 0;
@@ -477,7 +484,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_hooks_stub_init(glusterd_hooks_stub_t **stub, char *scriptdir,
                          glusterd_op_t op, dict_t *op_ctx)
 {
@@ -522,7 +529,7 @@ out:
     return ret;
 }
 
-void
+static void
 glusterd_hooks_stub_cleanup(glusterd_hooks_stub_t *stub)
 {
     if (!stub) {
@@ -571,7 +578,7 @@ hooks_worker(void *args)
     return NULL;
 }
 
-int
+static int
 glusterd_hooks_priv_init(glusterd_hooks_private_t **new)
 {
     int ret = -1;

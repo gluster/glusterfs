@@ -188,9 +188,6 @@ glusterd_friend_sm(void);
 void
 glusterd_destroy_probe_ctx(glusterd_probe_ctx_t *ctx);
 
-void
-glusterd_destroy_friend_req_ctx(glusterd_friend_req_ctx_t *ctx);
-
 char *
 glusterd_friend_sm_state_name_get(int state);
 
@@ -199,6 +196,4 @@ glusterd_friend_sm_event_name_get(int event);
 
 int
 glusterd_broadcast_friend_delete(char *hostname, uuid_t uuid);
-void
-glusterd_destroy_friend_update_ctx(glusterd_friend_update_ctx_t *ctx);
 #endif

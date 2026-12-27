@@ -947,7 +947,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_syncop_mgmt_v3_lock_cbk_fn(struct rpc_req *req, struct iovec *iov, int count,
                               void *myframe)
 {
@@ -999,7 +999,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_syncop_mgmt_v3_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                            void *myframe)
 {
@@ -1007,7 +1007,7 @@ gd_syncop_mgmt_v3_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_syncop_mgmt_v3_lock_cbk_fn);
 }
 
-int
+static int
 gd_syncop_mgmt_v3_lock(glusterd_op_t op, dict_t *op_ctx,
                        glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                        uuid_t my_uuid, uuid_t recv_uuid, uuid_t txn_id)
@@ -1048,7 +1048,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 gd_syncop_mgmt_v3_unlock_cbk_fn(struct rpc_req *req, struct iovec *iov,
                                 int count, void *myframe)
 {
@@ -1100,7 +1100,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_syncop_mgmt_v3_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                              void *myframe)
 {
@@ -1108,7 +1108,7 @@ gd_syncop_mgmt_v3_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    gd_syncop_mgmt_v3_unlock_cbk_fn);
 }
 
-int
+static int
 gd_syncop_mgmt_v3_unlock(dict_t *op_ctx, glusterd_peerinfo_t *peerinfo,
                          struct syncargs *args, uuid_t my_uuid,
                          uuid_t recv_uuid, uuid_t txn_id)
@@ -1148,7 +1148,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 _gd_syncop_mgmt_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                          void *myframe)
 {
@@ -1215,7 +1215,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_syncop_mgmt_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1223,7 +1223,7 @@ gd_syncop_mgmt_lock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    _gd_syncop_mgmt_lock_cbk);
 }
 
-int
+static int
 gd_syncop_mgmt_lock(glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                     uuid_t my_uuid, uuid_t recv_uuid)
 {
@@ -1246,7 +1246,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 _gd_syncop_mgmt_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                            void *myframe)
 {
@@ -1312,7 +1312,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_syncop_mgmt_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                           void *myframe)
 {
@@ -1320,7 +1320,7 @@ gd_syncop_mgmt_unlock_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    _gd_syncop_mgmt_unlock_cbk);
 }
 
-int
+static int
 gd_syncop_mgmt_unlock(glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                       uuid_t my_uuid, uuid_t recv_uuid)
 {
@@ -1343,7 +1343,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 _gd_syncop_stage_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1436,7 +1436,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_syncop_stage_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1444,7 +1444,7 @@ gd_syncop_stage_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    _gd_syncop_stage_op_cbk);
 }
 
-int
+static int
 gd_syncop_mgmt_stage_op(glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                         uuid_t my_uuid, uuid_t recv_uuid, int op,
                         dict_t *dict_out, dict_t *op_ctx)
@@ -1482,7 +1482,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 _gd_syncop_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1560,7 +1560,7 @@ gd_syncop_brick_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    _gd_syncop_brick_op_cbk);
 }
 
-int
+static int
 gd_syncop_mgmt_brick_op(struct rpc_clnt *rpc, glusterd_pending_node_t *pnode,
                         int op, dict_t *dict_out, dict_t *op_ctx, char **errstr)
 {
@@ -1645,7 +1645,7 @@ out:
     return args.op_ret;
 }
 
-int32_t
+static int32_t
 _gd_syncop_commit_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                          void *myframe)
 {
@@ -1748,7 +1748,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 gd_syncop_commit_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1756,7 +1756,7 @@ gd_syncop_commit_op_cbk(struct rpc_req *req, struct iovec *iov, int count,
                                    _gd_syncop_commit_op_cbk);
 }
 
-int
+static int
 gd_syncop_mgmt_commit_op(glusterd_peerinfo_t *peerinfo, struct syncargs *args,
                          uuid_t my_uuid, uuid_t recv_uuid, int op,
                          dict_t *dict_out, dict_t *op_ctx)
@@ -1795,7 +1795,7 @@ out:
     return ret;
 }
 
-int
+static int
 gd_lock_op_phase(glusterd_conf_t *conf, glusterd_op_t op, dict_t *op_ctx,
                  char **op_errstr, uuid_t txn_id,
                  glusterd_op_info_t *txn_opinfo, gf_boolean_t cluster_lock)
@@ -2003,7 +2003,7 @@ out:
     return ret;
 }
 
-int
+static int
 gd_stage_op_phase(glusterd_op_t op, dict_t *op_ctx, dict_t *req_dict,
                   char **op_errstr, glusterd_op_info_t *txn_opinfo)
 {
@@ -2131,7 +2131,7 @@ out:
     return ret;
 }
 
-int
+static int
 gd_commit_op_phase(glusterd_op_t op, dict_t *op_ctx, dict_t *req_dict,
                    char **op_errstr, glusterd_op_info_t *txn_opinfo)
 {
@@ -2275,7 +2275,7 @@ out:
     return ret;
 }
 
-int
+static int
 gd_unlock_op_phase(glusterd_conf_t *conf, glusterd_op_t op, int *op_ret,
                    rpcsvc_request_t *req, dict_t *op_ctx, char *op_errstr,
                    char *volname, gf_boolean_t is_acquired, uuid_t txn_id,
@@ -2530,7 +2530,7 @@ out:
     return ret;
 }
 
-void
+static void
 gd_sync_task_begin(dict_t *op_ctx, rpcsvc_request_t *req)
 {
     int ret = -1;

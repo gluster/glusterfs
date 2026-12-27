@@ -482,7 +482,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 posix_do_fchown(xlator_t *this, int fd, struct iatt *stbuf, int32_t valid)
 {
     int ret = -1;
@@ -500,7 +500,7 @@ posix_do_fchown(xlator_t *this, int fd, struct iatt *stbuf, int32_t valid)
     return ret;
 }
 
-int32_t
+static int32_t
 posix_do_fchmod(xlator_t *this, int fd, struct iatt *stbuf)
 {
     int32_t ret = -1;
@@ -2663,7 +2663,7 @@ out:
     return 0;
 }
 
-int
+static int
 posix_batch_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int datasync,
                   dict_t *xdata)
 {
@@ -3210,7 +3210,7 @@ out:
     return 0;
 }
 
-int
+static int
 posix_xattr_get_real_filename(call_frame_t *frame, xlator_t *this, loc_t *loc,
                               const char *key, dict_t *dict, dict_t *xdata)
 {
@@ -3276,7 +3276,7 @@ posix_xattr_get_real_filename(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return ret;
 }
 
-int
+static int
 posix_get_ancestry_directory(xlator_t *this, inode_t *leaf_inode,
                              gf_dirent_t *head, char **path, int type,
                              int32_t *op_errno, dict_t *xdata)
@@ -3314,7 +3314,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 posix_links_in_same_directory(char *dirpath, int count, inode_t *leaf_inode,
                               inode_t *parent, struct stat *stbuf,
                               gf_dirent_t *head, char **path, int type,
@@ -3437,7 +3437,7 @@ out:
     return op_ret;
 }
 
-int
+static int
 posix_get_ancestry_non_directory(xlator_t *this, inode_t *leaf_inode,
                                  gf_dirent_t *head, char **path, int type,
                                  int32_t *op_errno, dict_t *xdata)
@@ -4614,7 +4614,7 @@ out:
     return 0;
 }
 
-int
+static int
 _posix_remove_xattr(dict_t *dict, char *key, data_t *value, void *data)
 {
     int32_t op_ret = 0;
@@ -4668,7 +4668,7 @@ _posix_remove_xattr(dict_t *dict, char *key, data_t *value, void *data)
     return op_ret;
 }
 
-int
+static int
 posix_common_removexattr(call_frame_t *frame, loc_t *loc, fd_t *fd,
                          const char *name, dict_t *xdata, int *op_errno,
                          dict_t **xdata_rsp)
@@ -5226,7 +5226,7 @@ out:
  *               "key" ==> array of 32-bit numbers
  */
 
-int
+static int
 do_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
            gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {

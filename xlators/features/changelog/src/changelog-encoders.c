@@ -165,7 +165,7 @@ changelog_encode_write_xtra(changelog_log_data_t *cld, char *buffer,
     *off = offset;
 }
 
-int
+static int
 changelog_encode_ascii(xlator_t *this, changelog_log_data_t *cld)
 {
     size_t off = 0;
@@ -191,7 +191,7 @@ changelog_encode_ascii(xlator_t *this, changelog_log_data_t *cld)
     return changelog_write_change(priv, buffer, off);
 }
 
-int
+static int
 changelog_encode_binary(xlator_t *this, changelog_log_data_t *cld)
 {
     size_t off = 0;

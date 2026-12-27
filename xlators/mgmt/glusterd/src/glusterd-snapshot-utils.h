@@ -70,13 +70,6 @@ gf_boolean_t
 glusterd_snapshot_probe(char *path, glusterd_brickinfo_t *brickinfo);
 
 int
-glusterd_snapshot_umount(glusterd_volinfo_t *snap_vol,
-                         glusterd_brickinfo_t *brickinfo, int32_t brick_count);
-
-int
-glusterd_remove_trashpath(char *volname);
-
-int
 glusterd_snap_volinfo_find_by_volume_id(uuid_t volume_id,
                                         glusterd_volinfo_t **volinfo);
 
@@ -141,9 +134,6 @@ glusterd_store_create_snap_dir(glusterd_snap_t *snap);
 
 int32_t
 glusterd_copy_file(const char *source, const char *destination);
-
-int32_t
-glusterd_copy_folder(const char *source, const char *destination);
 
 int32_t
 glusterd_get_geo_rep_session(char *secondary_key, char *origin_volname,

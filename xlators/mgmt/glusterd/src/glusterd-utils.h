@@ -167,9 +167,6 @@ typedef int (*glusterd_condition_func)(glusterd_volinfo_t *volinfo,
 typedef struct glusterd_lock_ glusterd_lock_t;
 
 int32_t
-glusterd_get_lock_owner(uuid_t *cur_owner);
-
-int32_t
 glusterd_lock(uuid_t new_owner);
 
 int32_t
@@ -424,9 +421,6 @@ glusterd_handle_node_rsp(dict_t *req_ctx, void *pending_entry, glusterd_op_t op,
                          gd_node_type type);
 
 int32_t
-glusterd_check_if_quota_trans_enabled(glusterd_volinfo_t *volinfo);
-
-int32_t
 glusterd_set_originator_uuid(dict_t *dict);
 
 /* Should be used only when an operation is in progress, as that is the only
@@ -451,10 +445,6 @@ gd_update_volume_op_versions(glusterd_volinfo_t *volinfo);
 gf_boolean_t
 gd_is_remove_brick_committed(glusterd_volinfo_t *volinfo);
 
-int
-glusterd_remove_brick_validate_bricks(gf1_op_commands cmd, int32_t brick_count,
-                                      dict_t *dict, glusterd_volinfo_t *volinfo,
-                                      char **errstr, gf_defrag_type_t type);
 int
 glusterd_get_secondary_details_confpath(glusterd_volinfo_t *volinfo,
                                         dict_t *dict, char **secondary_url,

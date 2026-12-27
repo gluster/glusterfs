@@ -1149,7 +1149,7 @@ rda_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -1168,7 +1168,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     struct rda_priv *priv = this->private;
@@ -1190,7 +1190,7 @@ err:
     return -1;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     struct rda_priv *priv = NULL;
@@ -1240,7 +1240,7 @@ err:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     GF_VALIDATE_OR_GOTO("readdir-ahead", this, out);

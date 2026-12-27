@@ -15,7 +15,7 @@
 
 #include "leases.h"
 
-int32_t
+static int32_t
 leases_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -24,7 +24,7 @@ leases_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
             fd_t *fd, dict_t *xdata)
 {
@@ -89,7 +89,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                   int op_errno, struct iatt *prebuf, struct iatt *postbuf,
                   dict_t *xdata)
@@ -100,7 +100,7 @@ leases_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
               struct iovec *vector, int count, off_t off, uint32_t flags,
               struct iobref *iobref, dict_t *xdata)
@@ -139,7 +139,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                  int op_errno, struct iovec *vector, int count,
                  struct iatt *stbuf, struct iobref *iobref, dict_t *xdata)
@@ -150,7 +150,7 @@ leases_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
              off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -187,7 +187,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct gf_flock *lock, dict_t *xdata)
 {
@@ -196,7 +196,7 @@ leases_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
           struct gf_flock *flock, dict_t *xdata)
 {
@@ -232,7 +232,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
              struct gf_lease *lease, dict_t *xdata)
 {
@@ -267,7 +267,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int op_ret, int op_errno, struct iatt *prebuf,
                     struct iatt *postbuf, dict_t *xdata)
@@ -278,7 +278,7 @@ leases_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                 dict_t *xdata)
 {
@@ -314,7 +314,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int op_ret, int op_errno, struct iatt *statpre,
                    struct iatt *statpost, dict_t *xdata)
@@ -325,7 +325,7 @@ leases_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -361,7 +361,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                   struct iatt *preoldparent, struct iatt *postoldparent,
@@ -374,7 +374,7 @@ leases_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
               dict_t *xdata)
 {
@@ -412,7 +412,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                   int op_errno, struct iatt *preparent, struct iatt *postparent,
                   dict_t *xdata)
@@ -423,7 +423,7 @@ leases_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
               dict_t *xdata)
 {
@@ -459,7 +459,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                 int op_errno, inode_t *inode, struct iatt *stbuf,
                 struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -470,7 +470,7 @@ leases_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
             dict_t *xdata)
 {
@@ -505,7 +505,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                   int op_errno, fd_t *fd, inode_t *inode, struct iatt *stbuf,
                   struct iatt *preparent, struct iatt *postparent,
@@ -517,7 +517,7 @@ leases_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
               mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -556,7 +556,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -565,7 +565,7 @@ leases_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
              dict_t *xdata)
 {
@@ -600,7 +600,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -610,7 +610,7 @@ leases_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                  dict_t *xdata)
 {
@@ -646,7 +646,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                     struct iatt *statpost, dict_t *xdata)
@@ -656,7 +656,7 @@ leases_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                 struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -692,7 +692,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *pre,
                      struct iatt *post, dict_t *xdata)
@@ -702,7 +702,7 @@ leases_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
                  off_t offset, size_t len, dict_t *xdata)
 {
@@ -740,7 +740,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *pre,
                    struct iatt *post, dict_t *xdata)
@@ -750,7 +750,7 @@ leases_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int32_t
+static int32_t
 leases_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                size_t len, dict_t *xdata)
 {
@@ -786,7 +786,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 leases_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *pre,
                     struct iatt *post, dict_t *xdata)
@@ -796,7 +796,7 @@ leases_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 leases_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 off_t len, dict_t *xdata)
 {
@@ -832,7 +832,7 @@ err:
     return 0;
 }
 
-int
+static int
 leases_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -841,7 +841,7 @@ leases_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 leases_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     uint32_t fop_flags = 0;
@@ -897,7 +897,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -944,7 +944,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     leases_private_t *priv = NULL;
@@ -977,7 +977,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     int ret = -1;
@@ -1016,7 +1016,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     leases_private_t *priv = NULL;

@@ -37,10 +37,6 @@ void
 entry_free_fn(void *data);
 void
 del_entry_free_fn(void *data);
-int
-changelog_encode_binary(xlator_t *, changelog_log_data_t *);
-int
-changelog_encode_ascii(xlator_t *, changelog_log_data_t *);
 void
 changelog_encode_change(changelog_priv_t *);
 

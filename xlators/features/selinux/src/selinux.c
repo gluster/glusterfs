@@ -192,7 +192,7 @@ err:
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -210,7 +210,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -257,7 +257,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int32_t ret = -1;
@@ -272,7 +272,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     selinux_priv_t *priv = NULL;

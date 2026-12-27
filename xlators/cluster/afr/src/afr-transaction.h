@@ -25,9 +25,6 @@ afr_set_pending_dict(afr_private_t *priv, dict_t *xattr, int32_t **pending);
 void
 afr_delayed_changelog_wake_up(xlator_t *this, fd_t *fd);
 
-void
-__mark_all_success(call_frame_t *frame, xlator_t *this);
-
 gf_boolean_t
 afr_txn_nothing_failed(call_frame_t *frame, xlator_t *this);
 
@@ -37,9 +34,6 @@ afr_read_txn(call_frame_t *frame, xlator_t *this, inode_t *inode,
 
 int
 afr_read_txn_continue(call_frame_t *frame, xlator_t *this, int subvol);
-
-void
-afr_pending_read_increment(afr_private_t *priv, int child_index);
 
 void
 afr_pending_read_decrement(afr_private_t *priv, int child_index);
@@ -60,9 +54,6 @@ afr_pick_error_xdata(afr_local_t *local, unsigned int child_count,
                      unsigned char *readable2);
 int
 afr_transaction_resume(call_frame_t *frame, xlator_t *this);
-
-int
-afr_lock(call_frame_t *frame, xlator_t *this);
 
 void
 afr_delayed_changelog_wake_up_cbk(void *data);

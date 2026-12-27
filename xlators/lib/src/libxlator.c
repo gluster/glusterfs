@@ -44,7 +44,7 @@ get_hosttime(uint32_t *oldtimbuf, uint32_t *newtimebuf)
 }
 
 /* Match the Incoming trusted.glusterfs.<uuid>.xtime against volume uuid */
-int
+static int
 match_uuid_local(const char *name, char *uuid)
 {
     if (!uuid || !*uuid)
@@ -170,7 +170,7 @@ out:
 }
 
 /* Aggregate all the <volid>.xtime attrs of the cluster and send the max*/
-int32_t
+static int32_t
 cluster_markerxtime_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int op_ret, int op_errno, dict_t *dict, dict_t *xdata)
 
@@ -229,7 +229,7 @@ post_unlock:
     return 0;
 }
 
-int32_t
+static int32_t
 cluster_markeruuid_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int op_ret, int op_errno, dict_t *dict, dict_t *xdata)
 {

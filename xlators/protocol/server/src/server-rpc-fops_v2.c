@@ -116,7 +116,7 @@ out:
 }
 
 /* Callback function section */
-int
+static int
 server4_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                    dict_t *xdata)
@@ -151,7 +151,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, inode_t *inode,
                    struct iatt *stbuf, dict_t *xdata, struct iatt *postparent)
@@ -245,7 +245,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_lease_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct gf_lease *lease,
                   dict_t *xdata)
@@ -281,7 +281,7 @@ server4_lease_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 server4_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct gf_flock *lock,
                dict_t *xdata)
@@ -319,7 +319,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_inodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -356,7 +356,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_finodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -393,7 +393,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -430,7 +430,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fentrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -467,7 +467,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -503,7 +503,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                   struct iatt *postparent, dict_t *xdata)
@@ -544,7 +544,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *stbuf, struct iatt *preparent,
@@ -585,7 +585,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *stbuf, struct iatt *preparent,
@@ -626,7 +626,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -662,7 +662,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                     dict_t *xdata)
@@ -712,7 +712,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -754,7 +754,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -796,7 +796,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                          int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -833,7 +833,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *dict,
                      dict_t *xdata)
@@ -873,7 +873,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fgetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *dict,
                       dict_t *xdata)
@@ -913,7 +913,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -962,7 +962,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1002,7 +1002,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                    struct iatt *preoldparent, struct iatt *postoldparent,
@@ -1054,7 +1054,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                    struct iatt *postparent, dict_t *xdata)
@@ -1102,7 +1102,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *stbuf, struct iatt *preparent,
@@ -1144,7 +1144,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *stbuf, struct iatt *preparent,
@@ -1194,7 +1194,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -1232,7 +1232,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                   dict_t *xdata)
@@ -1271,7 +1271,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                       struct iatt *postbuf, dict_t *xdata)
@@ -1308,7 +1308,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1344,7 +1344,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -1383,7 +1383,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -1422,7 +1422,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iovec *vector,
                   int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -1472,7 +1472,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_rchecksum_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, uint32_t weak_checksum,
                       uint8_t *strong_checksum, dict_t *xdata)
@@ -1510,7 +1510,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -1548,7 +1548,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                    struct iatt *stbuf, struct iatt *preparent,
@@ -1606,7 +1606,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, const char *buf,
                      struct iatt *stbuf, dict_t *xdata)
@@ -1645,7 +1645,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *stbuf,
                  dict_t *xdata)
@@ -1683,7 +1683,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                     struct iatt *statpost, dict_t *xdata)
@@ -1722,7 +1722,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                      struct iatt *statpost, dict_t *xdata)
@@ -1761,7 +1761,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *dict,
                     dict_t *xdata)
@@ -1801,7 +1801,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fxattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *dict,
                      dict_t *xdata)
@@ -1842,7 +1842,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                      dict_t *xdata)
@@ -1896,7 +1896,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                       struct iatt *statpost, dict_t *xdata)
@@ -1935,7 +1935,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                     struct iatt *statpost, dict_t *xdata)
@@ -1974,7 +1974,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                      struct iatt *statpost, dict_t *xdata)
@@ -2014,7 +2014,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_ipc_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2051,7 +2051,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_seek_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, off_t offset, dict_t *xdata)
 {
@@ -2127,7 +2127,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_namelink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                      struct iatt *postbuf, dict_t *xdata)
@@ -2162,7 +2162,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_icreate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, inode_t *inode,
                     struct iatt *stbuf, dict_t *xdata)
@@ -2264,7 +2264,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_copy_file_range_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                             int32_t op_ret, int32_t op_errno,
                             struct iatt *stbuf, struct iatt *prebuf_dst,
@@ -2323,7 +2323,7 @@ out:
 
 /* Resume function section */
 
-int
+static int
 server4_rchecksum_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2350,7 +2350,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_lease_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2395,7 +2395,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_lk_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2416,7 +2416,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_rename_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2456,7 +2456,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_link_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2499,7 +2499,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_symlink_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2521,7 +2521,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_access_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2540,7 +2540,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fentrylk_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     GF_UNUSED int ret = -1;
@@ -2569,7 +2569,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_entrylk_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     GF_UNUSED int ret = -1;
@@ -2597,7 +2597,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_finodelk_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     GF_UNUSED int ret = -1;
@@ -2629,7 +2629,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_inodelk_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     GF_UNUSED int ret = -1;
@@ -2659,7 +2659,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_rmdir_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2678,7 +2678,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_mkdir_resume(call_frame_t *frame, xlator_t *bound_xl)
 
 {
@@ -2701,7 +2701,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_mknod_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2724,7 +2724,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fsyncdir_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2744,7 +2744,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_readdir_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2766,7 +2766,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_readdirp_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2786,7 +2786,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_opendir_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2811,7 +2811,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_statfs_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2831,7 +2831,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_removexattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2860,7 +2860,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fremovexattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2889,7 +2889,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fgetxattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2908,7 +2908,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_xattrop_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2927,7 +2927,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fxattrop_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2946,7 +2946,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fsetxattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2966,7 +2966,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_unlink_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -2985,7 +2985,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_truncate_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3004,7 +3004,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fstat_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3023,7 +3023,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_setxattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3043,7 +3043,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_getxattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3062,7 +3062,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_ftruncate_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3083,7 +3083,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_flush_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3103,7 +3103,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fsync_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3123,7 +3123,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_writev_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3144,7 +3144,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_readv_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3165,7 +3165,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_create_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3200,7 +3200,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_open_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3223,7 +3223,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_readlink_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3242,7 +3242,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fsetattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3262,7 +3262,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_setattr_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3282,7 +3282,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_stat_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3301,7 +3301,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_lookup_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3359,7 +3359,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_fallocate_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3380,7 +3380,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_discard_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3400,7 +3400,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_zerofill_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3420,7 +3420,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_seek_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3494,7 +3494,7 @@ out:
     return 0;
 }
 
-int
+static int
 server4_getactivelk_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3513,7 +3513,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_setactivelk_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3532,7 +3532,7 @@ err:
                             state->resolve.op_errno, NULL);
     return 0;
 }
-int
+static int
 server4_namelink_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3554,7 +3554,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_icreate_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3576,7 +3576,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_copy_file_range_resume(call_frame_t *frame, xlator_t *bound_xl)
 {
     server_state_t *state = NULL;
@@ -3599,7 +3599,7 @@ err:
     return 0;
 }
 
-int
+static int
 server4_0_stat(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3637,7 +3637,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_setattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3677,7 +3677,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fallocate(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3717,7 +3717,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_discard(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3756,7 +3756,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_zerofill(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3798,7 +3798,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_ipc(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3832,7 +3832,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_seek(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3872,7 +3872,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_readlink(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3911,7 +3911,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_create(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3959,7 +3959,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_open(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -3996,7 +3996,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_readv(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4036,7 +4036,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_writev(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4101,7 +4101,7 @@ out:
 #define SERVER4_0_VECWRITE_READING_HDR 1
 #define SERVER4_0_VECWRITE_READING_OPAQUE 2
 
-int
+static int
 server4_0_writev_vecsizer(int state, ssize_t *readsize, char *base_addr,
                           char *curr_addr)
 {
@@ -4154,7 +4154,7 @@ server4_0_writev_vecsizer(int state, ssize_t *readsize, char *base_addr,
     return nextstate;
 }
 
-int
+static int
 server4_0_release(rpcsvc_request_t *req)
 {
     client_t *client = NULL;
@@ -4200,7 +4200,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_releasedir(rpcsvc_request_t *req)
 {
     client_t *client = NULL;
@@ -4245,7 +4245,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fsync(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4283,7 +4283,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_flush(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4320,7 +4320,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_ftruncate(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4358,7 +4358,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fstat(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4395,7 +4395,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_truncate(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4432,7 +4432,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_unlink(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4473,7 +4473,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_setxattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4528,7 +4528,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fsetxattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4571,7 +4571,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fxattrop(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4614,7 +4614,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_xattrop(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4656,7 +4656,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_getxattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4699,7 +4699,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fgetxattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4739,7 +4739,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_removexattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4777,7 +4777,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fremovexattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4816,7 +4816,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_opendir(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4852,7 +4852,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_readdirp(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4902,7 +4902,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_readdir(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4952,7 +4952,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fsyncdir(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -4990,7 +4990,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_mknod(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5034,7 +5034,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_mkdir(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5076,7 +5076,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_rmdir(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5116,7 +5116,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_inodelk(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5186,7 +5186,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_finodelk(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5256,7 +5256,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_entrylk(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5301,7 +5301,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fentrylk(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5346,7 +5346,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_access(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5383,7 +5383,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_symlink(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5425,7 +5425,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_link(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5467,7 +5467,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_rename(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5511,7 +5511,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_lease(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5548,7 +5548,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_lk(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5648,7 +5648,7 @@ server4_0_null(rpcsvc_request_t *req)
     return 0;
 }
 
-int
+static int
 server4_0_lookup(rpcsvc_request_t *req)
 {
     call_frame_t *frame = NULL;
@@ -5692,7 +5692,7 @@ err:
     return ret;
 }
 
-int
+static int
 server4_0_statfs(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5728,7 +5728,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_getactivelk(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5765,7 +5765,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_setactivelk(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5806,7 +5806,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_namelink(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5843,7 +5843,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_icreate(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5889,7 +5889,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_fsetattr(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -5926,7 +5926,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_rchecksum(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;
@@ -6033,7 +6033,7 @@ out:
     return ret;
 }
 
-int
+static int
 server4_0_compound(rpcsvc_request_t *req)
 {
     int ret = -1;
@@ -6041,7 +6041,7 @@ server4_0_compound(rpcsvc_request_t *req)
     return ret;
 }
 
-int
+static int
 server4_0_copy_file_range(rpcsvc_request_t *req)
 {
     server_state_t *state = NULL;

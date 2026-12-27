@@ -29,7 +29,7 @@ static char *afr_favorite_child_policies[AFR_FAV_CHILD_POLICY_MAX + 1] = {
     [AFR_FAV_CHILD_POLICY_MAX] = NULL,
 };
 
-int32_t
+static int32_t
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     int ret = -1;
@@ -44,7 +44,7 @@ notify(xlator_t *this, int32_t event, void *data, ...)
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -158,7 +158,7 @@ afr_handle_anon_inode_options(afr_private_t *priv, dict_t *options)
     }
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     afr_private_t *priv = NULL;
@@ -393,7 +393,7 @@ out:
     return ret;
 }
 
-void
+static void
 afr_ta_init(afr_private_t *priv)
 {
     priv->thin_arbiter_count = 1;
@@ -409,7 +409,7 @@ afr_ta_init(afr_private_t *priv)
     gf_uuid_clear(priv->ta_gfid);
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     afr_private_t *priv = NULL;
@@ -727,7 +727,7 @@ afr_selfheal_daemon_fini(xlator_t *this)
     if (shd->split_brain)
         eh_destroy(shd->split_brain);
 }
-void
+static void
 fini(xlator_t *this)
 {
     afr_private_t *priv = NULL;

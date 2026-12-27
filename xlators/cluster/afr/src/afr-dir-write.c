@@ -1152,7 +1152,7 @@ out:
 
 /* {{{ rmdir */
 
-int
+static int
 afr_rmdir_unwind(call_frame_t *frame, xlator_t *this)
 {
     call_frame_t *main_frame = NULL;

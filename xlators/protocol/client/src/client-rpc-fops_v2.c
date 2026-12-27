@@ -17,7 +17,7 @@
 extern int32_t
 client3_getspec(call_frame_t *frame, xlator_t *this, void *data);
 
-int
+static int
 client_is_setlk(int32_t cmd)
 {
     if ((cmd == F_SETLK) || (cmd == F_SETLK64) || (cmd == F_SETLKW) ||
@@ -28,7 +28,7 @@ client_is_setlk(int32_t cmd)
     return 0;
 }
 
-int
+static int
 _copy_gfid_from_inode_holders(uuid_t gfid, loc_t *loc, fd_t *fd)
 {
     int ret = 0;
@@ -56,7 +56,7 @@ out:
     return ret;
 }
 
-int
+static int
 client_add_fd_to_saved_fds(xlator_t *this, fd_t *fd, loc_t *loc, int32_t flags,
                            int64_t remote_fd, int is_dir)
 {
@@ -98,7 +98,7 @@ out:
     return ret;
 }
 
-int
+static int
 client4_0_symlink_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -164,7 +164,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_mknod_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -228,7 +228,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_mkdir_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -291,7 +291,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_open_cbk(struct rpc_req *req, struct iovec *iov, int count,
                    void *myframe)
 {
@@ -352,7 +352,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_stat_cbk(struct rpc_req *req, struct iovec *iov, int count,
                    void *myframe)
 {
@@ -405,7 +405,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_readlink_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -462,7 +462,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_unlink_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -518,7 +518,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_rmdir_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -570,7 +570,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_truncate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -620,7 +620,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_statfs_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -668,7 +668,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_writev_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -769,7 +769,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fsync_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -821,7 +821,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_setxattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -870,7 +870,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_getxattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -946,7 +946,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fgetxattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1012,7 +1012,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_removexattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                           void *myframe)
 {
@@ -1067,7 +1067,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fremovexattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                            void *myframe)
 {
@@ -1110,7 +1110,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fsyncdir_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1153,7 +1153,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_access_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -1196,7 +1196,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_ftruncate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1246,7 +1246,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fstat_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -1292,7 +1292,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_inodelk_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -1335,7 +1335,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_finodelk_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1385,7 +1385,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_entrylk_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -1429,7 +1429,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fentrylk_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1473,7 +1473,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_xattrop_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -1539,7 +1539,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fxattrop_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1607,7 +1607,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fsetxattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1656,7 +1656,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fallocate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                         void *myframe)
 {
@@ -1708,7 +1708,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_discard_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -1757,7 +1757,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_zerofill_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1806,7 +1806,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_ipc_cbk(struct rpc_req *req, struct iovec *iov, int count,
                   void *myframe)
 {
@@ -1848,7 +1848,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_seek_cbk(struct rpc_req *req, struct iovec *iov, int count,
                    void *myframe)
 {
@@ -1890,7 +1890,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_setattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -1941,7 +1941,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_fsetattr_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -1992,7 +1992,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_create_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -2066,7 +2066,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_lease_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -2116,7 +2116,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_lk_cbk(struct rpc_req *req, struct iovec *iov, int count,
                  void *myframe)
 {
@@ -2181,7 +2181,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_readdir_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -2239,7 +2239,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_readdirp_cbk(struct rpc_req *req, struct iovec *iov, int count,
                        void *myframe)
 {
@@ -2296,7 +2296,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_rename_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -2356,7 +2356,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_link_cbk(struct rpc_req *req, struct iovec *iov, int count,
                    void *myframe)
 {
@@ -2419,7 +2419,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_opendir_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -2482,7 +2482,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_lookup_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -2576,7 +2576,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_readv_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -2656,7 +2656,7 @@ client4_0_releasedir_cbk(struct rpc_req *req, struct iovec *iov, int count,
     return 0;
 }
 
-int
+static int
 client4_0_getactivelk_cbk(struct rpc_req *req, struct iovec *iov, int count,
                           void *myframe)
 {
@@ -2709,7 +2709,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_setactivelk_cbk(struct rpc_req *req, struct iovec *iov, int count,
                           void *myframe)
 {
@@ -2753,7 +2753,7 @@ out:
     return 0;
 }
 
-int
+static int
 client4_0_copy_file_range_cbk(struct rpc_req *req, struct iovec *iov, int count,
                               void *myframe)
 {
@@ -2817,7 +2817,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_releasedir(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -2861,7 +2861,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_release(call_frame_t *frame, xlator_t *this, void *data)
 {
     int64_t remote_fd = -1;
@@ -2902,7 +2902,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_lookup(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3006,7 +3006,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_stat(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3048,7 +3048,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_truncate(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3089,7 +3089,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_ftruncate(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -3132,7 +3132,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_access(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3174,7 +3174,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_readlink(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3227,7 +3227,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_unlink(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3268,7 +3268,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_rmdir(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3309,7 +3309,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_symlink(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_local_t *local = NULL;
@@ -3371,7 +3371,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_rename(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -3414,7 +3414,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_link(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_local_t *local = NULL;
@@ -3471,7 +3471,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_mknod(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_local_t *local = NULL;
@@ -3525,7 +3525,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_mkdir(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_local_t *local = NULL;
@@ -3591,7 +3591,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_create(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_local_t *local = NULL;
@@ -3649,7 +3649,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_open(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_local_t *local = NULL;
@@ -3708,7 +3708,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_readv(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -3801,7 +3801,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_writev(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -3863,7 +3863,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_flush(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -3916,7 +3916,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fsync(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -3958,7 +3958,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fstat(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4002,7 +4002,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_opendir(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_local_t *local = NULL;
@@ -4057,7 +4057,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fsyncdir(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4100,7 +4100,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_statfs(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4143,7 +4143,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_setxattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4188,7 +4188,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fsetxattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4232,7 +4232,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fgetxattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4283,7 +4283,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_getxattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4343,7 +4343,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_xattrop(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4402,7 +4402,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fxattrop(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4453,7 +4453,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_removexattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4494,7 +4494,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fremovexattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4537,7 +4537,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_lease(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4579,7 +4579,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_lk(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4662,7 +4662,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_inodelk(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4704,7 +4704,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_finodelk(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4752,7 +4752,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_entrylk(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -4796,7 +4796,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fentrylk(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4839,7 +4839,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_readdir(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -4945,7 +4945,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_readdirp(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5049,7 +5049,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_setattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -5093,7 +5093,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fallocate(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5134,7 +5134,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_discard(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5174,7 +5174,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_zerofill(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5216,7 +5216,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_ipc(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5258,7 +5258,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_seek(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5302,7 +5302,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_getactivelk(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -5351,7 +5351,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_setactivelk(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_conf_t *conf = NULL;
@@ -5410,7 +5410,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 client4_rchecksum_cbk(struct rpc_req *req, struct iovec *iov, int count,
                       void *myframe)
 {
@@ -5462,7 +5462,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_namelink_cbk(struct rpc_req *req, struct iovec *iov, int count,
                      void *myframe)
 {
@@ -5509,7 +5509,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_icreate_cbk(struct rpc_req *req, struct iovec *iov, int count,
                     void *myframe)
 {
@@ -5617,7 +5617,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_namelink(call_frame_t *frame, xlator_t *this, void *data)
 {
     int32_t ret = 0;
@@ -5664,7 +5664,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_icreate(call_frame_t *frame, xlator_t *this, void *data)
 {
     int32_t ret = 0;
@@ -5779,7 +5779,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_copy_file_range(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5852,7 +5852,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_fsetattr(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;
@@ -5892,7 +5892,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 client4_0_rchecksum(call_frame_t *frame, xlator_t *this, void *data)
 {
     clnt_args_t *args = NULL;

@@ -53,10 +53,6 @@ struct mnt3_export *
 mnt3_mntpath_to_export(struct mount3_state *ms, const char *dirpath,
                        gf_boolean_t export_parsing_match);
 
-extern int
-mnt3svc_update_mountlist(struct mount3_state *ms, rpcsvc_request_t *req,
-                         const char *expname, const char *fullpath);
-
 int
 mnt3_authenticate_request(struct mount3_state *ms, rpcsvc_request_t *req,
                           struct nfs3_fh *fh, const char *volname,

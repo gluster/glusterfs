@@ -15,7 +15,22 @@
 #include <glusterfs/events.h>
 #include <openssl/md5.h>
 
-void
+static void
+afr_reply_copy(struct afr_reply *dst, struct afr_reply *src);
+
+static int
+afr_sh_fav_by_mtime(xlator_t *this, struct afr_reply *replies, inode_t *inode);
+
+static int
+afr_sh_fav_by_ctime(xlator_t *this, struct afr_reply *replies, inode_t *inode);
+
+static int
+afr_sh_fav_by_size(xlator_t *this, struct afr_reply *replies, inode_t *inode);
+
+static unsigned int
+afr_success_count(struct afr_reply *replies, unsigned int count);
+
+static void
 afr_heal_synctask(xlator_t *this, afr_local_t *local);
 
 int
@@ -698,7 +713,7 @@ afr_selfheal_undo_pending(call_frame_t *frame, xlator_t *this, inode_t *inode,
     return 0;
 }
 
-void
+static void
 afr_reply_copy(struct afr_reply *dst, struct afr_reply *src)
 {
     dict_t *xdata = NULL;
@@ -728,7 +743,7 @@ afr_reply_copy(struct afr_reply *dst, struct afr_reply *src)
     dst->fips_mode_rchecksum = src->fips_mode_rchecksum;
 }
 
-void
+static void
 afr_replies_copy(struct afr_reply *dst, struct afr_reply *src, int count)
 {
     int i = 0;
@@ -864,7 +879,7 @@ afr_mark_largest_file_as_source(xlator_t *this, unsigned char *sources,
     }
 }
 
-void
+static void
 afr_mark_latest_mtime_file_as_source(xlator_t *this, unsigned char *sources,
                                      struct afr_reply *replies)
 {
@@ -953,7 +968,7 @@ afr_can_decide_split_brain_source_sinks(struct afr_reply *replies,
     return _gf_true;
 }
 
-int
+static int
 afr_mark_split_brain_source_sinks_by_heal_op(
     call_frame_t *frame, xlator_t *this, unsigned char *sources,
     unsigned char *sinks, unsigned char *healed_sinks, unsigned char *locked_on,
@@ -1114,7 +1129,7 @@ afr_sh_fav_by_majority(xlator_t *this, struct afr_reply *replies,
 /*
  * afr_sh_fav_by_mtime: Choose favorite child by mtime.
  */
-int
+static int
 afr_sh_fav_by_mtime(xlator_t *this, struct afr_reply *replies, inode_t *inode)
 {
     afr_private_t *priv;
@@ -1152,7 +1167,7 @@ afr_sh_fav_by_mtime(xlator_t *this, struct afr_reply *replies, inode_t *inode)
 /*
  * afr_sh_fav_by_ctime: Choose favorite child by ctime.
  */
-int
+static int
 afr_sh_fav_by_ctime(xlator_t *this, struct afr_reply *replies, inode_t *inode)
 {
     afr_private_t *priv;
@@ -1191,7 +1206,7 @@ afr_sh_fav_by_ctime(xlator_t *this, struct afr_reply *replies, inode_t *inode)
  * afr_sh_fav_by_size: Choose favorite child by size
  * when not all files are of zero size.
  */
-int
+static int
 afr_sh_fav_by_size(xlator_t *this, struct afr_reply *replies, inode_t *inode)
 {
     afr_private_t *priv;
@@ -1535,7 +1550,7 @@ afr_does_witness_exist(xlator_t *this, uint64_t *witness)
     return _gf_false;
 }
 
-unsigned int
+static unsigned int
 afr_get_quorum_count(afr_private_t *priv)
 {
     if (priv->quorum_count == AFR_QUORUM_AUTO) {
@@ -1941,7 +1956,7 @@ afr_selfheal_unlocked_discover(call_frame_t *frame, inode_t *inode, uuid_t gfid,
                                              local->child_up, dict);
 }
 
-unsigned int
+static unsigned int
 afr_success_count(struct afr_reply *replies, unsigned int count)
 {
     int i = 0;
@@ -1953,7 +1968,7 @@ afr_success_count(struct afr_reply *replies, unsigned int count)
     return success;
 }
 
-int
+static int
 afr_selfheal_lock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int op_ret, int op_errno, dict_t *xdata)
 {
@@ -1972,7 +1987,7 @@ afr_selfheal_lock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 afr_locked_fill(call_frame_t *frame, xlator_t *this, unsigned char *locked_on)
 {
     int i = 0;
@@ -2616,7 +2631,7 @@ afr_selfheal(xlator_t *this, uuid_t gfid)
     return ret;
 }
 
-afr_local_t *
+static afr_local_t *
 __afr_dequeue_heals(afr_private_t *priv)
 {
     afr_local_t *local = NULL;
@@ -2677,7 +2692,7 @@ afr_refresh_heal_done(int ret, call_frame_t *frame, void *opaque)
     return 0;
 }
 
-void
+static void
 afr_heal_synctask(xlator_t *this, afr_local_t *local)
 {
     int ret = 0;

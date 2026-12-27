@@ -12,6 +12,9 @@
 #include <glusterfs/syncop.h>
 #include "worm-helper.h"
 
+static void
+gf_worm_deserialize_state(char *val, worm_reten_state_t *reten_state);
+
 /*Function to check whether file is read-only.
  * The input *stbuf contains the attributes of the file, which is used to check
  * the write protection bits for all the users of the file.
@@ -153,7 +156,7 @@ out:
 /*Function to lookup the current state of the WORM/Retention profile.
  * Based on the retain value and the access time of the file, the transition
  * from WORM/Retention to WORM is made.*/
-void
+static void
 gf_worm_state_lookup(xlator_t *this, gf_boolean_t fop_with_fd, void *file_ptr,
                      worm_reten_state_t *reten_state, struct iatt *stbuf)
 {
@@ -189,7 +192,7 @@ out:
 
 /*This function serializes and stores the WORM/Retention state of a file in an
  * uint64_t variable by setting the bits using the bitwise operations.*/
-void
+static void
 gf_worm_serialize_state(worm_reten_state_t *reten_state, char *val)
 {
     uint32_t state = 0;
@@ -210,7 +213,7 @@ out:
 
 /*This function deserializes the data stored in the xattr of the file and loads
  * the value to the reten_state structure.*/
-void
+static void
 gf_worm_deserialize_state(char *val, worm_reten_state_t *reten_state)
 {
     char *token = NULL;

@@ -15,42 +15,42 @@
 
 #include <glusterfs/compat-errno.h>
 
-int
+static int
 meta_default_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        const char *name, dict_t *xdata)
 {
     return default_fgetxattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        dict_t *dict, int32_t flags, dict_t *xdata)
 {
     return default_fsetxattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                       dict_t *dict, int32_t flags, dict_t *xdata)
 {
     return default_setxattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     dict_t *xdata)
 {
     return default_statfs_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd,
                       int32_t flags, dict_t *xdata)
 {
     return default_fsyncdir_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
                      dict_t *xdata)
 {
@@ -58,7 +58,7 @@ meta_default_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int
+static int
 meta_default_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     struct iatt iatt = {};
@@ -70,21 +70,21 @@ meta_default_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 meta_default_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
                    dict_t *xdata)
 {
     return default_fsync_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     META_STACK_UNWIND(flush, frame, 0, 0, xdata);
     return 0;
 }
 
-int
+static int
 meta_default_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                     struct iovec *vector, int32_t count, off_t off,
                     uint32_t flags, struct iobref *iobref, dict_t *xdata)
@@ -109,7 +109,7 @@ err:
     return default_writev_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                    off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -163,7 +163,7 @@ meta_default_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 meta_default_open(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   int32_t flags, fd_t *fd, dict_t *xdata)
 {
@@ -176,7 +176,7 @@ meta_default_open(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 meta_default_create(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     int32_t flags, mode_t mode, mode_t umask, fd_t *fd,
                     dict_t *xdata)
@@ -184,56 +184,56 @@ meta_default_create(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return default_create_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                   loc_t *newloc, dict_t *xdata)
 {
     return default_link_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                     loc_t *newloc, dict_t *xdata)
 {
     return default_rename_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
                      loc_t *loc, mode_t umask, dict_t *xdata)
 {
     return default_symlink_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                    dict_t *xdata)
 {
     return default_rmdir_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
                     dict_t *xdata)
 {
     return default_unlink_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                    mode_t umask, dict_t *xdata)
 {
     return default_mkdir_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                    dev_t rdev, mode_t umask, dict_t *xdata)
 {
     return default_mknod_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc,
                       size_t size, dict_t *xdata)
 {
@@ -269,14 +269,14 @@ meta_default_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 meta_default_access(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     int32_t mask, dict_t *xdata)
 {
     return default_access_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        off_t offset, dict_t *xdata)
 {
@@ -289,49 +289,49 @@ meta_default_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 meta_default_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                       const char *name, dict_t *xdata)
 {
     return default_getxattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
                      gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
     return default_xattrop_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                       gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
     return default_fxattrop_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                          const char *name, dict_t *xdata)
 {
     return default_removexattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                           const char *name, dict_t *xdata)
 {
     return default_fremovexattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
                 struct gf_flock *lock, dict_t *xdata)
 {
     return default_lk_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                      loc_t *loc, int32_t cmd, struct gf_flock *lock,
                      dict_t *xdata)
@@ -339,7 +339,7 @@ meta_default_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return default_inodelk_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                       fd_t *fd, int32_t cmd, struct gf_flock *lock,
                       dict_t *xdata)
@@ -347,7 +347,7 @@ meta_default_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return default_finodelk_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                      loc_t *loc, const char *basename, entrylk_cmd cmd,
                      entrylk_type type, dict_t *xdata)
@@ -355,7 +355,7 @@ meta_default_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return default_entrylk_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                       fd_t *fd, const char *basename, entrylk_cmd cmd,
                       entrylk_type type, dict_t *xdata)
@@ -363,14 +363,14 @@ meta_default_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return default_fentrylk_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        off_t offset, int32_t len, dict_t *xdata)
 {
     return default_rchecksum_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                      off_t off, dict_t *xdata)
 {
@@ -448,21 +448,21 @@ err:
     return 0;
 }
 
-int
+static int
 meta_default_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd,
                       size_t size, off_t off, dict_t *xdata)
 {
     return meta_default_readdir(frame, this, fd, size, off, xdata);
 }
 
-int
+static int
 meta_default_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                      struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
     return default_setattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc,
                       off_t offset, dict_t *xdata)
 {
@@ -475,7 +475,7 @@ meta_default_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 meta_default_stat(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   dict_t *xdata)
 {
@@ -488,7 +488,7 @@ meta_default_stat(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 meta_default_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc,
                     dict_t *xdata)
 {
@@ -542,14 +542,14 @@ hook:
     return 0;
 }
 
-int
+static int
 meta_default_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                       struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
     return default_fsetattr_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        int32_t keep_size, off_t offset, size_t len,
                        dict_t *xdata)
@@ -557,14 +557,14 @@ meta_default_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return default_fallocate_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_discard(call_frame_t *frame, xlator_t *this, fd_t *fd,
                      off_t offset, size_t len, dict_t *xdata)
 {
     return default_discard_failure_cbk(frame, EPERM);
 }
 
-int
+static int
 meta_default_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd,
                       off_t offset, off_t len, dict_t *xdata)
 {

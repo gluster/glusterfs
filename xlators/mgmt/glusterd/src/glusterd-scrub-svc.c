@@ -15,6 +15,12 @@
 #include "glusterd-scrub-svc.h"
 #include "glusterd-svc-helper.h"
 
+static int
+glusterd_scrubsvc_manager(glusterd_svc_t *svc, void *data, int flags);
+
+static int
+glusterd_scrubsvc_stop(glusterd_svc_t *svc, int sig);
+
 char *scrub_svc_name = "scrub";
 
 void
@@ -25,7 +31,7 @@ glusterd_scrubsvc_build(glusterd_svc_t *svc)
     svc->stop = glusterd_scrubsvc_stop;
 }
 
-int
+static int
 glusterd_scrubsvc_init(glusterd_svc_t *svc)
 {
     return glusterd_svc_init(svc, scrub_svc_name);
@@ -60,7 +66,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_scrubsvc_manager(glusterd_svc_t *svc, void *data, int flags)
 {
     int ret = -EINVAL;
@@ -109,7 +115,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_scrubsvc_stop(glusterd_svc_t *svc, int sig)
 {
     return glusterd_svc_stop(svc, sig);

@@ -95,7 +95,7 @@ out:
     return subvol;
 }
 
-int
+static int
 switch_local_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                         int op_ret, int op_errno, inode_t *inode,
                         struct iatt *stbuf, dict_t *xattr,
@@ -212,7 +212,7 @@ err:
     return 0;
 }
 
-int
+static int
 switch_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc,
               dict_t *xattr_req)
 {
@@ -348,7 +348,7 @@ err:
     return 0;
 }
 
-int
+static int
 switch_create_linkfile_create_cbk(call_frame_t *frame, void *cookie,
                                   xlator_t *this, int op_ret, int op_errno,
                                   inode_t *inode, struct iatt *stbuf,
@@ -375,7 +375,7 @@ err:
     return 0;
 }
 
-int
+static int
 switch_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
               mode_t mode, mode_t umask, fd_t *fd, dict_t *params)
 {
@@ -440,7 +440,7 @@ err:
     return 0;
 }
 
-int
+static int
 switch_mknod_linkfile_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                           int op_ret, int op_errno, inode_t *inode,
                           struct iatt *stbuf, struct iatt *preparent,
@@ -469,7 +469,7 @@ err:
     return 0;
 }
 
-int
+static int
 switch_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
              dev_t rdev, mode_t umask, dict_t *params)
 {
@@ -536,7 +536,7 @@ err:
     return 0;
 }
 
-void
+static void
 switch_fini(xlator_t *this)
 {
     dht_conf_t *conf = NULL;
@@ -559,7 +559,7 @@ switch_fini(xlator_t *this)
     dht_fini(this);
 }
 
-int
+static int
 set_switch_pattern(xlator_t *this, dht_conf_t *conf, const char *pattern_str)
 {
     int flag = 0;
@@ -802,7 +802,7 @@ err:
     return -1;
 }
 
-int32_t
+static int32_t
 switch_init(xlator_t *this)
 {
     dht_conf_t *conf = NULL;

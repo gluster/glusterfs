@@ -11,6 +11,10 @@
 #include "snapview-client.h"
 #include <glusterfs/inode.h>
 
+static int
+gf_svc_special_dir_revalidate_lookup(call_frame_t *frame, xlator_t *this,
+                                     dict_t *xdata);
+
 static void
 svc_local_free(svc_local_t *local)
 {
@@ -1810,7 +1814,7 @@ out:
     return 0;
 }
 
-int
+static int
 gf_svc_special_dir_revalidate_lookup(call_frame_t *frame, xlator_t *this,
                                      dict_t *xdata)
 {
@@ -2484,7 +2488,7 @@ out:
  * option to be configurable. That option is for those
  * consumers who know what they are doing.
  **/
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     svc_private_t *priv = NULL;
@@ -2546,7 +2550,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int32_t ret = -1;
@@ -2563,7 +2567,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     svc_private_t *private = NULL;
@@ -2656,7 +2660,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     svc_private_t *priv = NULL;
@@ -2681,7 +2685,7 @@ fini(xlator_t *this)
     return;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     xlator_t *subvol = NULL;

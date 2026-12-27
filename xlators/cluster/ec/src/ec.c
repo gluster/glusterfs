@@ -42,7 +42,7 @@ static char *ec_read_policies[EC_READ_POLICY_MAX + 1] = {
         }                                                                      \
     } while (0)
 
-int32_t
+static int32_t
 ec_parse_options(xlator_t *this)
 {
     ec_t *ec = this->private;
@@ -82,7 +82,7 @@ out:
     return error;
 }
 
-int32_t
+static int32_t
 ec_prepare_childs(xlator_t *this)
 {
     ec_t *ec = this->private;
@@ -141,13 +141,13 @@ out:
     return ret;
 }
 
-int
+static int
 ec_subvol_to_subvol_id_transform(ec_t *ec, dict_t *leaf_to_subvolid)
 {
     return dict_foreach(leaf_to_subvolid, _subvol_to_subvolid, ec);
 }
 
-void
+static void
 __ec_destroy_private(xlator_t *this)
 {
     ec_t *ec = this->private;
@@ -201,7 +201,7 @@ __ec_destroy_private(xlator_t *this)
     }
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     if (xlator_mem_acct_init(this, ec_mt_end) != 0) {
@@ -215,7 +215,7 @@ mem_acct_init(xlator_t *this)
     return 0;
 }
 
-void
+static void
 ec_configure_background_heal_opts(ec_t *ec, int background_heals,
                                   int heal_wait_qlen)
 {
@@ -227,7 +227,7 @@ ec_configure_background_heal_opts(ec_t *ec, int background_heals,
     ec->background_heals = background_heals;
 }
 
-int
+static int
 ec_assign_read_policy(ec_t *ec, char *read_policy)
 {
     int read_policy_idx = -1;
@@ -240,7 +240,7 @@ ec_assign_read_policy(ec_t *ec, char *read_policy)
     return 0;
 }
 
-int32_t
+static int32_t
 reconfigure(xlator_t *this, dict_t *options)
 {
     ec_t *ec = this->private;
@@ -299,7 +299,7 @@ failed:
     return ret;
 }
 
-glusterfs_event_t
+static glusterfs_event_t
 ec_get_event_from_state(ec_t *ec)
 {
     int down_count = 0;
@@ -321,7 +321,7 @@ ec_get_event_from_state(ec_t *ec)
     return GF_EVENT_MAXVAL;
 }
 
-void
+static void
 ec_up(xlator_t *this, ec_t *ec)
 {
     char str1[32], str2[32];
@@ -340,7 +340,7 @@ ec_up(xlator_t *this, ec_t *ec)
     gf_event(EVENT_EC_MIN_BRICKS_UP, "subvol=%s", this->name);
 }
 
-void
+static void
 ec_down(xlator_t *this, ec_t *ec)
 {
     char str1[32], str2[32];
@@ -359,7 +359,7 @@ ec_down(xlator_t *this, ec_t *ec)
     gf_event(EVENT_EC_MIN_BRICKS_NOT_UP, "subvol=%s", this->name);
 }
 
-void
+static void
 ec_notify_cbk(void *data)
 {
     ec_t *ec = data;
@@ -417,7 +417,7 @@ unlock:
     }
 }
 
-void
+static void
 ec_launch_notify_timer(xlator_t *this, ec_t *ec)
 {
     struct timespec delay = {
@@ -435,7 +435,7 @@ ec_launch_notify_timer(xlator_t *this, ec_t *ec)
     }
 }
 
-gf_boolean_t
+static gf_boolean_t
 ec_disable_delays(ec_t *ec)
 {
     ec->shutdown = _gf_true;
@@ -443,7 +443,7 @@ ec_disable_delays(ec_t *ec)
     return __ec_is_last_fop(ec);
 }
 
-void
+static void
 ec_cleanup_healer_object(ec_t *ec)
 {
     struct subvol_healer *healer = NULL;
@@ -567,7 +567,7 @@ ec_upcall(ec_t *ec, struct gf_upcall *upcall)
     }
 }
 
-int32_t
+static int32_t
 ec_notify(xlator_t *this, int32_t event, void *data, void *data2)
 {
     ec_t *ec = this->private;
@@ -684,7 +684,7 @@ out:
     return error;
 }
 
-int32_t
+static int32_t
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     int ret = -1;
@@ -736,7 +736,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     ec_t *ec = NULL;
@@ -870,14 +870,14 @@ failed:
     return -1;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     ec_selfheal_daemon_fini(this);
     __ec_destroy_private(this);
 }
 
-int32_t
+static int32_t
 ec_gf_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
              dict_t *xdata)
 {
@@ -887,7 +887,7 @@ ec_gf_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
              mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -897,7 +897,7 @@ ec_gf_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
               size_t len, dict_t *xdata)
 {
@@ -907,7 +907,7 @@ ec_gf_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
               loc_t *loc, const char *basename, entrylk_cmd cmd,
               entrylk_type type, dict_t *xdata)
@@ -922,7 +922,7 @@ ec_gf_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                fd_t *fd, const char *basename, entrylk_cmd cmd,
                entrylk_type type, dict_t *xdata)
@@ -937,7 +937,7 @@ ec_gf_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
                 off_t offset, size_t len, dict_t *xdata)
 {
@@ -947,7 +947,7 @@ ec_gf_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     ec_flush(frame, this, -1, EC_MINIMUM_MIN, default_flush_cbk, NULL, fd,
@@ -956,7 +956,7 @@ ec_gf_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
             dict_t *xdata)
 {
@@ -966,7 +966,7 @@ ec_gf_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
                dict_t *xdata)
 {
@@ -976,7 +976,7 @@ ec_gf_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
     return 0;
 }
 
-int
+static int
 ec_marker_populate_args(call_frame_t *frame, int type, int *gauge,
                         xlator_t **subvols)
 {
@@ -994,7 +994,7 @@ ec_marker_populate_args(call_frame_t *frame, int type, int *gauge,
     return ec->nodes;
 }
 
-int32_t
+static int32_t
 ec_handle_heal_commands(call_frame_t *frame, xlator_t *this, loc_t *loc,
                         const char *name, dict_t *xdata)
 {
@@ -1016,7 +1016,7 @@ ec_handle_heal_commands(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -1050,7 +1050,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -1067,7 +1067,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
               loc_t *loc, int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -1082,7 +1082,7 @@ ec_gf_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                fd_t *fd, int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -1096,7 +1096,7 @@ ec_gf_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
            dict_t *xdata)
 {
@@ -1106,7 +1106,7 @@ ec_gf_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
          struct gf_flock *flock, dict_t *xdata)
 {
@@ -1120,7 +1120,7 @@ ec_gf_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     ec_lookup(frame, this, -1, EC_MINIMUM_MIN, default_lookup_cbk, NULL, loc,
@@ -1129,7 +1129,7 @@ ec_gf_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             mode_t umask, dict_t *xdata)
 {
@@ -1139,7 +1139,7 @@ ec_gf_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -1149,7 +1149,7 @@ ec_gf_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
            fd_t *fd, dict_t *xdata)
 {
@@ -1159,7 +1159,7 @@ ec_gf_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
               dict_t *xdata)
 {
@@ -1169,7 +1169,7 @@ ec_gf_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t offset, dict_t *xdata)
 {
@@ -1179,7 +1179,7 @@ ec_gf_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                off_t offset, dict_t *xdata)
 {
@@ -1189,7 +1189,7 @@ ec_gf_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
                dict_t *xdata)
 {
@@ -1199,7 +1199,7 @@ ec_gf_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -1209,7 +1209,7 @@ ec_gf_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   const char *name, dict_t *xdata)
 {
@@ -1226,7 +1226,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    const char *name, dict_t *xdata)
 {
@@ -1243,7 +1243,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
              dict_t *xdata)
 {
@@ -1253,7 +1253,7 @@ ec_gf_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
             dict_t *xdata)
 {
@@ -1263,7 +1263,7 @@ ec_gf_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
               struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -1273,7 +1273,7 @@ ec_gf_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -1283,7 +1283,7 @@ ec_gf_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_handle_readmask(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    dict_t *dict, int32_t flags, dict_t *xdata)
 {
@@ -1335,7 +1335,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                int32_t flags, dict_t *xdata)
 {
@@ -1355,7 +1355,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                 int32_t flags, dict_t *xdata)
 {
@@ -1372,7 +1372,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     ec_stat(frame, this, -1, EC_MINIMUM_MIN, default_stat_cbk, NULL, loc,
@@ -1381,7 +1381,7 @@ ec_gf_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     ec_fstat(frame, this, -1, EC_MINIMUM_MIN, default_fstat_cbk, NULL, fd,
@@ -1390,7 +1390,7 @@ ec_gf_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     ec_statfs(frame, this, -1, EC_MINIMUM_MIN, default_statfs_cbk, NULL, loc,
@@ -1399,7 +1399,7 @@ ec_gf_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
               loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -1409,7 +1409,7 @@ ec_gf_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                dict_t *xdata)
 {
@@ -1419,7 +1419,7 @@ ec_gf_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 dict_t *xdata)
 {
@@ -1429,7 +1429,7 @@ ec_gf_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
              dict_t *xdata)
 {
@@ -1439,7 +1439,7 @@ ec_gf_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
              struct iovec *vector, int32_t count, off_t offset, uint32_t flags,
              struct iobref *iobref, dict_t *xdata)
@@ -1450,7 +1450,7 @@ ec_gf_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
               gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -1460,7 +1460,7 @@ ec_gf_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -1470,7 +1470,7 @@ ec_gf_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                off_t len, dict_t *xdata)
 {
@@ -1479,7 +1479,7 @@ ec_gf_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            gf_seek_what_t what, dict_t *xdata)
 {
@@ -1489,14 +1489,14 @@ ec_gf_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_ipc(call_frame_t *frame, xlator_t *this, int32_t op, dict_t *xdata)
 {
     ec_ipc(frame, this, -1, EC_MINIMUM_MIN, default_ipc_cbk, NULL, op, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t value = 0;
@@ -1513,7 +1513,7 @@ ec_gf_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-void
+static void
 ec_gf_release_fd(xlator_t *this, fd_t *fd)
 {
     ec_fd_t *ctx = NULL;
@@ -1525,7 +1525,7 @@ ec_gf_release_fd(xlator_t *this, fd_t *fd)
     }
 }
 
-int32_t
+static int32_t
 ec_gf_release(xlator_t *this, fd_t *fd)
 {
     ec_gf_release_fd(this, fd);
@@ -1533,7 +1533,7 @@ ec_gf_release(xlator_t *this, fd_t *fd)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_gf_releasedir(xlator_t *this, fd_t *fd)
 {
     ec_gf_release_fd(this, fd);
@@ -1541,7 +1541,7 @@ ec_gf_releasedir(xlator_t *this, fd_t *fd)
     return 0;
 }
 
-int32_t
+static int32_t
 ec_dump_private(xlator_t *this)
 {
     ec_t *ec = NULL;

@@ -16,7 +16,11 @@
 #include <assert.h>
 #include <sys/time.h>
 #include "io-cache-messages.h"
-char
+
+static ioc_waitq_t *
+__ioc_page_error(ioc_page_t *page, int32_t op_ret, int32_t op_errno);
+
+static char
 ioc_empty(struct ioc_cache *cache)
 {
     char is_empty = -1;
@@ -144,7 +148,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 __ioc_inode_prune(ioc_inode_t *curr, uint64_t *size_pruned,
                   uint64_t size_to_prune, uint32_t index)
 {
@@ -397,7 +401,7 @@ ioc_waitq_return(ioc_waitq_t *waitq)
     }
 }
 
-int
+static int
 ioc_fault_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iovec *vector, int32_t count,
               struct iatt *stbuf, struct iobref *iobref, dict_t *xdata)
@@ -634,7 +638,7 @@ err:
     }
 }
 
-int32_t
+static int32_t
 __ioc_frame_fill(ioc_page_t *page, call_frame_t *frame, off_t offset,
                  size_t size, int32_t op_errno)
 {
@@ -957,7 +961,7 @@ out:
  * @op_errno:
  *
  */
-ioc_waitq_t *
+static ioc_waitq_t *
 __ioc_page_error(ioc_page_t *page, int32_t op_ret, int32_t op_errno)
 {
     ioc_waitq_t *waitq = NULL, *trav = NULL;

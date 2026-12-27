@@ -80,9 +80,6 @@ glusterd_mgmt_v3_release_peer_locks(glusterd_op_t op, dict_t *dict,
                                     gf_boolean_t is_acquired,
                                     uint32_t txn_generation);
 
-int32_t
-glusterd_multiple_mgmt_v3_unlock(dict_t *dict, uuid_t uuid);
-
 int
 glusterd_reset_brick_prevalidate(dict_t *dict, char **op_errstr,
                                  dict_t *rsp_dict);

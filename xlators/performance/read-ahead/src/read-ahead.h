@@ -111,14 +111,9 @@ ra_page_fault(ra_file_t *file, call_frame_t *frame, off_t offset);
 void
 ra_wait_on_page(ra_page_t *page, call_frame_t *frame);
 
-ra_waitq_t *
-ra_page_wakeup(ra_page_t *page);
-
 void
 ra_page_flush(ra_page_t *page);
 
-ra_waitq_t *
-ra_page_error(ra_page_t *page, int32_t op_ret, int32_t op_errno);
 void
 ra_page_purge(ra_page_t *page);
 

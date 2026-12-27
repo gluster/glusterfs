@@ -15,6 +15,10 @@
 #include <sys/time.h>
 #include <glusterfs/events.h>
 
+static xlator_t *
+dht_subvol_maxspace_nonzeroinode(xlator_t *this, xlator_t *subvol,
+                                 dht_layout_t *layout);
+
 static int
 dht_du_info_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                 int op_errno, struct statvfs *statvfs, dict_t *xdata)
@@ -456,7 +460,7 @@ dht_subvol_with_free_space_inodes(xlator_t *this, xlator_t *subvol,
 }
 
 /* Get subvol which has at least one inode and maximum space */
-xlator_t *
+static xlator_t *
 dht_subvol_maxspace_nonzeroinode(xlator_t *this, xlator_t *subvol,
                                  dht_layout_t *layout)
 {

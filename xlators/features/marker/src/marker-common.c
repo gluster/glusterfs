@@ -10,7 +10,7 @@
 #include <fnmatch.h>
 #include "marker-common.h"
 
-marker_inode_ctx_t *
+static marker_inode_ctx_t *
 marker_inode_ctx_new(void)
 {
     marker_inode_ctx_t *ctx = NULL;

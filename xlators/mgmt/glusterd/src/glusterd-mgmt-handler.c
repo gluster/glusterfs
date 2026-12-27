@@ -1023,7 +1023,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_handle_mgmt_v3_lock(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, glusterd_handle_mgmt_v3_lock_fn);
@@ -1059,7 +1059,7 @@ glusterd_handle_post_validate(rpcsvc_request_t *req)
     return glusterd_big_locked_handler(req, glusterd_handle_post_validate_fn);
 }
 
-int
+static int
 glusterd_handle_mgmt_v3_unlock(rpcsvc_request_t *req)
 {
     return glusterd_big_locked_handler(req, glusterd_handle_mgmt_v3_unlock_fn);

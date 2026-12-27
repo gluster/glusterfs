@@ -71,7 +71,7 @@ dht_selfheal_unlock_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 dht_selfheal_dir_finish(call_frame_t *frame, int ret, int invoke_cbk)
 {
     dht_local_t *local = NULL, *lock_local = NULL;
@@ -155,7 +155,7 @@ dht_refresh_layout_done(call_frame_t *frame)
     return 0;
 }
 
-int
+static int
 dht_refresh_layout_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                        int op_ret, int op_errno, inode_t *inode,
                        struct iatt *stbuf, dict_t *xattr,
@@ -381,7 +381,7 @@ out:
     return fixit;
 }
 
-int
+static int
 dht_layout_span(dht_layout_t *layout)
 {
     int i = 0, count = 0;
@@ -421,7 +421,7 @@ out:
     return count;
 }
 
-dht_distribution_type_t
+static dht_distribution_type_t
 dht_distribution_type(xlator_t *this, dht_layout_t *layout)
 {
     dht_distribution_type_t type = GF_DHT_EQUAL_DISTRIBUTION;
@@ -452,7 +452,7 @@ out:
     return type;
 }
 
-gf_boolean_t
+static gf_boolean_t
 dht_should_fix_layout(call_frame_t *frame, dht_layout_t **inmem,
                       dht_layout_t **ondisk)
 {
@@ -926,7 +926,7 @@ out:
     return 0;
 }
 
-int
+static int
 dht_selfheal_dir_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                              int op_ret, int op_errno, struct iatt *statpre,
                              struct iatt *statpost, dict_t *xdata)

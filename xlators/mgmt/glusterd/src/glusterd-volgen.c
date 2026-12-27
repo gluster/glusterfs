@@ -737,7 +737,7 @@ glusterd_check_globaloption(char *key)
     return _gf_false;
 }
 
-gf_boolean_t
+static gf_boolean_t
 glusterd_check_localoption(char *key)
 {
     char *completion = NULL;
@@ -2610,7 +2610,7 @@ add_graph:
         return -1;
 }
 
-int
+static int
 check_and_add_debug_xl(volgen_graph_t *graph, dict_t *set_dict, char *volname,
                        char *xlname)
 {
@@ -3533,7 +3533,7 @@ out:
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 _xl_is_client_decommissioned(xlator_t *xl, glusterd_volinfo_t *volinfo)
 {
     int ret = 0;
@@ -3566,7 +3566,7 @@ out:
     return decommissioned;
 }
 
-gf_boolean_t
+static gf_boolean_t
 _xl_has_decommissioned_clients(xlator_t *xl, glusterd_volinfo_t *volinfo)
 {
     xlator_list_t *xl_child = NULL;
@@ -4519,7 +4519,7 @@ build_client_graph(volgen_graph_t *graph, glusterd_volinfo_t *volinfo,
 
 char *gd_shd_options[] = {"!self-heal-daemon", "!heal-timeout", NULL};
 
-char *
+static char *
 gd_get_matching_option(char **options, char *option)
 {
     while (*options && strcmp(*options, option))
@@ -4943,7 +4943,7 @@ out:
     return ret;
 }
 
-int
+static int
 build_shd_graph(glusterd_volinfo_t *volinfo, volgen_graph_t *graph,
                 dict_t *mod_dict)
 {
@@ -5854,7 +5854,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_snapdsvc_generate_volfile(volgen_graph_t *graph,
                                    glusterd_volinfo_t *volinfo)
 {
@@ -6413,7 +6413,7 @@ glusterd_delete_volfile(glusterd_volinfo_t *volinfo,
     return ret;
 }
 
-int
+static int
 validate_shdopts(glusterd_volinfo_t *volinfo, dict_t *val_dict,
                  char **op_errstr)
 {
@@ -6514,7 +6514,7 @@ out:
 }
 #endif
 
-int
+static int
 validate_clientopts(glusterd_volinfo_t *volinfo, dict_t *val_dict,
                     char **op_errstr)
 {
@@ -6537,7 +6537,7 @@ validate_clientopts(glusterd_volinfo_t *volinfo, dict_t *val_dict,
     return ret;
 }
 
-int
+static int
 validate_brickopts(glusterd_volinfo_t *volinfo, glusterd_brickinfo_t *brickinfo,
                    dict_t *mod_dict, void *reconf)
 {
@@ -6580,7 +6580,7 @@ out:
     return ret;
 }
 
-int
+static int
 glusterd_validate_brickreconf(glusterd_volinfo_t *volinfo, dict_t *val_dict,
                               char **op_errstr)
 {

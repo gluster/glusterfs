@@ -214,42 +214,7 @@ int
 quota_enforcer_lookup(call_frame_t *frame, xlator_t *this, dict_t *xdata,
                       fop_lookup_cbk_t cbk);
 
-void
-_quota_enforcer_lookup(void *data);
-
 struct rpc_clnt *
 quota_enforcer_init(xlator_t *this, dict_t *options);
 
-void
-quota_log_usage(xlator_t *this, quota_inode_ctx_t *ctx, inode_t *inode,
-                int64_t delta);
-
-int
-quota_build_ancestry(inode_t *inode, quota_ancestry_built_t ancestry_cbk,
-                     void *data);
-
-void
-quota_get_limit_dir(call_frame_t *frame, inode_t *cur_inode, xlator_t *this);
-
-int32_t
-quota_check_limit(call_frame_t *frame, inode_t *inode, xlator_t *this);
-
-inode_t *
-do_quota_check_limit(call_frame_t *frame, inode_t *inode, xlator_t *this,
-                     quota_dentry_t *dentry, gf_boolean_t force);
-int
-quota_fill_inodectx(xlator_t *this, inode_t *inode, dict_t *dict, loc_t *loc,
-                    struct iatt *buf, int32_t *op_errno);
-
-int32_t
-quota_check_size_limit(call_frame_t *frame, quota_inode_ctx_t *ctx,
-                       quota_priv_t *priv, inode_t *_inode, xlator_t *this,
-                       int32_t *op_errno, int just_validated, int64_t delta,
-                       quota_local_t *local, gf_boolean_t *skip_check);
-
-int32_t
-quota_check_object_limit(call_frame_t *frame, quota_inode_ctx_t *ctx,
-                         quota_priv_t *priv, inode_t *_inode, xlator_t *this,
-                         int32_t *op_errno, int just_validated,
-                         quota_local_t *local, gf_boolean_t *skip_check);
 #endif
