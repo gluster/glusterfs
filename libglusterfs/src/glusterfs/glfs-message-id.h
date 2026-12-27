@@ -273,7 +273,7 @@
 #define GLFS_DEBUG(_dom, _msg, _num, _fields...)                               \
     do {                                                                       \
         GLFS_COPIES(_num, ##_fields)                                           \
-        _gf_log(_dom, __FILE__, __FUNCTION__, __LINE__, GF_LOG_DEBUG,          \
+        _gf_log(_dom, __FILE__, __func__, __LINE__, GF_LOG_DEBUG,              \
                 "[MSGID:DBG] " _msg " <" GLFS_FMTS(                            \
                     _num, ##_fields) ">" GLFS_DATAS(_num, ##_fields));         \
     } while (0)
@@ -281,7 +281,7 @@
 #define GLFS_TRACE(_dom, _msg, _num, _fields...)                               \
     do {                                                                       \
         GLFS_COPIES(_num, ##_fields)                                           \
-        _gf_log(_dom, __FILE__, __FUNCTION__, __LINE__, GF_LOG_TRACE,          \
+        _gf_log(_dom, __FILE__, __func__, __LINE__, GF_LOG_TRACE,              \
                 "[MSGID:TRC] " _msg " <" GLFS_FMTS(                            \
                     _num, ##_fields) ">" GLFS_NAMES(_num, ##_fields));         \
     } while (0)

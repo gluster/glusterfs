@@ -449,7 +449,7 @@ int32_t
 ns_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
          dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(rmdir, loc->inode, loc, xflags, xdata);
@@ -465,7 +465,7 @@ int32_t
 ns_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflags,
           dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(unlink, loc->inode, loc, xflags, xdata);
@@ -481,8 +481,7 @@ int32_t
 ns_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this,
-                                              newloc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, newloc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(rename, newloc->inode, oldloc, newloc, xdata);
@@ -498,8 +497,7 @@ int32_t
 ns_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
         dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this,
-                                              newloc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, newloc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(link, newloc->inode, oldloc, newloc, xdata);
@@ -515,7 +513,7 @@ int32_t
 ns_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          mode_t umask, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(mkdir, loc->inode, loc, mode, umask, xdata);
@@ -531,7 +529,7 @@ int32_t
 ns_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
            loc_t *loc, mode_t umask, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(symlink, loc->inode, linkname, loc, umask,
@@ -548,7 +546,7 @@ int32_t
 ns_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          dev_t dev, mode_t umask, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(mknod, loc->inode, loc, mode, dev, umask, xdata);
@@ -564,7 +562,7 @@ int32_t
 ns_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
           mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(create, loc->inode, loc, flags, mode, umask, fd,
                                xdata);
@@ -581,7 +579,7 @@ int32_t
 ns_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fsetattr, fd->inode, fd, stbuf, valid, xdata);
@@ -597,7 +595,7 @@ int32_t
 ns_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
            int32_t valid, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(setattr, loc->inode, loc, stbuf, valid, xdata);
@@ -613,7 +611,7 @@ int32_t
 ns_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fremovexattr, fd->inode, fd, name, xdata);
@@ -629,7 +627,7 @@ int32_t
 ns_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(removexattr, loc->inode, loc, name, xdata);
@@ -645,7 +643,7 @@ int32_t
 ns_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
             int32_t flags, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(setxattr, loc->inode, loc, dict, flags, xdata);
@@ -661,7 +659,7 @@ int32_t
 ns_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
              int32_t flags, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fsetxattr, fd->inode, fd, dict, flags, xdata);
@@ -677,7 +675,7 @@ int32_t
 ns_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(truncate, loc->inode, loc, offset, xdata);
@@ -693,7 +691,7 @@ int32_t
 ns_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(ftruncate, fd->inode, fd, offset, xdata);
@@ -710,7 +708,7 @@ ns_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(writev, fd->inode, fd, vector, count, offset,
@@ -727,7 +725,7 @@ wind:
 int32_t
 ns_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(lookup, loc->inode, loc, xdata);
@@ -742,7 +740,7 @@ wind:
 int32_t
 ns_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(stat, loc->inode, loc, xdata);
@@ -757,7 +755,7 @@ wind:
 int32_t
 ns_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fstat, fd->inode, fd, xdata);
@@ -773,7 +771,7 @@ int32_t
 ns_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
             dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(readlink, loc->inode, loc, size, xdata);
@@ -789,7 +787,7 @@ int32_t
 ns_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
           dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(access, loc->inode, loc, mask, xdata);
@@ -805,7 +803,7 @@ int32_t
 ns_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
         fd_t *fd, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(open, fd->inode, loc, flags, fd, xdata);
@@ -821,7 +819,7 @@ int32_t
 ns_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(readv, fd->inode, fd, size, offset, flags,
@@ -837,7 +835,7 @@ wind:
 int32_t
 ns_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(flush, fd->inode, fd, xdata);
@@ -853,7 +851,7 @@ int32_t
 ns_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
          dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fsync, fd->inode, fd, datasync, xdata);
@@ -869,7 +867,7 @@ int32_t
 ns_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
            dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(opendir, loc->inode, loc, fd, xdata);
@@ -886,7 +884,7 @@ ns_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
             dict_t *xdata)
 
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fsyncdir, fd->inode, fd, datasync, xdata);
@@ -902,7 +900,7 @@ int32_t
 ns_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              int32_t len, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(rchecksum, fd->inode, fd, offset, len, xdata);
@@ -917,7 +915,7 @@ wind:
 int32_t
 ns_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(statfs, loc->inode, loc, xdata);
@@ -933,7 +931,7 @@ int32_t
 ns_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
            int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(inodelk, loc->inode, volume, loc, cmd, flock,
@@ -951,7 +949,7 @@ int32_t
 ns_finodelk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(finodelk, fd->inode, volume, fd, cmd, flock,
@@ -970,7 +968,7 @@ ns_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
            const char *basename, entrylk_cmd cmd, entrylk_type type,
            dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(entrylk, loc->inode, volume, loc, basename, cmd,
@@ -989,7 +987,7 @@ ns_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             const char *basename, entrylk_cmd cmd, entrylk_type type,
             dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fentrylk, fd->inode, volume, fd, basename, cmd,
@@ -1007,7 +1005,7 @@ int32_t
 ns_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
              dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fgetxattr, fd->inode, fd, name, xdata);
@@ -1023,7 +1021,7 @@ int32_t
 ns_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
             dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(getxattr, loc->inode, loc, name, xdata);
@@ -1039,7 +1037,7 @@ int32_t
 ns_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
       struct gf_flock *flock, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(lk, fd->inode, fd, cmd, flock, xdata);
@@ -1055,7 +1053,7 @@ int32_t
 ns_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
            off_t offset, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(readdir, fd->inode, fd, size, offset, xdata);
@@ -1072,7 +1070,7 @@ int32_t
 ns_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, dict_t *dict)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(readdirp, fd->inode, fd, size, offset, dict);
@@ -1088,7 +1086,7 @@ int32_t
 ns_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
            gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_loc(__FUNCTION__, frame, this, loc);
+    path_parse_result_t ret = set_ns_from_loc(__func__, frame, this, loc);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(xattrop, loc->inode, loc, flags, dict, xdata);
@@ -1105,7 +1103,7 @@ int32_t
 ns_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
             gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fxattrop, fd->inode, fd, flags, dict, xdata);
@@ -1130,7 +1128,7 @@ int32_t
 ns_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
              off_t offset, size_t len, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(fallocate, fd->inode, fd, keep_size, offset, len,
@@ -1148,7 +1146,7 @@ int32_t
 ns_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            size_t len, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(discard, fd->inode, fd, offset, len, xdata);
@@ -1164,7 +1162,7 @@ int32_t
 ns_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             off_t len, dict_t *xdata)
 {
-    path_parse_result_t ret = set_ns_from_fd(__FUNCTION__, frame, this, fd);
+    path_parse_result_t ret = set_ns_from_fd(__func__, frame, this, fd);
 
     if (ret == PATH_PARSE_RESULT_IS_GFID) {
         GET_ANCESTRY_PATH_WIND(zerofill, fd->inode, fd, offset, len, xdata);

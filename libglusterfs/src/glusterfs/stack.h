@@ -310,7 +310,7 @@ get_the_pt_fop(void *base_fop, int fop_idx)
         _new->cookie = ((has_cookie == 1) ? (void *)(cky) : (void *)_new);     \
         _new->this = obj;                                                      \
         _new->ret = (ret_fn_t)tmp_cbk;                                         \
-        _new->wind_from = __FUNCTION__;                                        \
+        _new->wind_from = __func__;                                            \
         _new->wind_to = #fn;                                                   \
         _new->unwind_to = #rfn;                                                \
         LOCK(&frame->root->stack_lock);                                        \
@@ -380,7 +380,7 @@ get_the_pt_fop(void *base_fop, int fop_idx)
         UNLOCK(&frame->root->stack_lock);                                      \
         THIS = _parent->this;                                                  \
         frame->complete = _gf_true;                                            \
-        frame->unwind_from = __FUNCTION__;                                     \
+        frame->unwind_from = __func__;                                         \
         if (frame->this->ctx->measure_latency) {                               \
             timespec_now(&frame->end);                                         \
             /* required for top most xlator */                                 \

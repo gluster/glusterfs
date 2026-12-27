@@ -196,7 +196,7 @@ _gf_log_eh(const char *function, const char *fmt, ...)
 /* Interface to log messages with message IDs */
 #define gf_msg(dom, level, errnum, msgid, fmt...)                              \
     do {                                                                       \
-        _gf_msg(dom, __FILE__, __FUNCTION__, __LINE__, level, errnum, 0,       \
+        _gf_msg(dom, __FILE__, __func__, __LINE__, level, errnum, 0,           \
                 msgid, ##fmt);                                                 \
     } while (0)
 
@@ -218,47 +218,46 @@ _gf_log_eh(const char *function, const char *fmt, ...)
 
 #define gf_msg_callingfn(dom, level, errnum, msgid, fmt...)                    \
     do {                                                                       \
-        _gf_msg(dom, __FILE__, __FUNCTION__, __LINE__, level, errnum, 1,       \
+        _gf_msg(dom, __FILE__, __func__, __LINE__, level, errnum, 1,           \
                 msgid, ##fmt);                                                 \
     } while (0)
 
 /* No malloc or calloc should be called in this function */
 #define gf_msg_nomem(dom, level, size)                                         \
     do {                                                                       \
-        _gf_msg_nomem(dom, __FILE__, __FUNCTION__, __LINE__, level, size);     \
+        _gf_msg_nomem(dom, __FILE__, __func__, __LINE__, level, size);         \
     } while (0)
 
 /* Debug or trace messages do not need message IDs as these are more developer
  * related. Hence, the following abstractions are provided for the same */
 #define gf_msg_debug(dom, errnum, fmt...)                                      \
     do {                                                                       \
-        _gf_msg(dom, __FILE__, __FUNCTION__, __LINE__, GF_LOG_DEBUG, errnum,   \
-                0, 0, ##fmt);                                                  \
+        _gf_msg(dom, __FILE__, __func__, __LINE__, GF_LOG_DEBUG, errnum, 0,    \
+                0, ##fmt);                                                     \
     } while (0)
 
 #define gf_msg_trace(dom, errnum, fmt...)                                      \
     do {                                                                       \
-        _gf_msg(dom, __FILE__, __FUNCTION__, __LINE__, GF_LOG_TRACE, errnum,   \
-                0, 0, ##fmt);                                                  \
+        _gf_msg(dom, __FILE__, __func__, __LINE__, GF_LOG_TRACE, errnum, 0,    \
+                0, ##fmt);                                                     \
     } while (0)
 
 #define gf_log(dom, level, fmt...)                                             \
     do {                                                                       \
         FMT_WARN(fmt);                                                         \
-        _gf_log(dom, __FILE__, __FUNCTION__, __LINE__, level, ##fmt);          \
+        _gf_log(dom, __FILE__, __func__, __LINE__, level, ##fmt);              \
     } while (0)
 
 #define gf_log_eh(fmt...)                                                      \
     do {                                                                       \
         FMT_WARN(fmt);                                                         \
-        _gf_log_eh(__FUNCTION__, ##fmt);                                       \
+        _gf_log_eh(__func__, ##fmt);                                           \
     } while (0)
 
 #define gf_log_callingfn(dom, level, fmt...)                                   \
     do {                                                                       \
         FMT_WARN(fmt);                                                         \
-        _gf_log_callingfn(dom, __FILE__, __FUNCTION__, __LINE__, level,        \
-                          ##fmt);                                              \
+        _gf_log_callingfn(dom, __FILE__, __func__, __LINE__, level, ##fmt);    \
     } while (0)
 
 /* Log once in GF_UNIVERSAL_ANSWER times */
@@ -338,8 +337,8 @@ _gf_smsg(const char *domain, const char *file, const char *function,
 /* Interface to log messages with message IDs */
 #define gf_smsg(dom, level, errnum, msgid, event...)                           \
     do {                                                                       \
-        _gf_smsg(dom, __FILE__, __FUNCTION__, __LINE__, level, errnum, 0,      \
-                 msgid, msgid##_STR, ##event);                                 \
+        _gf_smsg(dom, __FILE__, __func__, __LINE__, level, errnum, 0, msgid,   \
+                 msgid##_STR, ##event);                                        \
     } while (0)
 
 /* Logging macro for messages created by GLFS_NEW(). It uses the same logic as
@@ -348,7 +347,7 @@ _gf_smsg(const char *domain, const char *file, const char *function,
     do {                                                                       \
         if (global_ctx->log.loglevel >= (_lvl)) {                              \
             typeof(_data) __log_data = _data;                                  \
-            __log_data._process(_name, __FILE__, __FUNCTION__, __LINE__, _lvl, \
+            __log_data._process(_name, __FILE__, __func__, __LINE__, _lvl,     \
                                 &__log_data);                                  \
         }                                                                      \
     } while (0)
