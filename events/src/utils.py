@@ -198,7 +198,7 @@ def autoload_webhooks():
 
 
 def base64_urlencode(inp):
-    return base64.urlsafe_b64encode(inp).replace("=", "").strip()
+    return base64.urlsafe_b64encode(inp).decode().replace("=", "").strip()
 
 
 def get_jwt_token(secret, event_type, event_ts, jwt_expiry_time_seconds=60):
@@ -211,10 +211,12 @@ def get_jwt_token(secret, event_type, event_ts, jwt_expiry_time_seconds=60):
     }
     header = '{"alg":"HS256","typ":"JWT"}'
     payload = json.dumps(payload, separators=(',', ':'), sort_keys=True)
-    msg = base64_urlencode(header) + "." + base64_urlencode(payload)
+    msg = "%s.%s" % (base64_urlencode(header.encode()),
+                     base64_urlencode(payload.encode()))
     return "%s.%s" % (
         msg,
-        base64_urlencode(hmac.HMAC(str(secret), msg, sha256).digest())
+        base64_urlencode(hmac.HMAC(secret.encode(), msg.encode(),
+                                   sha256).digest())
     )
 
 
