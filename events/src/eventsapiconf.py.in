@@ -37,6 +37,7 @@ WEBHOOKS_FILE_TO_SYNC = "/events/webhooks.json"
 WEBHOOKS_FILE = get_glusterd_workdir() + WEBHOOKS_FILE_TO_SYNC
 LOG_FILE = "@localstatedir@/log/glusterfs/events.log"
 EVENTSD = "glustereventsd"
+PYTHON_SITE_PACKAGES = "@BUILD_PYTHON_SITE_PACKAGES_EXPANDED@"
 CONFIG_KEYS = ["log-level", "port", "disable-events-log"]
 BOOL_CONFIGS = ["disable-events-log"]
 INT_CONFIGS = ["port"]

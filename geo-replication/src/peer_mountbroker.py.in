@@ -3,8 +3,11 @@
 from __future__ import print_function
 
 import os
+import sys
 from errno import EEXIST, ENOENT
 
+# cliutils may be installed outside the default search path
+sys.path.append("@BUILD_PYTHON_SITE_PACKAGES_EXPANDED@")
 from gluster.cliutils import (execute, Cmd, node_output_ok,
                               node_output_notok, execute_in_peers,
                               runcli, oknotok)
