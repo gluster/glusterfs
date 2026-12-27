@@ -26,7 +26,7 @@ jobs:
       - name: Build source and binary packages
         run: |
           docker run -i --rm -v "$PWD:/src" -w /src almalinux:10 bash -ex <<'BUILD'
-          dnf -y install dnf-plugins-core epel-release rpm-build redhat-rpm-config git
+          dnf -y install dnf-plugins-core epel-release rpm-build redhat-rpm-config git createrepo_c
           dnf config-manager --set-enabled crb
           git config --global --add safe.directory /src
           # Bootstrap builddep before configure generates the versioned spec.
@@ -37,12 +37,15 @@ jobs:
           ./configure
           make dist
           rpmbuild -ba --define "_topdir /src/rpmbuild" --define "_sourcedir /src" glusterfs.spec
+          createrepo_c rpmbuild/RPMS
           BUILD
       - name: Install in a clean EL10 container
         run: |
           docker run -i --rm -v "$PWD/rpmbuild/RPMS:/rpms:ro" almalinux:10 bash -ex <<'INSTALL'
           dnf -y install epel-release
-          dnf -y --enablerepo=crb install /rpms/*/*.rpm
+          dnf -y --enablerepo=crb --repofrompath=local,file:///rpms \
+              --setopt=local.gpgcheck=0 install glusterfs-server glusterfs-fuse glusterfs-cli
+          test -s /var/lib/selinux/targeted/active/modules/100/glusterd/cil
           dnf check
           rpm -q glusterfs-server glusterfs-fuse glusterfs-cli
           gluster --version
