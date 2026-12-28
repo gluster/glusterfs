@@ -15,6 +15,12 @@
 #include <assert.h>
 #include "read-ahead-messages.h"
 
+static ra_waitq_t *
+ra_page_wakeup(ra_page_t *page);
+
+static ra_waitq_t *
+ra_page_error(ra_page_t *page, int32_t op_ret, int32_t op_errno);
+
 ra_page_t *
 ra_page_get(ra_file_t *file, off_t offset)
 {
@@ -103,7 +109,7 @@ out:
     return;
 }
 
-void
+static void
 ra_waitq_return(ra_waitq_t *waitq)
 {
     ra_waitq_t *trav = NULL;
@@ -121,7 +127,7 @@ ra_waitq_return(ra_waitq_t *waitq)
     return;
 }
 
-int
+static int
 ra_fault_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iovec *vector, int32_t count,
              struct iatt *stbuf, struct iobref *iobref, dict_t *xdata)
@@ -365,7 +371,7 @@ out:
     return;
 }
 
-void
+static void
 ra_frame_unwind(call_frame_t *frame)
 {
     ra_local_t *local = NULL;
@@ -481,7 +487,7 @@ out:
  * @page:
  *
  */
-ra_waitq_t *
+static ra_waitq_t *
 ra_page_wakeup(ra_page_t *page)
 {
     ra_waitq_t *waitq = NULL, *trav = NULL;
@@ -535,7 +541,7 @@ out:
  * @op_errno:
  *
  */
-ra_waitq_t *
+static ra_waitq_t *
 ra_page_error(ra_page_t *page, int32_t op_ret, int32_t op_errno)
 {
     ra_waitq_t *waitq = NULL;
