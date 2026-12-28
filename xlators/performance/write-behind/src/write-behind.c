@@ -153,6 +153,9 @@ typedef struct wb_request {
     glusterfs_fop_t fop;
     gf_lkowner_t lk_owner;
     pid_t client_pid;
+    /* lease id the write was sent with, if any */
+    char lease_id[LEASE_ID_SIZE];
+    gf_boolean_t has_lease_id;
     int32_t refcount;
     struct iobref *iobref;
     uint64_t gen; /* inode liability state at the time of
@@ -489,6 +492,7 @@ wb_enqueue_common(wb_inode_t *wb_inode, call_stub_t *stub, int tempted)
 {
     wb_request_t *req = NULL;
     inode_t *inode = NULL;
+    void *lease_id = NULL;
 
     GF_VALIDATE_OR_GOTO("write-behind", wb_inode, out);
     GF_VALIDATE_OR_GOTO(wb_inode->this->name, stub, out);
@@ -539,6 +543,12 @@ wb_enqueue_common(wb_inode_t *wb_inode, call_stub_t *stub, int tempted)
 
     lk_owner_copy(&req->lk_owner, &stub->frame->root->lk_owner);
     req->client_pid = stub->frame->root->pid;
+
+    if (stub->args.xdata &&
+        dict_get_bin(stub->args.xdata, "lease-id", &lease_id) == 0) {
+        memcpy(req->lease_id, lease_id, LEASE_ID_SIZE);
+        req->has_lease_id = _gf_true;
+    }
 
     switch (stub->fop) {
         case GF_FOP_WRITE:
@@ -1105,6 +1115,8 @@ wb_fulfill_head(wb_inode_t *wb_inode, wb_request_t *head)
     int count = 0;
     wb_request_t *req = NULL;
     call_frame_t *frame = NULL;
+    dict_t *xdata = NULL;
+    char *lease_id = NULL;
 
     /* make sure head->total_size is updated before we run into any
      * errors
@@ -1120,9 +1132,29 @@ wb_fulfill_head(wb_inode_t *wb_inode, wb_request_t *head)
             goto err;
     }
 
+    /* Send the lease id the writes were made with. Without it, the leases
+     * xlator on the brick takes the writes for a conflicting client and
+     * recalls the writer's own lease. */
+    if (head->has_lease_id) {
+        xdata = dict_new();
+        if (!xdata)
+            goto err;
+
+        lease_id = gf_memdup(head->lease_id, LEASE_ID_SIZE);
+        if (!lease_id ||
+            dict_set_bin(xdata, "lease-id", lease_id, LEASE_ID_SIZE)) {
+            GF_FREE(lease_id);
+            dict_unref(xdata);
+            goto err;
+        }
+    }
+
     frame = create_frame(wb_inode->this, wb_inode->this->ctx->pool);
-    if (!frame)
+    if (!frame) {
+        if (xdata)
+            dict_unref(xdata);
         goto err;
+    }
 
     lk_owner_copy(&frame->root->lk_owner, &head->lk_owner);
     frame->root->pid = head->client_pid;
@@ -1137,7 +1169,10 @@ wb_fulfill_head(wb_inode_t *wb_inode, wb_request_t *head)
     STACK_WIND(frame, wb_fulfill_cbk, FIRST_CHILD(frame->this),
                FIRST_CHILD(frame->this)->fops->writev, head->fd, vector, count,
                head->stub->args.offset, head->stub->args.flags,
-               head->stub->args.iobref, NULL);
+               head->stub->args.iobref, xdata);
+
+    if (xdata)
+        dict_unref(xdata);
 
     return 0;
 err:
@@ -1145,6 +1180,20 @@ err:
     wb_fulfill_err(head, ENOMEM);
 
     return ENOMEM;
+}
+
+/* Writes are combined only when they carry the same lease id, so that the
+ * combined write can be sent with it. */
+static gf_boolean_t
+wb_same_lease_id(wb_request_t *req1, wb_request_t *req2)
+{
+    if (req1->has_lease_id != req2->has_lease_id)
+        return _gf_false;
+
+    if (!req1->has_lease_id)
+        return _gf_true;
+
+    return memcmp(req1->lease_id, req2->lease_id, LEASE_ID_SIZE) == 0;
 }
 
 #define NEXT_HEAD(head, req)                                                   \
@@ -1186,6 +1235,11 @@ wb_fulfill(wb_inode_t *wb_inode, list_head_t *liabilities)
         }
 
         if (!is_same_lkowner(&req->lk_owner, &head->lk_owner)) {
+            NEXT_HEAD(head, req);
+            continue;
+        }
+
+        if (!wb_same_lease_id(req, head)) {
             NEXT_HEAD(head, req);
             continue;
         }
@@ -1423,6 +1477,12 @@ __wb_preprocess_winds(wb_inode_t *wb_inode)
         }
 
         if (!is_same_lkowner(&req->lk_owner, &holder->lk_owner)) {
+            holder->ordering.go = 1;
+            holder = req;
+            continue;
+        }
+
+        if (!wb_same_lease_id(req, holder)) {
             holder->ordering.go = 1;
             holder = req;
             continue;
