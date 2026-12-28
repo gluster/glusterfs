@@ -2709,6 +2709,13 @@ ec_eager_lock_used(ec_t *ec, ec_fop_data_t *fop)
         return _gf_true;
     }
 
+    /* An eager lock can pin the flushed fd and delay the brick RELEASE
+     * that drops its OFD locks. Skip the idle timer, leaving byte-range
+     * lock cleanup to the normal fd lifetime. */
+    if (fop->id == GF_FOP_FLUSH && !fd_lk_ctx_empty(fop->fd->lk_ctx)) {
+        return _gf_false;
+    }
+
     /* We may have more than one lock, but this only happens in the rename
      * fop, and both locks will reference an inode of the same type (a
      * directory in this case), so we only need to check the first lock. */
