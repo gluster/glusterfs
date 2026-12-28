@@ -21,14 +21,14 @@ typedef struct qr_local {
     fd_t *fd;
 } qr_local_t;
 
-qr_inode_t *
+static qr_inode_t *
 qr_inode_ctx_get(xlator_t *this, inode_t *inode);
 
-void
+static void
 __qr_inode_prune_data(xlator_t *this, qr_inode_table_t *table,
                       qr_inode_t *qr_inode);
 
-void
+static void
 qr_local_wipe(qr_local_t *local)
 {
     if (!local)
@@ -45,7 +45,7 @@ out:
     return;
 }
 
-uint64_t
+static uint64_t
 __qr_get_generation(xlator_t *this, qr_inode_t *qr_inode)
 {
     uint64_t gen = 0, rollover;
@@ -68,7 +68,7 @@ __qr_get_generation(xlator_t *this, qr_inode_t *qr_inode)
     return gen;
 }
 
-uint64_t
+static uint64_t
 qr_get_generation(xlator_t *this, inode_t *inode)
 {
     qr_inode_t *qr_inode = NULL;
@@ -97,7 +97,7 @@ qr_get_generation(xlator_t *this, inode_t *inode)
     return gen;
 }
 
-qr_local_t *
+static qr_local_t *
 qr_local_get(xlator_t *this, inode_t *inode)
 {
     qr_local_t *local = NULL;
@@ -122,11 +122,11 @@ out:
         qr_local_wipe(__local);                                                \
     } while (0)
 
-void
+static void
 __qr_inode_prune(xlator_t *this, qr_inode_table_t *table, qr_inode_t *qr_inode,
                  uint64_t gen);
 
-int
+static int
 __qr_inode_ctx_set(xlator_t *this, inode_t *inode, qr_inode_t *qr_inode)
 {
     uint64_t value = 0;
@@ -139,7 +139,7 @@ __qr_inode_ctx_set(xlator_t *this, inode_t *inode, qr_inode_t *qr_inode)
     return ret;
 }
 
-qr_inode_t *
+static qr_inode_t *
 __qr_inode_ctx_get(xlator_t *this, inode_t *inode)
 {
     qr_inode_t *qr_inode = NULL;
@@ -155,7 +155,7 @@ __qr_inode_ctx_get(xlator_t *this, inode_t *inode)
     return qr_inode;
 }
 
-qr_inode_t *
+static qr_inode_t *
 qr_inode_ctx_get(xlator_t *this, inode_t *inode)
 {
     qr_inode_t *qr_inode = NULL;
@@ -173,7 +173,7 @@ out:
     return qr_inode;
 }
 
-qr_inode_t *
+static qr_inode_t *
 qr_inode_new(xlator_t *this, inode_t *inode)
 {
     qr_inode_t *qr_inode = NULL;
@@ -189,7 +189,7 @@ qr_inode_new(xlator_t *this, inode_t *inode)
     return qr_inode;
 }
 
-qr_inode_t *
+static qr_inode_t *
 qr_inode_ctx_get_or_new(xlator_t *this, inode_t *inode)
 {
     qr_inode_t *qr_inode = NULL;
@@ -221,7 +221,7 @@ unlock:
     return qr_inode;
 }
 
-uint32_t
+static uint32_t
 qr_get_priority(qr_conf_t *conf, const char *path)
 {
     uint32_t priority = 0;
@@ -236,7 +236,7 @@ qr_get_priority(qr_conf_t *conf, const char *path)
     return priority;
 }
 
-void
+static void
 __qr_inode_register(xlator_t *this, qr_inode_table_t *table,
                     qr_inode_t *qr_inode)
 {
@@ -262,7 +262,7 @@ __qr_inode_register(xlator_t *this, qr_inode_table_t *table,
     return;
 }
 
-void
+static void
 qr_inode_set_priority(xlator_t *this, inode_t *inode, const char *path)
 {
     uint32_t priority = 0;
@@ -294,7 +294,7 @@ qr_inode_set_priority(xlator_t *this, inode_t *inode, const char *path)
     UNLOCK(&table->lock);
 }
 
-void
+static void
 __qr_inode_prune_data(xlator_t *this, qr_inode_table_t *table,
                       qr_inode_t *qr_inode)
 {
@@ -318,7 +318,7 @@ __qr_inode_prune_data(xlator_t *this, qr_inode_table_t *table,
 }
 
 /* To be called with priv->table.lock held */
-void
+static void
 __qr_inode_prune(xlator_t *this, qr_inode_table_t *table, qr_inode_t *qr_inode,
                  uint64_t gen)
 {
@@ -328,7 +328,7 @@ __qr_inode_prune(xlator_t *this, qr_inode_table_t *table, qr_inode_t *qr_inode,
     qr_inode->invalidation_time = __qr_get_generation(this, qr_inode);
 }
 
-void
+static void
 qr_inode_prune(xlator_t *this, inode_t *inode, uint64_t gen)
 {
     qr_private_t *priv = NULL;
@@ -350,7 +350,7 @@ qr_inode_prune(xlator_t *this, inode_t *inode, uint64_t gen)
 }
 
 /* To be called with priv->table.lock held */
-void
+static void
 __qr_cache_prune(xlator_t *this, qr_inode_table_t *table, qr_conf_t *conf)
 {
     qr_inode_t *curr = NULL;
@@ -367,7 +367,7 @@ __qr_cache_prune(xlator_t *this, qr_inode_table_t *table, qr_conf_t *conf)
     }
 }
 
-void
+static void
 qr_cache_prune(xlator_t *this)
 {
     qr_private_t *priv = NULL;
@@ -386,7 +386,7 @@ qr_cache_prune(xlator_t *this)
     UNLOCK(&table->lock);
 }
 
-void *
+static void *
 qr_content_extract(dict_t *xdata)
 {
     data_t *data = NULL;
@@ -408,7 +408,7 @@ out:
     return content;
 }
 
-void
+static void
 qr_content_update(xlator_t *this, qr_inode_t *qr_inode, void *data,
                   struct iatt *buf, uint64_t gen)
 {
@@ -456,27 +456,27 @@ unlock:
     qr_cache_prune(this);
 }
 
-gf_boolean_t
+static gf_boolean_t
 qr_size_fits(qr_conf_t *conf, struct iatt *buf)
 {
     return (buf->ia_size <= conf->max_file_size);
 }
 
-gf_boolean_t
+static gf_boolean_t
 qr_mtime_equal(qr_inode_t *qr_inode, struct iatt *buf)
 {
     return (qr_inode->ia_mtime == buf->ia_mtime &&
             qr_inode->ia_mtime_nsec == buf->ia_mtime_nsec);
 }
 
-gf_boolean_t
+static gf_boolean_t
 qr_ctime_equal(qr_inode_t *qr_inode, struct iatt *buf)
 {
     return (qr_inode->ia_ctime == buf->ia_ctime &&
             qr_inode->ia_ctime_nsec == buf->ia_ctime_nsec);
 }
 
-gf_boolean_t
+static gf_boolean_t
 qr_time_equal(qr_conf_t *conf, qr_inode_t *qr_inode, struct iatt *buf)
 {
     if (conf->ctime_invalidation)
@@ -485,7 +485,7 @@ qr_time_equal(qr_conf_t *conf, qr_inode_t *qr_inode, struct iatt *buf)
         return qr_mtime_equal(qr_inode, buf);
 }
 
-void
+static void
 __qr_content_refresh(xlator_t *this, qr_inode_t *qr_inode, struct iatt *buf,
                      uint64_t gen)
 {
@@ -523,7 +523,7 @@ done:
     return;
 }
 
-void
+static void
 qr_content_refresh(xlator_t *this, qr_inode_t *qr_inode, struct iatt *buf,
                    uint64_t gen)
 {
@@ -540,7 +540,7 @@ qr_content_refresh(xlator_t *this, qr_inode_t *qr_inode, struct iatt *buf,
     UNLOCK(&table->lock);
 }
 
-gf_boolean_t
+static gf_boolean_t
 __qr_cache_is_fresh(xlator_t *this, qr_inode_t *qr_inode)
 {
     qr_conf_t *conf = NULL;
@@ -653,7 +653,7 @@ wind:
     return 0;
 }
 
-int
+static int
 qr_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int op_ret,
                 int op_errno, gf_dirent_t *entries, dict_t *xdata)
 {
@@ -684,7 +684,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 qr_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, dict_t *xdata)
 {
@@ -698,7 +698,7 @@ qr_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 qr_readv_cached(call_frame_t *frame, qr_inode_t *qr_inode, size_t size,
                 off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -776,7 +776,7 @@ unlock:
     return op_ret;
 }
 
-int
+static int
 qr_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -796,7 +796,7 @@ wind:
     return 0;
 }
 
-int32_t
+static int32_t
 qr_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *prebuf, struct iatt *postbuf,
               dict_t *xdata)
@@ -811,7 +811,7 @@ qr_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 qr_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *iov,
           int count, off_t offset, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -829,7 +829,7 @@ qr_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *iov,
     return 0;
 }
 
-int32_t
+static int32_t
 qr_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -843,7 +843,7 @@ qr_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 qr_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -858,7 +858,7 @@ qr_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 qr_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -872,7 +872,7 @@ qr_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 qr_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -887,7 +887,7 @@ qr_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 qr_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *pre,
                  struct iatt *post, dict_t *xdata)
@@ -917,7 +917,7 @@ qr_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int keep_size,
     return 0;
 }
 
-int32_t
+static int32_t
 qr_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *pre,
                struct iatt *post, dict_t *xdata)
@@ -946,7 +946,7 @@ qr_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 qr_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *pre,
                 struct iatt *post, dict_t *xdata)
@@ -975,7 +975,7 @@ qr_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 qr_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags, fd_t *fd,
         dict_t *xdata)
 {
@@ -986,7 +986,7 @@ qr_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags, fd_t *fd,
     return 0;
 }
 
-int
+static int
 qr_forget(xlator_t *this, inode_t *inode)
 {
     qr_inode_t *qr_inode = NULL;
@@ -1003,7 +1003,7 @@ qr_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int32_t
+static int32_t
 qr_inodectx_dump(xlator_t *this, inode_t *inode)
 {
     qr_inode_t *qr_inode = NULL;
@@ -1036,7 +1036,7 @@ out:
     return ret;
 }
 
-int
+static int
 qr_priv_dump(xlator_t *this)
 {
     qr_conf_t *conf = NULL;
@@ -1114,7 +1114,7 @@ qr_dump_metrics(xlator_t *this, int fd)
     return 0;
 }
 
-int32_t
+static int32_t
 qr_mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -1170,7 +1170,7 @@ out:
     return ret;
 }
 
-int
+static int
 qr_reconfigure(xlator_t *this, dict_t *options)
 {
     int32_t ret = -1;
@@ -1211,7 +1211,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 qr_get_priority_list(const char *opt_str, struct list_head *first)
 {
     int32_t max_pri = 1;
@@ -1308,7 +1308,7 @@ out:
     return max_pri;
 }
 
-int32_t
+static int32_t
 qr_init(xlator_t *this)
 {
     int32_t ret = -1, i = 0;
@@ -1392,7 +1392,7 @@ out:
     return ret;
 }
 
-void
+static void
 qr_inode_table_destroy(qr_private_t *priv)
 {
     int i = 0;
@@ -1415,7 +1415,7 @@ qr_inode_table_destroy(qr_private_t *priv)
     return;
 }
 
-void
+static void
 qr_conf_destroy(qr_conf_t *conf)
 {
     struct qr_priority *curr = NULL, *tmp = NULL;
@@ -1430,7 +1430,7 @@ qr_conf_destroy(qr_conf_t *conf)
     return;
 }
 
-void
+static void
 qr_update_child_down_time(xlator_t *this, time_t now)
 {
     qr_private_t *priv = NULL;
@@ -1480,7 +1480,7 @@ out:
     return ret;
 }
 
-int
+static int
 qr_notify(xlator_t *this, int event, void *data, ...)
 {
     int ret = 0;
@@ -1509,7 +1509,7 @@ qr_notify(xlator_t *this, int event, void *data, ...)
     return ret;
 }
 
-void
+static void
 qr_fini(xlator_t *this)
 {
     qr_private_t *priv = NULL;
