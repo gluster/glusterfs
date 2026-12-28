@@ -2907,6 +2907,7 @@ dht_lookup_linkfile_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     dht_conf_t *conf = NULL;
     int ret = 0;
     char gfid[GF_UUID_BUF_SIZE] = {0};
+    char gfid_local[GF_UUID_BUF_SIZE] = {0};
 
     GF_VALIDATE_OR_GOTO("dht", frame, out);
     GF_VALIDATE_OR_GOTO("dht", this, unwind);
@@ -2957,10 +2958,12 @@ dht_lookup_linkfile_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     }
 
     if (gf_uuid_compare(local->gfid, stbuf->ia_gfid)) {
+        gf_uuid_unparse(local->gfid, gfid_local);
         gf_msg(this->name, GF_LOG_WARNING, 0, DHT_MSG_GFID_MISMATCH,
                "%s: gfid different on data file on %s,"
                " gfid local = %s, gfid node = %s ",
-               local->loc.path, subvol->name, gfid, uuid_utoa(stbuf->ia_gfid));
+               local->loc.path, subvol->name, gfid_local,
+               uuid_utoa(stbuf->ia_gfid));
         goto err;
     }
 
