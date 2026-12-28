@@ -143,7 +143,7 @@ sys_error_t error_no_list[] = {
     [GF_FOP_GETSPEC] = {.error_no_count = 3,
                         .error_no = {EACCES, ENAMETOOLONG, EINTR}}};
 
-int
+static int
 generate_rand_no(int op_no)
 {
     int rand_no = 0;
@@ -157,7 +157,7 @@ generate_rand_no(int op_no)
     return rand_no;
 }
 
-int
+static int
 conv_errno_to_int(char **error_no)
 {
     if (!strcmp((*error_no), "ENOENT"))
@@ -214,7 +214,7 @@ conv_errno_to_int(char **error_no)
         return EAGAIN;
 }
 
-int
+static int
 error_gen(xlator_t *this, int op_no)
 {
     eg_t *egp = NULL;
@@ -278,7 +278,7 @@ error_gen(xlator_t *this, int op_no)
     return ret;
 }
 
-int
+static int
 error_gen_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int op_errno = 0;
@@ -303,7 +303,7 @@ error_gen_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 error_gen_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int op_errno = 0;
@@ -327,7 +327,7 @@ error_gen_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 error_gen_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -352,7 +352,7 @@ error_gen_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 error_gen_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -377,7 +377,7 @@ error_gen_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 error_gen_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    off_t offset, dict_t *xdata)
 {
@@ -402,7 +402,7 @@ error_gen_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 error_gen_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                     dict_t *xdata)
 {
@@ -427,7 +427,7 @@ error_gen_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 error_gen_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
                  dict_t *xdata)
 {
@@ -452,7 +452,7 @@ error_gen_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int
+static int
 error_gen_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
                    dict_t *xdata)
 {
@@ -477,7 +477,7 @@ error_gen_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int
+static int
 error_gen_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                 dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -503,7 +503,7 @@ error_gen_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 error_gen_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
                 mode_t umask, dict_t *xdata)
 {
@@ -529,7 +529,7 @@ error_gen_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 error_gen_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
                  dict_t *xdata)
 {
@@ -554,7 +554,7 @@ error_gen_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
     return 0;
 }
 
-int
+static int
 error_gen_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
                 dict_t *xdata)
 {
@@ -579,7 +579,7 @@ error_gen_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
     return 0;
 }
 
-int
+static int
 error_gen_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
                   loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -605,7 +605,7 @@ error_gen_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
     return 0;
 }
 
-int
+static int
 error_gen_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                  loc_t *newloc, dict_t *xdata)
 {
@@ -631,7 +631,7 @@ error_gen_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
     return 0;
 }
 
-int
+static int
 error_gen_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                loc_t *newloc, dict_t *xdata)
 {
@@ -657,7 +657,7 @@ error_gen_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
     return 0;
 }
 
-int
+static int
 error_gen_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
                  mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -683,7 +683,7 @@ error_gen_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 error_gen_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
                fd_t *fd, dict_t *xdata)
 {
@@ -708,7 +708,7 @@ error_gen_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 error_gen_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                 off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -734,7 +734,7 @@ error_gen_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 error_gen_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
                  struct iovec *vector, int32_t count, off_t off, uint32_t flags,
                  struct iobref *iobref, dict_t *xdata)
@@ -775,7 +775,7 @@ wind:
     return 0;
 }
 
-int
+static int
 error_gen_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     int op_errno = 0;
@@ -799,7 +799,7 @@ error_gen_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 error_gen_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
                 dict_t *xdata)
 {
@@ -824,7 +824,7 @@ error_gen_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int
+static int
 error_gen_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     int op_errno = 0;
@@ -848,7 +848,7 @@ error_gen_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 error_gen_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
                   dict_t *xdata)
 {
@@ -873,7 +873,7 @@ error_gen_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int
+static int
 error_gen_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
                    dict_t *xdata)
 {
@@ -898,7 +898,7 @@ error_gen_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int
+static int
 error_gen_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int op_errno = 0;
@@ -922,7 +922,7 @@ error_gen_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 error_gen_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    dict_t *dict, int32_t flags, dict_t *xdata)
 {
@@ -947,7 +947,7 @@ error_gen_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 error_gen_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    const char *name, dict_t *xdata)
 {
@@ -972,7 +972,7 @@ error_gen_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 error_gen_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                     int32_t flags, dict_t *xdata)
 {
@@ -997,7 +997,7 @@ error_gen_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     return 0;
 }
 
-int
+static int
 error_gen_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                     const char *name, dict_t *xdata)
 {
@@ -1022,7 +1022,7 @@ error_gen_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 error_gen_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1047,7 +1047,7 @@ error_gen_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 error_gen_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1072,7 +1072,7 @@ error_gen_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 error_gen_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                       const char *name, dict_t *xdata)
 {
@@ -1097,7 +1097,7 @@ error_gen_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 error_gen_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                        const char *name, dict_t *xdata)
 {
@@ -1122,7 +1122,7 @@ error_gen_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 error_gen_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
              struct gf_flock *lock, dict_t *xdata)
 {
@@ -1147,7 +1147,7 @@ error_gen_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int
+static int
 error_gen_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                   loc_t *loc, int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -1172,7 +1172,7 @@ error_gen_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 error_gen_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                    fd_t *fd, int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -1197,7 +1197,7 @@ error_gen_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 error_gen_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                   loc_t *loc, const char *basename, entrylk_cmd cmd,
                   entrylk_type type, dict_t *xdata)
@@ -1223,7 +1223,7 @@ error_gen_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 error_gen_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                    fd_t *fd, const char *basename, entrylk_cmd cmd,
                    entrylk_type type, dict_t *xdata)
@@ -1249,7 +1249,7 @@ error_gen_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
     return 0;
 }
 
-int
+static int
 error_gen_getspec(call_frame_t *frame, xlator_t *this, const char *key,
                   int32_t flags)
 {
@@ -1274,7 +1274,7 @@ error_gen_getspec(call_frame_t *frame, xlator_t *this, const char *key,
     return 0;
 }
 
-int
+static int
 error_gen_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                   off_t off, dict_t *xdata)
 {
@@ -1299,7 +1299,7 @@ error_gen_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 error_gen_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                    off_t off, dict_t *dict)
 {
@@ -1369,7 +1369,7 @@ error_gen_parse_fill_fops(eg_t *pvt, char *enable_fops)
     }
 }
 
-int32_t
+static int32_t
 error_gen_priv_dump(xlator_t *this)
 {
     char key_prefix[GF_DUMP_MAX_BUF_LEN];
@@ -1402,7 +1402,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -1422,7 +1422,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     eg_t *pvt = NULL;
@@ -1459,7 +1459,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     eg_t *pvt = NULL;
@@ -1516,7 +1516,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     eg_t *pvt = NULL;
