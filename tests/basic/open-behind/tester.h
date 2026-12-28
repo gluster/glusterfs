@@ -99,8 +99,8 @@ struct _command {
 #define msg_err(_err, _fmt, _args...)                                          \
     ({                                                                         \
         int32_t __msg_err = (_err);                                            \
-        msg(stderr, "[%4u:%-15s] " _fmt, __LINE__, __FUNCTION__, __msg_err,    \
-            ##_args);                                                          \
+        msg(stderr, "[%4u:%-15s] " _fmt, __LINE__, __func__,                   \
+            __msg_err, ##_args);                                               \
         -__msg_err;                                                            \
     })
 
