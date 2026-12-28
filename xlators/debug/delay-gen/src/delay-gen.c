@@ -19,7 +19,7 @@
         default_##name(frame, this, args);                                     \
     } while (0)
 
-int
+static int
 delay_gen(xlator_t *this, int fop)
 {
     dg_t *dg = this->private;
@@ -33,7 +33,7 @@ delay_gen(xlator_t *this, int fop)
     return 0;
 }
 
-int32_t
+static int32_t
 dg_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -41,14 +41,14 @@ dg_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_ipc(call_frame_t *frame, xlator_t *this, int32_t op, dict_t *xdata)
 {
     DG_FOP(GF_FOP_IPC, ipc, frame, this, op, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_setactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc,
                lock_migration_info_t *locklist, dict_t *xdata)
 {
@@ -56,14 +56,14 @@ dg_setactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     DG_FOP(GF_FOP_FLUSH, flush, frame, this, fd, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
            off_t off, dict_t *xdata)
 {
@@ -71,7 +71,7 @@ dg_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
             int32_t flags, dict_t *xdata)
 {
@@ -79,7 +79,7 @@ dg_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -87,7 +87,7 @@ dg_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
              int32_t flags, dict_t *xdata)
 {
@@ -95,7 +95,7 @@ dg_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -103,7 +103,7 @@ dg_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
            int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -111,7 +111,7 @@ dg_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -119,7 +119,7 @@ dg_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
         fd_t *fd, dict_t *xdata)
 {
@@ -127,7 +127,7 @@ dg_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
            gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -135,7 +135,7 @@ dg_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
            const char *basename, entrylk_cmd cmd, entrylk_type type,
            dict_t *xdata)
@@ -145,14 +145,14 @@ dg_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_getactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     DG_FOP(GF_FOP_GETACTIVELK, getactivelk, frame, this, loc, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_finodelk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -161,7 +161,7 @@ dg_finodelk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
           mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -170,7 +170,7 @@ dg_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            size_t len, dict_t *xdata)
 {
@@ -178,7 +178,7 @@ dg_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
          mode_t umask, dict_t *xdata)
 {
@@ -186,7 +186,7 @@ dg_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
       struct gf_flock *lock, dict_t *xdata)
 {
@@ -194,7 +194,7 @@ dg_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t off, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -204,7 +204,7 @@ dg_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
           dict_t *xdata)
 {
@@ -212,14 +212,14 @@ dg_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     DG_FOP(GF_FOP_LOOKUP, lookup, frame, this, loc, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
          dict_t *xdata)
 {
@@ -227,7 +227,7 @@ dg_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
              off_t offset, size_t len, dict_t *xdata)
 {
@@ -236,14 +236,14 @@ dg_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     DG_FOP(GF_FOP_FSTAT, fstat, frame, this, fd, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
          struct gf_lease *lease, dict_t *xdata)
 {
@@ -251,14 +251,14 @@ dg_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     DG_FOP(GF_FOP_STAT, stat, frame, this, loc, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -266,7 +266,7 @@ dg_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
             dict_t *xdata)
 {
@@ -274,7 +274,7 @@ dg_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
            loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -282,7 +282,7 @@ dg_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             off_t len, dict_t *xdata)
 {
@@ -290,7 +290,7 @@ dg_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
             dict_t *xdata)
 {
@@ -298,7 +298,7 @@ dg_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
              dict_t *xdata)
 {
@@ -306,7 +306,7 @@ dg_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t off, dict_t *xdata)
 {
@@ -314,7 +314,7 @@ dg_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
         dict_t *xdata)
 {
@@ -322,7 +322,7 @@ dg_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
             gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -330,7 +330,7 @@ dg_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -338,7 +338,7 @@ dg_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              int32_t len, dict_t *xdata)
 {
@@ -346,7 +346,7 @@ dg_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
           dict_t *xdata)
 {
@@ -354,7 +354,7 @@ dg_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
             const char *basename, entrylk_cmd cmd, entrylk_type type,
             dict_t *xdata)
@@ -364,14 +364,14 @@ dg_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_getspec(call_frame_t *frame, xlator_t *this, const char *key, int32_t flags)
 {
     DG_FOP(GF_FOP_GETSPEC, getspec, frame, this, key, flags);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
            int32_t valid, dict_t *xdata)
 {
@@ -379,7 +379,7 @@ dg_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
          dict_t *xdata)
 {
@@ -387,14 +387,14 @@ dg_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     DG_FOP(GF_FOP_STATFS, statfs, frame, this, loc, xdata);
     return 0;
 }
 
-int32_t
+static int32_t
 dg_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
         gf_seek_what_t what, dict_t *xdata)
 {
@@ -402,7 +402,7 @@ dg_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
@@ -410,7 +410,7 @@ dg_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
            dict_t *xdata)
 {
@@ -418,7 +418,7 @@ dg_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
             dict_t *xdata)
 {
@@ -426,7 +426,7 @@ dg_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -434,19 +434,19 @@ dg_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int32_t
+static int32_t
 dg_forget(xlator_t *this, inode_t *inode)
 {
     return 0;
 }
 
-int32_t
+static int32_t
 dg_release(xlator_t *this, fd_t *fd)
 {
     return 0;
 }
 
-int32_t
+static int32_t
 dg_releasedir(xlator_t *this, fd_t *fd)
 {
     return 0;
@@ -492,7 +492,7 @@ out:
     return ret;
 }
 
-void
+static void
 delay_gen_set_delay_ppm(dg_t *dg, double percent)
 {
     double ppm;
@@ -501,7 +501,7 @@ delay_gen_set_delay_ppm(dg_t *dg, double percent)
     dg->delay_ppm = ppm;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     dg_t *dg = NULL;
@@ -548,13 +548,13 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     GF_FREE(this->private);
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -574,7 +574,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 reconfigure(xlator_t *this, dict_t *dict)
 {
     /*At the moment I don't see any need to implement this. In future
@@ -583,7 +583,7 @@ reconfigure(xlator_t *this, dict_t *dict)
     return 0;
 }
 
-int
+static int
 notify(xlator_t *this, int event, void *data, ...)
 {
     return default_notify(this, event, data);
