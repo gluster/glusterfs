@@ -757,9 +757,8 @@ dht_rename_done(call_frame_t *frame, xlator_t *this)
 }
 
 static int
-dht_rename_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
-                      int32_t op_ret, int32_t op_errno, struct iatt *preparent,
-                      struct iatt *postparent, dict_t *xdata)
+dht_rename_unlink_reply(call_frame_t *frame, void *cookie, xlator_t *this,
+                        int32_t op_ret, int32_t op_errno, gf_boolean_t dst)
 {
     dht_local_t *local = NULL;
     xlator_t *prev = NULL;
@@ -779,7 +778,8 @@ dht_rename_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
 
     if (op_ret == -1) {
         gf_msg(this->name, GF_LOG_WARNING, op_errno, DHT_MSG_UNLINK_FAILED,
-               "%s: Rename: unlink on %s failed ", local->loc.path, prev->name);
+               "%s: Rename: unlink on %s failed ",
+               dst ? local->loc2.path : local->loc.path, prev->name);
     }
 
     WIPE(&local->preoldparent);
@@ -793,6 +793,25 @@ dht_rename_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
 
 out:
     return 0;
+}
+
+static int
+dht_rename_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
+                      int32_t op_ret, int32_t op_errno, struct iatt *preparent,
+                      struct iatt *postparent, dict_t *xdata)
+{
+    return dht_rename_unlink_reply(frame, cookie, this, op_ret, op_errno,
+                                   _gf_false);
+}
+
+static int
+dht_rename_unlink_dst_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
+                          int32_t op_ret, int32_t op_errno,
+                          struct iatt *preparent, struct iatt *postparent,
+                          dict_t *xdata)
+{
+    return dht_rename_unlink_reply(frame, cookie, this, op_ret, op_errno,
+                                   _gf_true);
 }
 
 int
@@ -874,8 +893,9 @@ dht_rename_cleanup(call_frame_t *frame)
          * it will fail.
          */
         FRAME_SU_DO(frame, dht_local_t);
-        STACK_WIND_COOKIE(frame, dht_rename_unlink_cbk, src_cached, src_cached,
-                          src_cached->fops->unlink, &local->loc2, 0, xattr_new);
+        STACK_WIND_COOKIE(frame, dht_rename_unlink_dst_cbk, src_cached,
+                          src_cached, src_cached->fops->unlink, &local->loc2, 0,
+                          xattr_new);
 
         dict_unref(xattr_new);
         xattr_new = NULL;
@@ -983,8 +1003,9 @@ dht_rename_unlink(call_frame_t *frame, xlator_t *this)
         gf_msg_trace(this->name, 0, "deleting old dst datafile %s @ %s",
                      local->loc2.path, dst_cached->name);
 
-        STACK_WIND_COOKIE(frame, dht_rename_unlink_cbk, dst_cached, dst_cached,
-                          dst_cached->fops->unlink, &local->loc2, 0, xattr);
+        STACK_WIND_COOKIE(frame, dht_rename_unlink_dst_cbk, dst_cached,
+                          dst_cached, dst_cached->fops->unlink, &local->loc2, 0,
+                          xattr);
     }
     if (xattr)
         dict_unref(xattr);
