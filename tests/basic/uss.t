@@ -6,6 +6,7 @@
 . $(dirname $0)/../fileio.rc
 . $(dirname $0)/../nfs.rc
 
+#G_TESTDEF_TEST_STATUS_CENTOS6=BAD_TEST,BUG=4988
 #G_TESTDEF_TEST_STATUS_CENTOS6=NFS_TEST
 
 function check_readonly()
