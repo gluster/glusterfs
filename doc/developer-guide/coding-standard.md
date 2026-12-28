@@ -24,6 +24,13 @@ $ git commit -a --amend # get the format changes done
 $ ./submit-for-review.sh
 ```
 
+The smoke test checks the formatting of changed lines, and that the commits
+refer to an issue. To run the same checks on your commits:
+
+```
+$ .github/ci/lint.sh upstream/devel
+```
+
 
 Structure definitions should have a comment per member
 ------------------------------------------------------

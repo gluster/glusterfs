@@ -22,6 +22,10 @@ jobs:
           fetch-depth: 0
       - name: Install dependencies
         run: .github/ci/setup.sh
+      - name: Lint
+        if: github.event_name == 'pull_request'
+        # HEAD^1 is the target branch.
+        run: .github/ci/lint.sh HEAD^1
       - name: Build
         run: .github/ci/build.sh
       - name: Fetch POSIX compliance tests
