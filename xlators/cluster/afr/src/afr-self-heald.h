@@ -33,6 +33,12 @@ typedef struct {
     int child;
 } crawl_event_t;
 
+typedef enum {
+    AFR_HEALER_IDLE = 0,
+    AFR_HEALER_RUNNING,
+    AFR_HEALER_EXITED,
+} afr_healer_state_t;
+
 struct subvol_healer {
     xlator_t *this;
     crawl_event_t crawl_event;
@@ -41,7 +47,7 @@ struct subvol_healer {
     pthread_t thread;
     int subvol;
     gf_boolean_t local;
-    gf_boolean_t running;
+    afr_healer_state_t state;
     gf_boolean_t rerun;
 };
 
