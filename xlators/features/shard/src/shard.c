@@ -143,6 +143,16 @@ __shard_inode_ctx_set(inode_t *inode, xlator_t *this, struct iatt *stbuf,
     if (valid & SHARD_MASK_BLOCKS)
         ctx->stat.ia_blocks = stbuf->ia_blocks;
 
+    if (valid & SHARD_MASK_SET_ATIME) {
+        ctx->stat.ia_atime = stbuf->ia_atime;
+        ctx->stat.ia_atime_nsec = stbuf->ia_atime_nsec;
+    }
+
+    if (valid & SHARD_MASK_SET_MTIME) {
+        ctx->stat.ia_mtime = stbuf->ia_mtime;
+        ctx->stat.ia_mtime_nsec = stbuf->ia_mtime_nsec;
+    }
+
     if (valid & SHARD_MASK_TIMES) {
         SHARD_TIME_UPDATE(ctx->stat.ia_mtime, ctx->stat.ia_mtime_nsec,
                           stbuf->ia_mtime, stbuf->ia_mtime_nsec);
@@ -1701,7 +1711,7 @@ shard_set_iattr_invoke_post_handler(call_frame_t *frame, xlator_t *this,
                                     dict_t *xdata)
 {
     int ret = -1;
-    int32_t mask = SHARD_INODE_WRITE_MASK;
+    int32_t mask = SHARD_INODE_WRITE_MASK | SHARD_MASK_NLINK;
     shard_local_t *local = frame->local;
     shard_inode_ctx_t ctx = {
         0,
@@ -1763,13 +1773,9 @@ shard_lookup_base_file_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                            struct iatt *buf, dict_t *xdata,
                            struct iatt *postparent)
 {
-    /* In case of op_ret < 0, inode passed to this function will be NULL
-       ex: in case of op_errno = ENOENT. So refer prefilled inode data
-       which is part of local.
-       Note: Reassigning/overriding the inode passed to this cbk with inode
-       which is part of *struct shard_local_t* won't cause any issue as
-       both inodes have same reference/address as of the inode passed */
-    inode = ((shard_local_t *)frame->local)->loc.inode;
+    /* The inode passed to this function is NULL when the lookup fails, e.g.
+     * with ENOENT. Use the one from the request. */
+    inode = cookie;
 
     shard_set_iattr_invoke_post_handler(frame, this, inode, op_ret, op_errno,
                                         buf, xdata);
@@ -1822,8 +1828,11 @@ shard_refresh_base_file(call_frame_t *frame, xlator_t *this, loc_t *loc,
         STACK_WIND(frame, shard_fstat_base_file_cbk, FIRST_CHILD(this),
                    FIRST_CHILD(this)->fops->fstat, fd, xattr_req);
     else
-        STACK_WIND(frame, shard_lookup_base_file_cbk, FIRST_CHILD(this),
-                   FIRST_CHILD(this)->fops->lookup, loc, xattr_req);
+        /* rename() looks up the source with a temporary inode in tmp_loc. */
+        STACK_WIND_COOKIE(
+            frame, shard_lookup_base_file_cbk,
+            (loc == &local->tmp_loc) ? local->loc.inode : loc->inode,
+            FIRST_CHILD(this), FIRST_CHILD(this)->fops->lookup, loc, xattr_req);
 
     dict_unref(xattr_req);
     return 0;
@@ -6091,8 +6100,10 @@ shard_fsync_shards_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
             UNLOCK(&frame->lock);
             goto out;
         }
-        shard_inode_ctx_set(local->fd->inode, this, postbuf, 0,
-                            SHARD_MASK_TIMES);
+        /* The times of the other shards are not the times of the file: utimes()
+         * may have changed those after the last write. */
+        if (anon_fd->inode == base_inode)
+            shard_inode_ctx_set(base_inode, this, postbuf, 0, SHARD_MASK_TIMES);
     }
     UNLOCK(&frame->lock);
 out:
@@ -6940,19 +6951,25 @@ static int
 shard_post_setattr_handler(call_frame_t *frame, xlator_t *this)
 {
     shard_local_t *local = NULL;
+    int32_t mask = SHARD_LOOKUP_MASK;
 
     local = frame->local;
+
+    if (local->setattr_valid & GF_SET_ATTR_ATIME)
+        mask |= SHARD_MASK_SET_ATIME;
+    if (local->setattr_valid & GF_SET_ATTR_MTIME)
+        mask |= SHARD_MASK_SET_MTIME;
 
     if (local->fop == GF_FOP_SETATTR) {
         if (local->op_ret >= 0)
             shard_inode_ctx_set(local->loc.inode, this, &local->postbuf, 0,
-                                SHARD_LOOKUP_MASK);
+                                mask);
         SHARD_STACK_UNWIND(setattr, frame, local->op_ret, local->op_errno,
                            &local->prebuf, &local->postbuf, local->xattr_rsp);
     } else if (local->fop == GF_FOP_FSETATTR) {
         if (local->op_ret >= 0)
             shard_inode_ctx_set(local->fd->inode, this, &local->postbuf, 0,
-                                SHARD_LOOKUP_MASK);
+                                mask);
         SHARD_STACK_UNWIND(fsetattr, frame, local->op_ret, local->op_errno,
                            &local->prebuf, &local->postbuf, local->xattr_rsp);
     }
@@ -7036,6 +7053,7 @@ shard_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     if (!local->xattr_req)
         goto err;
     local->fop = GF_FOP_SETATTR;
+    local->setattr_valid = valid;
     loc_copy(&local->loc, loc);
 
     SHARD_MD_READ_FOP_INIT_REQ_DICT(this, local->xattr_req, local->loc.gfid,
@@ -7097,6 +7115,7 @@ shard_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     if (!local->xattr_req)
         goto err;
     local->fop = GF_FOP_FSETATTR;
+    local->setattr_valid = valid;
     local->fd = fd_ref(fd);
 
     SHARD_MD_READ_FOP_INIT_REQ_DICT(this, local->xattr_req, fd->inode->gfid,

@@ -35,6 +35,9 @@
 #define SHARD_MASK_TIMES (1 << 8)
 #define SHARD_MASK_OTHERS (1 << 9)
 #define SHARD_MASK_REFRESH_RESET (1 << 10)
+/* Unlike SHARD_MASK_TIMES, these can also move the time back. */
+#define SHARD_MASK_SET_ATIME (1 << 11)
+#define SHARD_MASK_SET_MTIME (1 << 12)
 
 #define SHARD_INODE_WRITE_MASK                                                 \
     (SHARD_MASK_SIZE | SHARD_MASK_BLOCKS | SHARD_MASK_TIMES)
@@ -279,6 +282,7 @@ typedef struct shard_local {
     uint64_t block_size;
     uint64_t dst_block_size;
     int32_t datasync;
+    int32_t setattr_valid;
     glusterfs_fop_t fop;
     off_t offset;
     size_t total_size;
