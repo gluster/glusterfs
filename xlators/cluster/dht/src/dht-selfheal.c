@@ -1535,10 +1535,11 @@ dht_selfheal_layout_maximize_overlap(call_frame_t *frame, loc_t *loc,
 {
     int i = 0;
     int j = 0;
-    uint32_t curr_overlap = 0;
-    uint32_t max_overlap = 0;
+    uint64_t curr_overlap = 0;
+    uint64_t max_overlap = 0;
     int max_overlap_idx = -1;
-    uint32_t overlap = 0;
+    uint64_t overlap = 0;
+    uint32_t tmp = 0;
     uint32_t *table = NULL;
 
     dht_layout_sort_volname(old);
@@ -1549,11 +1550,11 @@ dht_selfheal_layout_maximize_overlap(call_frame_t *frame, loc_t *loc,
     */
 
     /* Build a table of overlaps between new[i] and old[j]. */
-    table = alloca(sizeof(overlap) * old->cnt * new->cnt);
+    table = alloca(sizeof(*table) * old->cnt * new->cnt);
     if (!table) {
         return;
     }
-    memset(table, 0, sizeof(overlap) * old->cnt * new->cnt);
+    memset(table, 0, sizeof(*table) * old->cnt * new->cnt);
     for (i = 0; i < new->cnt; ++i) {
         for (j = 0; j < old->cnt; ++j) {
             OV_ENTRY(i, j) = dht_overlap_calc(old, j, new, i);
@@ -1580,9 +1581,9 @@ dht_selfheal_layout_maximize_overlap(call_frame_t *frame, loc_t *loc,
                 continue;
             }
             /* Calculate the overlap now. */
-            curr_overlap = OV_ENTRY(i, i) + OV_ENTRY(j, j);
+            curr_overlap = (uint64_t)OV_ENTRY(i, i) + OV_ENTRY(j, j);
             /* Calculate the overlap after the proposed swap. */
-            overlap = OV_ENTRY(i, j) + OV_ENTRY(j, i);
+            overlap = (uint64_t)OV_ENTRY(i, j) + OV_ENTRY(j, i);
             /* Are we better than status quo? */
             if (overlap > curr_overlap) {
                 overlap -= curr_overlap;
@@ -1598,9 +1599,9 @@ dht_selfheal_layout_maximize_overlap(call_frame_t *frame, loc_t *loc,
             dht_layout_range_swap(new, i, max_overlap_idx);
             /* Need to swap the table values too. */
             for (j = 0; j < old->cnt; ++j) {
-                overlap = OV_ENTRY(i, j);
+                tmp = OV_ENTRY(i, j);
                 OV_ENTRY(i, j) = OV_ENTRY(max_overlap_idx, j);
-                OV_ENTRY(max_overlap_idx, j) = overlap;
+                OV_ENTRY(max_overlap_idx, j) = tmp;
             }
         }
     }
