@@ -305,9 +305,32 @@ out:
 
 /* FOP: readdir */
 
-void
-ec_adjust_readdirp(ec_t *ec, int32_t idx, gf_dirent_t *entries)
+/* While this client holds the inode lock of a file, the size on the bricks may
+ * not include its latest writes. Self-heal also sets the size in the inode
+ * context, but it's rounded up. It doesn't set the version. */
+static void
+ec_readdirp_update_size(xlator_t *xl, gf_dirent_t *entry)
 {
+    ec_inode_t *ctx;
+    uint64_t value = 0;
+
+    LOCK(&entry->inode->lock);
+
+    /* Don't use __ec_inode_get(), it would create a missing context. */
+    if ((__inode_ctx_get(entry->inode, xl, &value) == 0) && (value != 0)) {
+        ctx = (ec_inode_t *)(uintptr_t)value;
+        if (ctx->have_size && ctx->have_version) {
+            entry->d_stat.ia_size = ctx->post_size;
+        }
+    }
+
+    UNLOCK(&entry->inode->lock);
+}
+
+void
+ec_adjust_readdirp(ec_fop_data_t *fop, gf_dirent_t *entries)
+{
+    ec_t *ec = fop->xl->private;
     gf_dirent_t *entry;
 
     list_for_each_entry(entry, &entries->list, list)
@@ -323,6 +346,7 @@ ec_adjust_readdirp(ec_t *ec, int32_t idx, gf_dirent_t *entries)
                 entry->inode = NULL;
             } else {
                 ec_iatt_rebuild(ec, &entry->d_stat, 1, 1);
+                ec_readdirp_update_size(fop->xl, entry);
             }
         }
     }
@@ -451,7 +475,7 @@ ec_manager_readdir(ec_fop_data_t *fop, int32_t state)
 
             if ((cbk != NULL) && (cbk->op_ret > 0) &&
                 (fop->id == GF_FOP_READDIRP)) {
-                ec_adjust_readdirp(fop->xl->private, cbk->idx, &cbk->entries);
+                ec_adjust_readdirp(fop, &cbk->entries);
             }
 
             return EC_STATE_REPORT;
