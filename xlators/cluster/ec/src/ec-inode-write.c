@@ -1415,6 +1415,7 @@ ec_wind_truncate(ec_t *ec, ec_fop_data_t *fop, int32_t idx)
 int32_t
 ec_manager_truncate(ec_fop_data_t *fop, int32_t state)
 {
+    ec_t *ec = fop->xl->private;
     ec_cbk_data_t *cbk;
     off_t offset_down;
 
@@ -1469,7 +1470,8 @@ ec_manager_truncate(ec_fop_data_t *fop, int32_t state)
                 GF_ASSERT(ec_set_inode_size(fop, fop->locks[0].lock->loc.inode,
                                             fop->user_size));
                 if ((cbk->iatt[0].ia_size > cbk->iatt[1].ia_size) &&
-                    (fop->user_size != fop->offset)) {
+                    (fop->user_size !=
+                     (uint64_t)fop->offset * ec->fragments)) {
                     err = ec_truncate_clean(fop);
                     if (err != 0) {
                         ec_cbk_set_error(cbk, -err, _gf_false);
