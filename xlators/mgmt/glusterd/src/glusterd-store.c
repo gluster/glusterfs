@@ -2698,22 +2698,32 @@ glusterd_store_retrieve_bricks(glusterd_volinfo_t *volinfo)
         goto out;
 
     if (volinfo->thin_arbiter_count == 1) {
+        /* A volume has a single thin-arbiter brick, so only ta-brick-0 is
+         * stored. Like volume create, restore one ta_bricks entry per
+         * replica subvolume from it.
+         */
         snprintf(tmpkey, sizeof(tmpkey), "%s-%d",
                  GLUSTERD_STORE_KEY_VOL_TA_BRICK, 0);
+        ret = gf_store_iter_get_matching(tmpiter, tmpkey, &tmpvalue);
+        if (ret) {
+            gf_msg(this->name, GF_LOG_ERROR, 0, GD_MSG_STORE_ITER_GET_FAIL,
+                   "Unable to get %s from the store of volume %s", tmpkey,
+                   volinfo->volname);
+            goto out;
+        }
+
+        len = snprintf(path, sizeof(path), "%s/%s", brickdir, tmpvalue);
+        GF_FREE(tmpvalue);
+        tmpvalue = NULL;
+        if ((len < 0) || (len >= sizeof(path))) {
+            ret = -1;
+            goto out;
+        }
+
         while (ta_brick_count < volinfo->subvol_count) {
             ret = glusterd_brickinfo_new(&ta_brickinfo);
             if (ret)
                 goto out;
-
-            ret = gf_store_iter_get_matching(tmpiter, tmpkey, &tmpvalue);
-
-            len = snprintf(path, sizeof(path), "%s/%s", brickdir, tmpvalue);
-            GF_FREE(tmpvalue);
-            tmpvalue = NULL;
-            if ((len < 0) || (len >= sizeof(path))) {
-                ret = -1;
-                goto out;
-            }
 
             ret = gf_store_handle_retrieve(path, &ta_brickinfo->shandle);
 
@@ -2829,7 +2839,7 @@ glusterd_store_retrieve_bricks(glusterd_volinfo_t *volinfo)
                                value);
                     }
                 } else if (!strcmp(key, GLUSTERD_STORE_KEY_BRICK_UUID)) {
-                    gf_uuid_parse(value, brickinfo->uuid);
+                    gf_uuid_parse(value, ta_brickinfo->uuid);
                 } else if (!strncmp(
                                key, GLUSTERD_STORE_KEY_BRICK_SNAP_STATUS,
                                SLEN(GLUSTERD_STORE_KEY_BRICK_SNAP_STATUS))) {
