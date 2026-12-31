@@ -522,6 +522,9 @@ afr_selfheal_restore_time(call_frame_t *frame, xlator_t *this, inode_t *inode,
         0,
     };
 
+    if (source < 0)
+        return 0;
+
     loc.inode = inode_ref(inode);
     gf_uuid_copy(loc.gfid, inode->gfid);
 
