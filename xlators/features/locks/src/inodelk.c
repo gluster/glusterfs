@@ -130,6 +130,45 @@ inodelk_conflict(pl_inode_lock_t *l1, pl_inode_lock_t *l2)
     return (inodelk_overlap(l1, l2) && inodelk_type_conflict(l1, l2));
 }
 
+/* Same rule the grant path uses: a held lock only stands in the way of a new
+ * request when the ranges overlap, at least one side is a write lock and the
+ * owner differs. */
+static int
+inodelk_grant_conflict(pl_inode_lock_t *held, pl_inode_lock_t *request)
+{
+    return (inodelk_conflict(held, request) &&
+            !same_inodelk_owner(held, request));
+}
+
+/* Context for the granted-lock filter used while revoking stale locks. */
+struct inodelk_revocation {
+    pl_inode_lock_t *request;
+    time_t now;
+    uint32_t timeout; /* age threshold, in seconds */
+    /* only clear locks older than @timeout when triggered by age */
+    gf_boolean_t triggered_by_overage;
+};
+
+/* Only the granted locks that conflict with the request are revocation
+ * candidates. When the revocation is triggered by age, the lock must also be
+ * older than the threshold. */
+static int
+inodelk_revocable(xlator_t *this, void *lock, void *match_data)
+{
+    pl_inode_lock_t *held = lock;
+    struct inodelk_revocation *rev = match_data;
+    time_t age;
+
+    if (!inodelk_grant_conflict(held, rev->request))
+        return 0;
+
+    age = rev->now - held->granted_time;
+    if (rev->triggered_by_overage && age <= (time_t)rev->timeout)
+        return 0;
+
+    return 1;
+}
+
 /*
  * Check to see if the candidate lock overlaps/conflicts with the
  * requested lock.  If so, determine how old the lock is and return
@@ -142,10 +181,8 @@ __stale_inodelk(xlator_t *this, pl_inode_lock_t *candidate_lock,
     posix_locks_private_t *priv = NULL;
 
     priv = this->private;
-    /* Question: Should we just prune them all given the
-     * chance?  Or just the locks we are attempting to acquire?
-     */
-    if (inodelk_conflict(candidate_lock, requested_lock)) {
+    /* Only the locks that can actually block the request are candidates. */
+    if (inodelk_grant_conflict(candidate_lock, requested_lock)) {
         *lock_age_sec = gf_time() - candidate_lock->granted_time;
         if (*lock_age_sec > priv->revocation_secs)
             return _gf_true;
@@ -169,6 +206,7 @@ __inodelk_prune_stale(xlator_t *this, pl_inode_t *pinode, pl_dom_list_t *dom,
     pl_inode_lock_t *tmp = NULL;
     pl_inode_lock_t *lk = NULL;
     gf_boolean_t revoke_lock = _gf_false;
+    gf_boolean_t triggered_by_overage = _gf_true;
     int bcount = 0;
     int gcount = 0;
     int op_errno = 0;
@@ -177,6 +215,7 @@ __inodelk_prune_stale(xlator_t *this, pl_inode_t *pinode, pl_dom_list_t *dom,
     time_t lk_age_sec = 0;
     uint32_t max_blocked = 0;
     char *reason_str = NULL;
+    struct inodelk_revocation rev;
 
     priv = this->private;
 
@@ -206,6 +245,7 @@ __inodelk_prune_stale(xlator_t *this, pl_inode_t *pinode, pl_dom_list_t *dom,
             max_blocked--;
             if (max_blocked == 0) {
                 revoke_lock = _gf_true;
+                triggered_by_overage = _gf_false;
                 reason_str = "max blocked";
                 break;
             }
@@ -215,8 +255,19 @@ __inodelk_prune_stale(xlator_t *this, pl_inode_t *pinode, pl_dom_list_t *dom,
 
 out:
     if (revoke_lock == _gf_true) {
-        clrlk_clear_inodelk(this, pinode, dom, &args, &bcount, &gcount,
-                            &op_errno);
+        /* Revocation used to clear every granted lock of this domain. Only
+         * the locks that conflict with this request (and, for the age
+         * trigger, have outlived the threshold) may be cleared now. */
+        rev.request = lock;
+        rev.now = gf_time();
+        rev.timeout = priv->revocation_secs;
+        rev.triggered_by_overage = triggered_by_overage;
+
+        /* The blocked waiters keep the original clear-all-or-nothing
+         * behaviour; only the granted side is filtered. */
+        clrlk_clear_inodelk_matching(this, pinode, dom, &args,
+                                     inodelk_revocable, &rev, &bcount, &gcount,
+                                     &op_errno);
         gf_log(this->name, GF_LOG_WARNING,
                "Lock revocation [reason: %s; gfid: %s; domain: %s; "
                "age: %ld sec] - Inode lock revoked:  %d granted & %d "
