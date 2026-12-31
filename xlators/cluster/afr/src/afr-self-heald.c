@@ -134,7 +134,7 @@ safe_break(struct subvol_healer *healer)
         if (healer->rerun)
             goto unlock;
 
-        healer->running = _gf_false;
+        healer->state = AFR_HEALER_EXITED;
         ret = _gf_true;
     }
 unlock:
@@ -1105,7 +1105,7 @@ afr_shd_full_healer(void *data)
         {
             run = __afr_shd_healer_wait(healer);
             if (!run)
-                healer->running = _gf_false;
+                healer->state = AFR_HEALER_EXITED;
         }
         pthread_mutex_unlock(&healer->mutex);
 
@@ -1146,7 +1146,7 @@ afr_shd_healer_init(xlator_t *this, struct subvol_healer *healer)
         goto out;
 
     healer->this = this;
-    healer->running = _gf_false;
+    healer->state = AFR_HEALER_IDLE;
     healer->rerun = _gf_false;
     healer->local = _gf_false;
 out:
@@ -1161,24 +1161,18 @@ afr_shd_healer_spawn(xlator_t *this, struct subvol_healer *healer,
 
     pthread_mutex_lock(&healer->mutex);
     {
-        if (healer->running) {
+        if (healer->state == AFR_HEALER_RUNNING) {
             pthread_cond_signal(&healer->cond);
         } else {
-            /* A healer thread can exit on its own: a remote subvolume's
-             * index healer breaks out through safe_break(), which also
-             * clears healer->running. Such a thread is joinable and was
-             * never joined, so glibc still holds its stack. Reap it before
-             * reusing the slot, otherwise every spawn leaks a thread stack.
-             */
-            if (healer->thread) {
+            if (healer->state == AFR_HEALER_EXITED) {
                 pthread_join(healer->thread, NULL);
-                healer->thread = 0;
+                healer->state = AFR_HEALER_IDLE;
             }
             ret = gf_thread_create(&healer->thread, NULL, threadfn, healer,
                                    "shdheal");
             if (ret)
                 goto unlock;
-            healer->running = 1;
+            healer->state = AFR_HEALER_RUNNING;
         }
 
         healer->rerun = 1;

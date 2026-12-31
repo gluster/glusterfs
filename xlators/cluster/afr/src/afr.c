@@ -672,7 +672,7 @@ afr_destroy_healer_object(xlator_t *this, struct subvol_healer *healer)
     if (!healer)
         return;
 
-    if (healer->running) {
+    if (healer->state == AFR_HEALER_RUNNING) {
         /*
          * If there are any resources to cleanup, We need
          * to do that gracefully using pthread_cleanup_push
@@ -681,15 +681,10 @@ afr_destroy_healer_object(xlator_t *this, struct subvol_healer *healer)
         if (ret)
             gf_msg(this->name, GF_LOG_WARNING, 0, AFR_MSG_SELF_HEAL_FAILED,
                    "Failed to clean up healer threads.");
-        healer->thread = 0;
-    } else if (healer->thread) {
-        /* The healer thread has already exited on its own: it clears
-         * healer->running via safe_break() (or the idle timeout) before
-         * returning. It is a joinable thread, so join it here to release
-         * its stack instead of leaving it held by glibc forever.
-         */
+        healer->state = AFR_HEALER_IDLE;
+    } else if (healer->state == AFR_HEALER_EXITED) {
         pthread_join(healer->thread, NULL);
-        healer->thread = 0;
+        healer->state = AFR_HEALER_IDLE;
     }
     pthread_cond_destroy(&healer->cond);
     pthread_mutex_destroy(&healer->mutex);
