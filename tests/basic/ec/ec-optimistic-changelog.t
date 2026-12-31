@@ -72,8 +72,8 @@ TEST touch $M0/c
 EXPECT 4 get_pending_heal_count $V0 #two for each active brick
 $CLI volume start $V0 force
 EXPECT_WITHIN $CHILD_UP_TIMEOUT "3" ec_child_up_count $V0 0
-getfattr -d -m. -e hex $M0 2>&1 > /dev/null
-getfattr -d -m. -e hex $M0/c 2>&1 > /dev/null
+stat $M0 > /dev/null
+stat $M0/c > /dev/null
 EXPECT_WITHIN $HEAL_TIMEOUT "^0$" get_pending_heal_count $V0
 
 ############################################################
@@ -84,7 +84,7 @@ TEST chmod 0777 $M0/c
 EXPECT 2 get_pending_heal_count $V0 #One for each active brick
 $CLI volume start $V0 force
 EXPECT_WITHIN $CHILD_UP_TIMEOUT "3" ec_child_up_count $V0 0
-getfattr -d -m. -e hex $M0/c 2>&1 > /dev/null
+stat $M0/c > /dev/null
 EXPECT_WITHIN $HEAL_TIMEOUT "^0$" get_pending_heal_count $V0
 
 ############################################################
@@ -106,7 +106,7 @@ EXPECT 2 get_pending_heal_count $V0 #One for each active brick
 $CLI volume start $V0 force
 EXPECT_WITHIN $CHILD_UP_TIMEOUT "3" ec_child_up_count $V0 0
 #Accessing file should heal the file now
-getfattr -d -m. -e hex $M0/aa 2>&1 > /dev/null
+stat $M0/aa > /dev/null
 EXPECT_WITHIN $HEAL_TIMEOUT "^0$" get_pending_heal_count $V0
 
 ############################################################
@@ -132,8 +132,8 @@ TEST touch $M0/cc
 EXPECT 4 get_pending_heal_count $V0 #two for each active brick
 $CLI volume start $V0 force
 EXPECT_WITHIN $CHILD_UP_TIMEOUT "3" ec_child_up_count $V0 0
-getfattr -d -m. -e hex $M0 2>&1 > /dev/null
-getfattr -d -m. -e hex $M0/cc 2>&1 > /dev/null
+stat $M0 > /dev/null
+stat $M0/cc > /dev/null
 EXPECT_WITHIN $HEAL_TIMEOUT "^0$" get_pending_heal_count $V0
 
 ############################################################
@@ -145,7 +145,7 @@ TEST chmod 0777 $M0/cc
 EXPECT 2 get_pending_heal_count $V0 #One for each active brick
 $CLI volume start $V0 force
 EXPECT_WITHIN $CHILD_UP_TIMEOUT "3" ec_child_up_count $V0 0
-getfattr -d -m. -e hex $M0/cc 2>&1 > /dev/null
+stat $M0/cc > /dev/null
 EXPECT_WITHIN $HEAL_TIMEOUT "^0$" get_pending_heal_count $V0
 
 ############################################################

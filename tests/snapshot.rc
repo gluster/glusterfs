@@ -382,9 +382,17 @@ function snap_config()
         $cli_index snapshot config | grep "^$var" | sed 's/.*: //'
 }
 
+function get_snapd_pid() {
+        ps auxww | grep glusterfs | grep snapd.pid | grep -v grep | awk '{print $2}'
+}
+
+function get_snapd_count() {
+        get_snapd_pid | wc -l
+}
+
 function check_if_snapd_exist() {
         local pid
-        pid=$(ps aux | grep "snapd" | grep -v grep | awk '{print $2}')
+        pid=$(get_snapd_pid)
         if [ -n "$pid" ]; then echo "Y"; else echo "N"; fi
 }
 

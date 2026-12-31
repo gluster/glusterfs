@@ -5,6 +5,7 @@
 
 . $(dirname $0)/../../include.rc
 . $(dirname $0)/../../volume.rc
+. $(dirname $0)/../../snapshot.rc
 
 cleanup;
 
@@ -23,7 +24,7 @@ TEST $CLI volume set $V0 performance.io-cache off
 TEST $CLI volume start $V0
 
 ## Kill snapd daemon and then try to stop the volume which should not fail
-kill $(ps aux | grep glusterfsd | grep snapd | awk '{print $2}')
+kill $(get_snapd_pid)
 
 TEST $CLI volume stop $V0
 
