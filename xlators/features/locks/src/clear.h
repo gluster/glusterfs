@@ -39,6 +39,11 @@ typedef enum {
 struct _clrlk_args;
 typedef struct _clrlk_args clrlk_args;
 
+/* Optional filter for the granted locks a clear pass is allowed to remove.
+ * The callback must return non-zero for the locks that should be cleared. */
+typedef int (*clrlk_granted_match_fn)(xlator_t *this, void *lock,
+                                      void *match_data);
+
 struct _clrlk_args {
     int type;
     int kind;
@@ -55,6 +60,11 @@ clrlk_clear_posixlk(xlator_t *this, pl_inode_t *pl_inode, clrlk_args *args,
 int
 clrlk_clear_inodelk(xlator_t *this, pl_inode_t *pl_inode, pl_dom_list_t *dom,
                     clrlk_args *args, int *blkd, int *granted, int *op_errno);
+int
+clrlk_clear_inodelk_matching(xlator_t *this, pl_inode_t *pl_inode,
+                             pl_dom_list_t *dom, clrlk_args *args,
+                             clrlk_granted_match_fn match, void *match_data,
+                             int *blkd, int *granted, int *op_errno);
 int
 clrlk_clear_entrylk(xlator_t *this, pl_inode_t *pl_inode, pl_dom_list_t *dom,
                     clrlk_args *args, int *blkd, int *granted, int *op_errno);

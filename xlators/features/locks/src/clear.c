@@ -220,10 +220,12 @@ out:
     return ret;
 }
 
-/* Returns 0 on success and -1 on failure */
-int
-clrlk_clear_inodelk(xlator_t *this, pl_inode_t *pl_inode, pl_dom_list_t *dom,
-                    clrlk_args *args, int *blkd, int *granted, int *op_errno)
+/* Returns 0 on success and -1 on failure. @match, when given, filters the
+ * granted locks that may be cleared; blocked locks are not filtered. */
+static int
+__clrlk_clear_inodelk(xlator_t *this, pl_inode_t *pl_inode, pl_dom_list_t *dom,
+                      clrlk_args *args, clrlk_granted_match_fn match,
+                      void *match_data, int *blkd, int *granted, int *op_errno)
 {
     posix_locks_private_t *priv;
     pl_inode_lock_t *ilock = NULL;
@@ -306,6 +308,9 @@ granted:
                               ilock->user_flock.l_len != ulock.l_len))
                 continue;
 
+            if (match && !match(this, ilock, match_data))
+                continue;
+
             gcount++;
             list_del_init(&ilock->client_list);
             list_del_init(&ilock->list);
@@ -330,6 +335,27 @@ out:
     *blkd = bcount;
     *granted = gcount;
     return ret;
+}
+
+/* Returns 0 on success and -1 on failure */
+int
+clrlk_clear_inodelk(xlator_t *this, pl_inode_t *pl_inode, pl_dom_list_t *dom,
+                    clrlk_args *args, int *blkd, int *granted, int *op_errno)
+{
+    return __clrlk_clear_inodelk(this, pl_inode, dom, args, NULL, NULL, blkd,
+                                 granted, op_errno);
+}
+
+/* Same as clrlk_clear_inodelk(), but only the granted locks accepted by
+ * @match are cleared. */
+int
+clrlk_clear_inodelk_matching(xlator_t *this, pl_inode_t *pl_inode,
+                             pl_dom_list_t *dom, clrlk_args *args,
+                             clrlk_granted_match_fn match, void *match_data,
+                             int *blkd, int *granted, int *op_errno)
+{
+    return __clrlk_clear_inodelk(this, pl_inode, dom, args, match, match_data,
+                                 blkd, granted, op_errno);
 }
 
 /* Returns 0 on success and -1 on failure */
