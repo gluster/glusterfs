@@ -4304,9 +4304,11 @@ glusterfs_compute_sha256(const unsigned char *content, size_t size,
                          char *sha256_hash)
 {
 #if OPENSSL_VERSION_NUMBER >= 0x030000000  // 3.0.0
+    EVP_MD *sha256 = EVP_MD_fetch(NULL, "SHA256", NULL);
 
     EVP_Digest((const unsigned char *)(content), size,
-               (unsigned char *)sha256_hash, NULL, EVP_sha256(), NULL);
+               (unsigned char *)sha256_hash, NULL, sha256, NULL);
+    EVP_MD_free(sha256);
 #else
     SHA256_CTX sha256;
 
