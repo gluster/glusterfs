@@ -54,6 +54,15 @@ TEST glusterfs -s $H0 --volfile-id $GSV0 $M1
 #Create geo-rep session
 TEST create_georep_session $primary $secondary
 
+# Check the state file resolved during push-pem and read each change back
+# through a fresh gsyncd process before starting replication (#4480).
+EXPECT "$WORKING_DIR/monitor.status" $GEOREP_CLI $primary $secondary config state-file
+EXPECT "3" $GEOREP_CLI $primary $secondary config sync-jobs
+TEST $GEOREP_CLI $primary $secondary config sync-jobs 1
+EXPECT "1" $GEOREP_CLI $primary $secondary config sync-jobs
+TEST $GEOREP_CLI $primary $secondary config \!sync-jobs
+EXPECT "3" $GEOREP_CLI $primary $secondary config sync-jobs
+
 #Config gluster-command-dir
 TEST $GEOREP_CLI $primary $secondary config gluster-command-dir ${GLUSTER_CMD_DIR}
 
