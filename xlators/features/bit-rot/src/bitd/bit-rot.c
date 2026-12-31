@@ -17,6 +17,9 @@
 #include "bit-rot-scrub.h"
 #include <pthread.h>
 #include "bit-rot-bitd-messages.h"
+#if OPENSSL_VERSION_NUMBER >= 0x030000000  // 3.0.0
+#include <openssl/evp.h>
+#endif
 
 #define BR_HASH_CALC_READ_SIZE (128 * 1024)
 
@@ -265,10 +268,66 @@ out:
     return ret;
 }
 
+#if OPENSSL_VERSION_NUMBER >= 0x030000000  // 3.0.0
 /**
  * read 128k block from the object @object from the offset @offset
  * and return the buffer.
  */
+static int32_t
+br_object_read_block_and_sign(xlator_t *this, fd_t *fd, br_child_t *child,
+                              off_t offset, size_t size, EVP_MD_CTX *ctx)
+{
+    int32_t ret = -1;
+    tbf_t *tbf = NULL;
+    struct iovec *iovec = NULL;
+    struct iobref *iobref = NULL;
+    br_private_t *priv = NULL;
+    int count = 0;
+    int i = 0;
+
+    GF_VALIDATE_OR_GOTO("bit-rot", this, out);
+    GF_VALIDATE_OR_GOTO(this->name, fd, out);
+    GF_VALIDATE_OR_GOTO(this->name, fd->inode, out);
+    GF_VALIDATE_OR_GOTO(this->name, child, out);
+    GF_VALIDATE_OR_GOTO(this->name, this->private, out);
+
+    priv = this->private;
+
+    GF_VALIDATE_OR_GOTO(this->name, priv->tbf, out);
+    tbf = priv->tbf;
+
+    ret = syncop_readv(child->xl, fd, size, offset, 0, &iovec, &count, &iobref,
+                       NULL, NULL, NULL);
+
+    if (ret < 0) {
+        gf_smsg(this->name, GF_LOG_ERROR, errno, BRB_MSG_READV_FAILED,
+                "gfid=%s", uuid_utoa(fd->inode->gfid), NULL);
+        ret = -1;
+        goto out;
+    }
+
+    if (ret == 0)
+        goto out;
+
+    for (i = 0; i < count; i++) {
+        TBF_THROTTLE_BEGIN(tbf, TBF_OP_HASH, iovec[i].iov_len);
+        {
+            EVP_DigestUpdate(ctx, (const unsigned char *)(iovec[i].iov_base),
+                          iovec[i].iov_len);
+        }
+        TBF_THROTTLE_BEGIN(tbf, TBF_OP_HASH, iovec[i].iov_len);
+    }
+
+out:
+    if (iovec)
+        GF_FREE(iovec);
+
+    if (iobref)
+        iobref_unref(iobref);
+
+    return ret;
+}
+#else
 static int32_t
 br_object_read_block_and_sign(xlator_t *this, fd_t *fd, br_child_t *child,
                               off_t offset, size_t size, SHA256_CTX *sha256)
@@ -323,6 +382,7 @@ out:
 
     return ret;
 }
+#endif
 
 int32_t
 br_calculate_obj_checksum(unsigned char *md, br_child_t *child, fd_t *fd)
@@ -332,18 +392,32 @@ br_calculate_obj_checksum(unsigned char *md, br_child_t *child, fd_t *fd)
     size_t block = BR_HASH_CALC_READ_SIZE;
     xlator_t *this = NULL;
 
+#if OPENSSL_VERSION_NUMBER >= 0x030000000  // 3.0.0
+    EVP_MD_CTX *ctx = EVP_MD_CTX_create();
+    EVP_MD *sha256 = EVP_MD_fetch(NULL, "SHA256", "provider=default");
+    if (!sha256 && !EVP_DigestInit_ex(ctx, sha256, NULL)) {
+        gf_smsg(this->name, GF_LOG_ERROR, 0, BRB_MSG_CHECKSUM_CTX_INIT_FAILED,
+                "object-gfid=%s", uuid_utoa(fd->inode->gfid), NULL);
+        goto out;
+    }
+#else
     SHA256_CTX sha256;
+    SHA256_Init(&sha256);
+#endif
 
     GF_VALIDATE_OR_GOTO("bit-rot", child, out);
     GF_VALIDATE_OR_GOTO("bit-rot", fd, out);
 
     this = child->this;
 
-    SHA256_Init(&sha256);
-
     while (1) {
+#if OPENSSL_VERSION_NUMBER >= 0x030000000  // 3.0.0
+        ret = br_object_read_block_and_sign(this, fd, child, offset, block,
+                                            ctx);
+#else
         ret = br_object_read_block_and_sign(this, fd, child, offset, block,
                                             &sha256);
+#endif
         if (ret < 0) {
             gf_smsg(this->name, GF_LOG_ERROR, 0, BRB_MSG_BLOCK_READ_FAILED,
                     "offset=%" PRIu64, offset, "object-gfid=%s",
@@ -357,10 +431,19 @@ br_calculate_obj_checksum(unsigned char *md, br_child_t *child, fd_t *fd)
         offset += ret;
     }
 
-    if (ret == 0)
+    if (ret == 0) {
+#if OPENSSL_VERSION_NUMBER >= 0x030000000  // 3.0.0
+        EVP_DigestFinal_ex(ctx, md, NULL);
+#else
         SHA256_Final(md, &sha256);
+#endif
+    }
 
 out:
+#if OPENSSL_VERSION_NUMBER >= 0x030000000  // 3.0.0
+    EVP_MD_free(sha256);
+    EVP_MD_CTX_free(ctx);
+#endif
     return ret;
 }
 
