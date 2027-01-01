@@ -23,10 +23,6 @@ import time
 import requests
 from prettytable import PrettyTable
 
-from gluster.cliutils import (Cmd, node_output_ok, node_output_notok,
-                              sync_file_to_peers, GlusterCmdException,
-                              output_error, execute_in_peers, runcli,
-                              set_common_args_func)
 from gfevents.utils import LockedOpen, get_jwt_token, save_https_cert, NamedTempOpen
 
 from gfevents.eventsapiconf import (WEBHOOKS_FILE_TO_SYNC,
@@ -35,6 +31,7 @@ from gfevents.eventsapiconf import (WEBHOOKS_FILE_TO_SYNC,
                                     CUSTOM_CONFIG_FILE,
                                     CUSTOM_CONFIG_FILE_TO_SYNC,
                                     EVENTSD,
+                                    PYTHON_SITE_PACKAGES,
                                     CONFIG_KEYS,
                                     BOOL_CONFIGS,
                                     INT_CONFIGS,
@@ -49,6 +46,13 @@ from gfevents.eventsapiconf import (WEBHOOKS_FILE_TO_SYNC,
                                     ERROR_SAME_CONFIG,
                                     ERROR_WEBHOOK_SYNC_FAILED,
                                     CERTS_DIR)
+
+# cliutils may be installed outside the default search path
+sys.path.append(PYTHON_SITE_PACKAGES)
+from gluster.cliutils import (Cmd, node_output_ok, node_output_notok,
+                              sync_file_to_peers, GlusterCmdException,
+                              output_error, execute_in_peers, runcli,
+                              set_common_args_func)
 
 
 def handle_output_error(err, errcode=1, json_output=False):

@@ -21,8 +21,11 @@ initiated. Adds `command=` prefix to common_secret.pem.pub if `--no-prefix`
 argument is not passed.
 """
 import os
+import sys
 import glob
 
+# cliutils may be installed outside the default search path
+sys.path.append("@BUILD_PYTHON_SITE_PACKAGES_EXPANDED@")
 from gluster.cliutils import (node_output_ok, execute, execute_in_peers,
                               Cmd, runcli)
 from prettytable import PrettyTable

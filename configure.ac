@@ -774,10 +774,13 @@ BUILD_PYTHON_SITE_PACKAGES=${pythondir}
 AC_SUBST(BUILD_PYTHON_SITE_PACKAGES)
 
 # Eval two times to expand fully. First eval replaces $exec_prefix into $prefix
-# Second eval will expand $prefix
+# Second eval will expand $prefix, which is still NONE here without --prefix
+old_prefix=$prefix
+test "x$prefix" = xNONE && prefix=$ac_default_prefix
 build_python_site_packages_temp="${pythondir}"
 eval build_python_site_packages_temp=\"${build_python_site_packages_temp}\"
 eval build_python_site_packages_temp=\"${build_python_site_packages_temp}\"
+prefix=$old_prefix
 BUILD_PYTHON_SITE_PACKAGES_EXPANDED=${build_python_site_packages_temp}
 AC_SUBST(BUILD_PYTHON_SITE_PACKAGES_EXPANDED)
 
