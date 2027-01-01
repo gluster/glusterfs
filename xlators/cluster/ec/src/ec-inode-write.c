@@ -2039,6 +2039,21 @@ ec_writev_start(ec_fop_data_t *fop)
     if (err != 0) {
         goto failed_fd;
     }
+
+    if (fop->user_size == 0) {
+        /* A zero-length write must not modify data or size, so avoid the
+         * partial-stripe read/merge and write path below. */
+        fop->offset = 0;
+        fop->head = 0;
+        fop->size = 0;
+        fop->frag_range.first = 0;
+        fop->frag_range.last = 0;
+        fop->vector[0].iov_len = 0;
+        fop->vector[1].iov_len = 0;
+        err = 0;
+        goto failed_fd;
+    }
+
     tail = fop->size - fop->user_size - fop->head;
     if (fop->head > 0) {
         if (current > fop->offset) {
