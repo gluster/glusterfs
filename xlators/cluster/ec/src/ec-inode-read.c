@@ -1356,6 +1356,10 @@ ec_manager_readv(ec_fop_data_t *fop, int32_t state)
 
     switch (state) {
         case EC_STATE_INIT:
+            if (fop->offset < 0) {
+                ec_fop_set_error(fop, EINVAL);
+                return EC_STATE_REPORT;
+            }
             fop->user_size = fop->size;
             fop->head = ec_adjust_offset_down(fop->xl->private, &fop->offset,
                                               _gf_true);
