@@ -82,7 +82,7 @@ dump_history_trace(circular_buffer_t *cb, void *data)
     gf_proc_dump_write("FOP", "%s\n", (char *)cb->data);
 }
 
-int
+static int
 trace_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                  struct iatt *buf, struct iatt *preparent,
@@ -135,7 +135,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -168,7 +168,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *buf,
                dict_t *xdata)
@@ -206,7 +206,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iovec *vector,
                 int32_t count, struct iatt *buf, struct iobref *iobref,
@@ -246,7 +246,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -291,7 +291,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, gf_dirent_t *buf,
                   dict_t *xdata)
@@ -319,7 +319,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, gf_dirent_t *buf,
                    dict_t *xdata)
@@ -365,7 +365,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -411,7 +411,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                   struct iatt *statpost, dict_t *xdata)
@@ -457,7 +457,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *statpre,
                    struct iatt *statpost, dict_t *xdata)
@@ -501,7 +501,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                  struct iatt *postparent, dict_t *xdata)
@@ -549,7 +549,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *buf,
                  struct iatt *preoldparent, struct iatt *postoldparent,
@@ -613,7 +613,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, const char *buf,
                    struct iatt *stbuf, dict_t *xdata)
@@ -654,7 +654,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, inode_t *inode,
                  struct iatt *buf, dict_t *xdata, struct iatt *postparent)
@@ -708,7 +708,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, inode_t *inode,
                   struct iatt *buf, struct iatt *preparent,
@@ -758,7 +758,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *buf, struct iatt *preparent,
@@ -808,7 +808,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *buf, struct iatt *preparent,
@@ -858,7 +858,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *buf, struct iatt *preparent,
@@ -911,7 +911,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -937,7 +937,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -969,7 +969,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                 struct iatt *postparent, dict_t *xdata)
@@ -1016,7 +1016,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                    struct iatt *postbuf, dict_t *xdata)
@@ -1062,7 +1062,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                  dict_t *xdata)
@@ -1112,7 +1112,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1138,7 +1138,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *dict,
                    dict_t *xdata)
@@ -1168,7 +1168,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1194,7 +1194,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fgetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *dict,
                     dict_t *xdata)
@@ -1224,7 +1224,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1251,7 +1251,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1277,7 +1277,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1305,7 +1305,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                     struct iatt *postbuf, dict_t *xdata)
@@ -1351,7 +1351,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *buf,
                 dict_t *xdata)
@@ -1390,7 +1390,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_lk_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct gf_flock *lock, dict_t *xdata)
 {
@@ -1431,7 +1431,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_entrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1457,7 +1457,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fentrylk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1483,7 +1483,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_xattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *dict, dict_t *xdata)
 {
@@ -1509,7 +1509,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fxattrop_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *dict,
                    dict_t *xdata)
@@ -1536,7 +1536,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_inodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1562,7 +1562,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_finodelk_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                    int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1588,7 +1588,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_rchecksum_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, uint32_t weak_checksum,
                     uint8_t *strong_checksum, dict_t *xdata)
@@ -1620,7 +1620,7 @@ out:
 
 /* *_cbk section over <----------> fop section start */
 
-int
+static int
 trace_entrylk(call_frame_t *frame, xlator_t *this, const char *volume,
               loc_t *loc, const char *basename, entrylk_cmd cmd,
               entrylk_type type, dict_t *xdata)
@@ -1656,7 +1656,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_inodelk(call_frame_t *frame, xlator_t *this, const char *volume,
               loc_t *loc, int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -1736,7 +1736,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_finodelk(call_frame_t *frame, xlator_t *this, const char *volume,
                fd_t *fd, int32_t cmd, struct gf_flock *flock, dict_t *xdata)
 {
@@ -1815,7 +1815,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
               gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1845,7 +1845,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
                gf_xattrop_flags_t flags, dict_t *dict, dict_t *xdata)
 {
@@ -1874,7 +1874,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     trace_conf_t *conf = NULL;
@@ -1903,7 +1903,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     trace_conf_t *conf = NULL;
@@ -1931,7 +1931,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
                dict_t *xdata)
 {
@@ -1964,7 +1964,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             dev_t dev, mode_t umask, dict_t *xdata)
 {
@@ -1995,7 +1995,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
             mode_t umask, dict_t *xdata)
 {
@@ -2025,7 +2025,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int xflag,
              dict_t *xdata)
 {
@@ -2053,7 +2053,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
             dict_t *xdata)
 {
@@ -2083,7 +2083,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_symlink(call_frame_t *frame, xlator_t *this, const char *linkpath,
               loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -2114,7 +2114,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
              dict_t *xdata)
 {
@@ -2160,7 +2160,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
            dict_t *xdata)
 {
@@ -2205,7 +2205,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
               struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2274,7 +2274,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2397,7 +2397,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
                dict_t *xdata)
 {
@@ -2430,7 +2430,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
            fd_t *fd, dict_t *xdata)
 {
@@ -2460,7 +2460,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
              mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -2491,7 +2491,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -2522,7 +2522,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_writev(call_frame_t *frame, xlator_t *this, fd_t *fd,
              struct iovec *vector, int32_t count, off_t offset, uint32_t flags,
              struct iobref *iobref, dict_t *xdata)
@@ -2561,7 +2561,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     trace_conf_t *conf = NULL;
@@ -2587,7 +2587,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     trace_conf_t *conf = NULL;
@@ -2614,7 +2614,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
             dict_t *xdata)
 {
@@ -2642,7 +2642,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
                int32_t flags, dict_t *xdata)
 {
@@ -2671,7 +2671,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                const char *name, dict_t *xdata)
 {
@@ -2700,7 +2700,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   const char *name, dict_t *xdata)
 {
@@ -2730,7 +2730,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
               dict_t *xdata)
 {
@@ -2759,7 +2759,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                off_t offset, dict_t *dict)
 {
@@ -2791,7 +2791,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
               off_t offset, dict_t *xdata)
 {
@@ -2823,7 +2823,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
                dict_t *xdata)
 {
@@ -2852,7 +2852,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
              dict_t *xdata)
 {
@@ -2881,7 +2881,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 trace_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 int32_t len, dict_t *xdata)
 {
@@ -2912,7 +2912,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 trace_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume,
                fd_t *fd, const char *basename, entrylk_cmd cmd,
                entrylk_type type, dict_t *xdata)
@@ -2948,7 +2948,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 trace_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
                 dict_t *xdata)
 {
@@ -2976,7 +2976,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 trace_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
                 int32_t flags, dict_t *xdata)
 {
@@ -3004,7 +3004,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                 dict_t *xdata)
 {
@@ -3034,7 +3034,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     trace_conf_t *conf = NULL;
@@ -3061,7 +3061,7 @@ out:
     return 0;
 }
 
-int
+static int
 trace_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
          struct gf_flock *lock, dict_t *xdata)
 {
@@ -3097,7 +3097,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 trace_forget(xlator_t *this, inode_t *inode)
 {
     trace_conf_t *conf = NULL;
@@ -3120,7 +3120,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 trace_releasedir(xlator_t *this, fd_t *fd)
 {
     trace_conf_t *conf = NULL;
@@ -3143,7 +3143,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 trace_release(xlator_t *this, fd_t *fd)
 {
     trace_conf_t *conf = NULL;
@@ -3167,7 +3167,7 @@ out:
     return 0;
 }
 
-void
+static void
 enable_all_calls(int enabled)
 {
     int i;
@@ -3176,7 +3176,7 @@ enable_all_calls(int enabled)
         trace_fop_names[i].enabled = enabled;
 }
 
-void
+static void
 enable_call(const char *name, int enabled)
 {
     int i;
@@ -3189,7 +3189,7 @@ enable_call(const char *name, int enabled)
   include = 1 for "include-ops"
   = 0 for "exclude-ops"
 */
-void
+static void
 process_call_list(const char *list, int include)
 {
     enable_all_calls(include ? 0 : 1);
@@ -3202,7 +3202,7 @@ process_call_list(const char *list, int include)
     }
 }
 
-int32_t
+static int32_t
 trace_dump_history(xlator_t *this)
 {
     int ret = -1;
@@ -3227,7 +3227,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -3247,7 +3247,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     int32_t ret = -1;
@@ -3303,7 +3303,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     dict_t *options = NULL;
@@ -3427,7 +3427,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     if (!this)

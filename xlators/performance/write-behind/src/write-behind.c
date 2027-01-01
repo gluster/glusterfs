@@ -190,7 +190,7 @@ typedef struct wb_conf {
     gf_boolean_t resync_after_fsync;
 } wb_conf_t;
 
-wb_inode_t *
+static wb_inode_t *
 __wb_inode_ctx_get(xlator_t *this, inode_t *inode)
 {
     uint64_t value = 0;
@@ -206,7 +206,7 @@ __wb_inode_ctx_get(xlator_t *this, inode_t *inode)
     return wb_inode;
 }
 
-wb_inode_t *
+static wb_inode_t *
 wb_inode_ctx_get(xlator_t *this, inode_t *inode)
 {
     wb_inode_t *wb_inode = NULL;
@@ -256,7 +256,7 @@ wb_set_invalidate(wb_inode_t *wb_inode)
     return;
 }
 
-void
+static void
 wb_process_queue(wb_inode_t *wb_inode);
 
 /*
@@ -283,7 +283,7 @@ wb_process_queue(wb_inode_t *wb_inode);
   }
 */
 
-gf_boolean_t
+static gf_boolean_t
 wb_requests_overlap(wb_request_t *req1, wb_request_t *req2)
 {
     uint64_t r1_start = 0;
@@ -309,7 +309,7 @@ wb_requests_overlap(wb_request_t *req1, wb_request_t *req2)
     return do_overlap;
 }
 
-gf_boolean_t
+static gf_boolean_t
 wb_requests_conflict(wb_request_t *lie, wb_request_t *req)
 {
     wb_conf_t *conf = NULL;
@@ -340,7 +340,7 @@ wb_requests_conflict(wb_request_t *lie, wb_request_t *req)
     return wb_requests_overlap(lie, req);
 }
 
-wb_request_t *
+static wb_request_t *
 wb_liability_has_conflict(wb_inode_t *wb_inode, wb_request_t *req)
 {
     wb_request_t *each = NULL;
@@ -357,7 +357,7 @@ wb_liability_has_conflict(wb_inode_t *wb_inode, wb_request_t *req)
     return NULL;
 }
 
-wb_request_t *
+static wb_request_t *
 wb_wip_has_conflict(wb_inode_t *wb_inode, wb_request_t *req)
 {
     wb_request_t *each = NULL;
@@ -484,7 +484,7 @@ out:
     return req;
 }
 
-gf_boolean_t
+static gf_boolean_t
 wb_enqueue_common(wb_inode_t *wb_inode, call_stub_t *stub, int tempted)
 {
     wb_request_t *req = NULL;
@@ -619,19 +619,19 @@ out:
     return _gf_true;
 }
 
-gf_boolean_t
+static gf_boolean_t
 wb_enqueue(wb_inode_t *wb_inode, call_stub_t *stub)
 {
     return wb_enqueue_common(wb_inode, stub, 0);
 }
 
-gf_boolean_t
+static gf_boolean_t
 wb_enqueue_tempted(wb_inode_t *wb_inode, call_stub_t *stub)
 {
     return wb_enqueue_common(wb_inode, stub, 1);
 }
 
-wb_inode_t *
+static wb_inode_t *
 __wb_inode_create(xlator_t *this, inode_t *inode)
 {
     wb_inode_t *wb_inode = NULL;
@@ -672,7 +672,7 @@ out:
     return wb_inode;
 }
 
-wb_inode_t *
+static wb_inode_t *
 wb_inode_create(xlator_t *this, inode_t *inode)
 {
     wb_inode_t *wb_inode = NULL;
@@ -691,7 +691,7 @@ out:
     return wb_inode;
 }
 
-void
+static void
 wb_inode_destroy(wb_inode_t *wb_inode)
 {
     GF_VALIDATE_OR_GOTO("write-behind", wb_inode, out);
@@ -706,7 +706,7 @@ out:
     return;
 }
 
-void
+static void
 __wb_fulfill_request(wb_request_t *req)
 {
     wb_inode_t *wb_inode = NULL;
@@ -749,7 +749,7 @@ __wb_fulfill_request(wb_request_t *req)
 }
 
 /* get a flush/fsync waiting on req */
-wb_request_t *
+static wb_request_t *
 __wb_request_waiting_on(wb_request_t *req)
 {
     wb_inode_t *wb_inode = NULL;
@@ -768,7 +768,7 @@ __wb_request_waiting_on(wb_request_t *req)
     return NULL;
 }
 
-void
+static void
 __wb_add_request_for_retry(wb_request_t *req)
 {
     wb_inode_t *wb_inode = NULL;
@@ -799,7 +799,7 @@ out:
     return;
 }
 
-void
+static void
 __wb_add_head_for_retry(wb_request_t *head)
 {
     wb_request_t *req = NULL, *tmp = NULL;
@@ -818,7 +818,7 @@ out:
     return;
 }
 
-void
+static void
 wb_add_head_for_retry(wb_request_t *head)
 {
     if (!head)
@@ -834,7 +834,7 @@ out:
     return;
 }
 
-void
+static void
 __wb_fulfill_request_err(wb_request_t *req, int32_t op_errno)
 {
     wb_inode_t *wb_inode = NULL;
@@ -878,7 +878,7 @@ __wb_fulfill_request_err(wb_request_t *req, int32_t op_errno)
     return;
 }
 
-void
+static void
 wb_head_done(wb_request_t *head)
 {
     wb_request_t *req = NULL;
@@ -899,7 +899,7 @@ wb_head_done(wb_request_t *head)
     UNLOCK(&wb_inode->lock);
 }
 
-void
+static void
 __wb_fulfill_err(wb_request_t *head, int op_errno)
 {
     wb_request_t *req = NULL, *tmp = NULL;
@@ -920,7 +920,7 @@ out:
     return;
 }
 
-void
+static void
 wb_fulfill_err(wb_request_t *head, int op_errno)
 {
     wb_inode_t *wb_inode = NULL;
@@ -934,7 +934,7 @@ wb_fulfill_err(wb_request_t *head, int op_errno)
     UNLOCK(&wb_inode->lock);
 }
 
-void
+static void
 __wb_modify_write_request(wb_request_t *req, int synced_size)
 {
     struct iovec *vector = NULL;
@@ -955,7 +955,7 @@ out:
     return;
 }
 
-int
+static int
 __wb_fulfill_short_write(wb_request_t *req, int size, gf_boolean_t *fulfilled)
 {
     int accounted_size = 0;
@@ -977,7 +977,7 @@ out:
     return accounted_size;
 }
 
-void
+static void
 wb_fulfill_short_write(wb_request_t *head, int size)
 {
     wb_inode_t *wb_inode = NULL;
@@ -1038,7 +1038,7 @@ out:
     return;
 }
 
-int
+static int
 wb_fulfill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                struct iatt *postbuf, dict_t *xdata)
@@ -1098,7 +1098,7 @@ wb_fulfill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
         head->total_size += req->write_size;                                   \
     } while (0)
 
-int
+static int
 wb_fulfill_head(wb_inode_t *wb_inode, wb_request_t *head)
 {
     struct iovec vector[MAX_VECTOR_COUNT];
@@ -1157,7 +1157,7 @@ err:
         vector_count = 0;                                                      \
     } while (0)
 
-int
+static int
 wb_fulfill(wb_inode_t *wb_inode, list_head_t *liabilities)
 {
     wb_request_t *req = NULL;
@@ -1216,7 +1216,7 @@ wb_fulfill(wb_inode_t *wb_inode, list_head_t *liabilities)
     return ret;
 }
 
-void
+static void
 wb_do_unwinds(wb_inode_t *wb_inode, list_head_t *lies)
 {
     wb_request_t *req = NULL;
@@ -1241,7 +1241,7 @@ wb_do_unwinds(wb_inode_t *wb_inode, list_head_t *lies)
     return;
 }
 
-void
+static void
 __wb_pick_unwinds(wb_inode_t *wb_inode, list_head_t *lies)
 {
     wb_request_t *req = NULL;
@@ -1284,7 +1284,7 @@ __wb_pick_unwinds(wb_inode_t *wb_inode, list_head_t *lies)
     return;
 }
 
-int
+static int
 __wb_collapse_small_writes(wb_conf_t *conf, wb_request_t *holder,
                            wb_request_t *req)
 {
@@ -1349,7 +1349,7 @@ out:
     return ret;
 }
 
-void
+static void
 __wb_preprocess_winds(wb_inode_t *wb_inode)
 {
     off_t offset_expected = 0;
@@ -1475,7 +1475,7 @@ __wb_preprocess_winds(wb_inode_t *wb_inode)
     return;
 }
 
-int
+static int
 __wb_handle_failed_conflict(wb_request_t *req, wb_request_t *conflict,
                             list_head_t *tasks)
 {
@@ -1582,7 +1582,7 @@ __wb_handle_failed_conflict(wb_request_t *req, wb_request_t *conflict,
     return 0;
 }
 
-int
+static int
 __wb_pick_winds(wb_inode_t *wb_inode, list_head_t *tasks,
                 list_head_t *liabilities)
 {
@@ -1706,7 +1706,7 @@ __wb_pick_winds(wb_inode_t *wb_inode, list_head_t *tasks,
     return 0;
 }
 
-void
+static void
 wb_do_winds(wb_inode_t *wb_inode, list_head_t *tasks)
 {
     wb_request_t *req = NULL;
@@ -1726,7 +1726,7 @@ wb_do_winds(wb_inode_t *wb_inode, list_head_t *tasks)
     }
 }
 
-void
+static void
 wb_process_queue(wb_inode_t *wb_inode)
 {
     list_head_t tasks;
@@ -1769,7 +1769,7 @@ wb_process_queue(wb_inode_t *wb_inode)
     return;
 }
 
-void
+static void
 wb_set_inode_size(wb_inode_t *wb_inode, struct iatt *postbuf)
 {
     GF_ASSERT(wb_inode);
@@ -1782,7 +1782,7 @@ wb_set_inode_size(wb_inode_t *wb_inode, struct iatt *postbuf)
     UNLOCK(&wb_inode->lock);
 }
 
-int
+static int
 wb_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *prebuf, struct iatt *postbuf,
               dict_t *xdata)
@@ -1810,7 +1810,7 @@ wb_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 wb_writev_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
                  struct iovec *vector, int32_t count, off_t offset,
                  uint32_t flags, struct iobref *iobref, dict_t *xdata)
@@ -1821,7 +1821,7 @@ wb_writev_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 wb_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -1885,7 +1885,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 wb_readv_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
                 off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -1894,7 +1894,7 @@ wb_readv_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 wb_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -1930,7 +1930,7 @@ noqueue:
     return 0;
 }
 
-int
+static int
 wb_flush_bg_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -1938,7 +1938,7 @@ wb_flush_bg_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 wb_flush_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     wb_conf_t *conf = NULL;
@@ -1980,7 +1980,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 wb_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     wb_inode_t *wb_inode = NULL;
@@ -2015,7 +2015,7 @@ noqueue:
     return 0;
 }
 
-int
+static int
 wb_fsync_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
                 dict_t *xdata)
 {
@@ -2024,7 +2024,7 @@ wb_fsync_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
     return 0;
 }
 
-int
+static int
 wb_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
          dict_t *xdata)
 {
@@ -2060,7 +2060,7 @@ noqueue:
     return 0;
 }
 
-int
+static int
 wb_stat_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     STACK_WIND(frame, default_stat_cbk, FIRST_CHILD(this),
@@ -2068,7 +2068,7 @@ wb_stat_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 wb_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     wb_inode_t *wb_inode = NULL;
@@ -2102,7 +2102,7 @@ noqueue:
     return 0;
 }
 
-int
+static int
 wb_fstat_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     STACK_WIND(frame, default_fstat_cbk, FIRST_CHILD(this),
@@ -2110,7 +2110,7 @@ wb_fstat_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
     return 0;
 }
 
-int
+static int
 wb_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     wb_inode_t *wb_inode = NULL;
@@ -2144,7 +2144,7 @@ noqueue:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -2161,7 +2161,7 @@ wb_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 wb_truncate_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
                    off_t offset, dict_t *xdata)
 {
@@ -2170,7 +2170,7 @@ wb_truncate_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 wb_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -2203,7 +2203,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -2220,7 +2220,7 @@ wb_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 wb_ftruncate_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                     dict_t *xdata)
 {
@@ -2229,7 +2229,7 @@ wb_ftruncate_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 wb_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -2270,7 +2270,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 wb_setattr_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
                   struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2279,7 +2279,7 @@ wb_setattr_helper(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 wb_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
            int32_t valid, dict_t *xdata)
 {
@@ -2313,7 +2313,7 @@ noqueue:
     return 0;
 }
 
-int
+static int
 wb_fsetattr_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
                    struct iatt *stbuf, int32_t valid, dict_t *xdata)
 {
@@ -2322,7 +2322,7 @@ wb_fsetattr_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 wb_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
@@ -2357,7 +2357,7 @@ noqueue:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *buf, dict_t *xdata,
               struct iatt *postparent)
@@ -2373,7 +2373,7 @@ wb_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 wb_lookup_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     STACK_WIND(frame, wb_lookup_cbk, FIRST_CHILD(this),
@@ -2381,7 +2381,7 @@ wb_lookup_helper(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
     return 0;
 }
 
-int32_t
+static int32_t
 wb_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     wb_inode_t *wb_inode = NULL;
@@ -2466,7 +2466,7 @@ unlock:
     return;
 }
 
-int32_t
+static int32_t
 wb_readdirp_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, gf_dirent_t *entries,
                 dict_t *xdata)
@@ -2517,7 +2517,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t off, dict_t *xdata)
 {
@@ -2531,7 +2531,7 @@ wb_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int32_t
+static int32_t
 wb_link_helper(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
                loc_t *newloc, dict_t *xdata)
 {
@@ -2540,7 +2540,7 @@ wb_link_helper(call_frame_t *frame, xlator_t *this, loc_t *oldloc,
     return 0;
 }
 
-int32_t
+static int32_t
 wb_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
         dict_t *xdata)
 {
@@ -2576,7 +2576,7 @@ noqueue:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_fallocate_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
                     int32_t keep_size, off_t offset, size_t len, dict_t *xdata)
 {
@@ -2586,7 +2586,7 @@ wb_fallocate_helper(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 wb_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t keep_size,
              off_t offset, size_t len, dict_t *xdata)
 {
@@ -2624,7 +2624,7 @@ noqueue:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_discard_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                   size_t len, dict_t *xdata)
 {
@@ -2633,7 +2633,7 @@ wb_discard_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 wb_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
            size_t len, dict_t *xdata)
 {
@@ -2669,7 +2669,7 @@ noqueue:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_zerofill_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
                    off_t len, dict_t *xdata)
 {
@@ -2678,7 +2678,7 @@ wb_zerofill_helper(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 wb_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             off_t len, dict_t *xdata)
 {
@@ -2712,7 +2712,7 @@ noqueue:
     return 0;
 }
 
-int32_t
+static int32_t
 wb_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
           dict_t *xdata)
 {
@@ -2749,7 +2749,7 @@ noqueue:
     return 0;
 }
 
-int
+static int
 wb_forget(xlator_t *this, inode_t *inode)
 {
     uint64_t tmp = 0;
@@ -2767,7 +2767,7 @@ wb_forget(xlator_t *this, inode_t *inode)
     return 0;
 }
 
-int
+static int
 wb_release(xlator_t *this, fd_t *fd)
 {
     (void)fd_ctx_del(fd, this);
@@ -2775,7 +2775,7 @@ wb_release(xlator_t *this, fd_t *fd)
     return 0;
 }
 
-int
+static int
 wb_priv_dump(xlator_t *this)
 {
     wb_conf_t *conf = NULL;
@@ -2804,7 +2804,7 @@ out:
     return ret;
 }
 
-void
+static void
 __wb_dump_requests(struct list_head *head, char *prefix)
 {
     char key[GF_DUMP_MAX_BUF_LEN] = {
@@ -2866,7 +2866,7 @@ __wb_dump_requests(struct list_head *head, char *prefix)
     }
 }
 
-int
+static int
 wb_inode_dump(xlator_t *this, inode_t *inode)
 {
     wb_inode_t *wb_inode = NULL;
@@ -2934,7 +2934,7 @@ out:
     return ret;
 }
 
-int
+static int
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -2955,7 +2955,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     wb_conf_t *conf = NULL;
@@ -2993,7 +2993,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 init(xlator_t *this)
 {
     wb_conf_t *conf = NULL;
@@ -3067,7 +3067,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     wb_conf_t *conf = NULL;

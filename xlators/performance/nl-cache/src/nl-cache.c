@@ -514,7 +514,7 @@ out:
     return ret;
 }
 
-int
+static int
 nlc_notify(xlator_t *this, int event, void *data, ...)
 {
     int ret = 0;
@@ -643,7 +643,7 @@ nlc_dump_metrics(xlator_t *this, int fd)
     return 0;
 }
 
-void
+static void
 nlc_fini(xlator_t *this)
 {
     nlc_conf_t *conf = NULL;
@@ -656,7 +656,7 @@ nlc_fini(xlator_t *this)
     return;
 }
 
-int32_t
+static int32_t
 nlc_mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -665,7 +665,7 @@ nlc_mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int32_t
+static int32_t
 nlc_reconfigure(xlator_t *this, dict_t *options)
 {
     nlc_conf_t *conf = NULL;
@@ -684,7 +684,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 nlc_init(xlator_t *this)
 {
     nlc_conf_t *conf = NULL;

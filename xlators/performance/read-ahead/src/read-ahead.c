@@ -27,7 +27,7 @@
 static void
 read_ahead(call_frame_t *frame, ra_file_t *file);
 
-int
+static int
 ra_open_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -100,7 +100,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, fd_t *fd, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -170,7 +170,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
         fd_t *fd, dict_t *xdata)
 {
@@ -183,7 +183,7 @@ ra_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 ra_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
           mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -230,7 +230,7 @@ flush_region(call_frame_t *frame, ra_file_t *file, off_t offset, off_t size,
     ra_file_unlock(file);
 }
 
-int
+static int
 ra_release(xlator_t *this, fd_t *fd)
 {
     ra_file_t *tmp_file = NULL;
@@ -322,7 +322,7 @@ out:
     return;
 }
 
-int
+static int
 ra_need_atime_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iovec *vector,
                   int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -421,7 +421,7 @@ out:
     return;
 }
 
-int
+static int
 ra_readv_disabled_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                       int32_t op_ret, int32_t op_errno, struct iovec *vector,
                       int32_t count, struct iatt *stbuf, struct iobref *iobref,
@@ -435,7 +435,7 @@ ra_readv_disabled_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 ra_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
          off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -527,7 +527,7 @@ disabled:
     return 0;
 }
 
-int
+static int
 ra_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, dict_t *xdata)
 {
@@ -536,7 +536,7 @@ ra_flush_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 ra_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *prebuf, struct iatt *postbuf,
              dict_t *xdata)
@@ -546,7 +546,7 @@ ra_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 ra_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     int32_t op_errno = EINVAL;
@@ -564,7 +564,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
          dict_t *xdata)
 {
@@ -583,7 +583,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *prebuf, struct iatt *postbuf,
               dict_t *xdata)
@@ -604,7 +604,7 @@ ra_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 ra_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
           int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
           dict_t *xdata)
@@ -650,7 +650,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -662,7 +662,7 @@ ra_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
     return 0;
 }
 
-int
+static int
 ra_attr_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
             int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -672,7 +672,7 @@ ra_attr_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
     return 0;
 }
 
-int
+static int
 ra_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
             dict_t *xdata)
 {
@@ -716,7 +716,7 @@ unwind:
     return 0;
 }
 
-void
+static void
 ra_page_dump(struct ra_page *page)
 {
     int i = 0;
@@ -750,7 +750,7 @@ out:
     return;
 }
 
-int32_t
+static int32_t
 ra_fdctx_dump(xlator_t *this, fd_t *fd)
 {
     ra_file_t *file = NULL;
@@ -803,7 +803,7 @@ out:
     return ret;
 }
 
-int
+static int
 ra_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     ra_file_t *file = NULL;
@@ -843,7 +843,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              dict_t *xdata)
 {
@@ -887,7 +887,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                struct iatt *postbuf, dict_t *xdata)
@@ -936,7 +936,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -985,7 +985,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 ra_priv_dump(xlator_t *this)
 {
     ra_conf_t *conf = NULL;
@@ -1029,7 +1029,7 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -1050,7 +1050,7 @@ out:
     return ret;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     ra_conf_t *conf = NULL;
@@ -1072,7 +1072,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     ra_conf_t *conf = NULL;
@@ -1132,7 +1132,7 @@ out:
     return ret;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     ra_conf_t *conf = NULL;

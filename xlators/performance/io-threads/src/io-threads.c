@@ -368,14 +368,14 @@ out:
     return ret;
 }
 
-int
+static int
 iot_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     IOT_FOP(lookup, frame, this, loc, xdata);
     return 0;
 }
 
-int
+static int
 iot_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
             int32_t valid, dict_t *xdata)
 {
@@ -383,7 +383,7 @@ iot_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
     return 0;
 }
 
-int
+static int
 iot_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
              int32_t valid, dict_t *xdata)
 {
@@ -391,7 +391,7 @@ iot_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
     return 0;
 }
 
-int
+static int
 iot_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
            dict_t *xdata)
 {
@@ -399,7 +399,7 @@ iot_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
     return 0;
 }
 
-int
+static int
 iot_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
              dict_t *xdata)
 {
@@ -407,7 +407,7 @@ iot_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
     return 0;
 }
 
-int
+static int
 iot_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
           dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -415,7 +415,7 @@ iot_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 iot_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
           mode_t umask, dict_t *xdata)
 {
@@ -423,7 +423,7 @@ iot_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 iot_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
           dict_t *xdata)
 {
@@ -431,7 +431,7 @@ iot_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
     return 0;
 }
 
-int
+static int
 iot_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
             loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -439,7 +439,7 @@ iot_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
     return 0;
 }
 
-int
+static int
 iot_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
            dict_t *xdata)
 {
@@ -447,7 +447,7 @@ iot_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int
+static int
 iot_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
          fd_t *fd, dict_t *xdata)
 {
@@ -455,7 +455,7 @@ iot_open(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
     return 0;
 }
 
-int
+static int
 iot_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t flags,
            mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -473,7 +473,7 @@ iot_put(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 iot_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
           off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -481,14 +481,14 @@ iot_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 iot_flush(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     IOT_FOP(flush, frame, this, fd, xdata);
     return 0;
 }
 
-int
+static int
 iot_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
           dict_t *xdata)
 {
@@ -496,7 +496,7 @@ iot_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t datasync,
     return 0;
 }
 
-int
+static int
 iot_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
            int32_t count, off_t offset, uint32_t flags, struct iobref *iobref,
            dict_t *xdata)
@@ -506,7 +506,7 @@ iot_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
     return 0;
 }
 
-int
+static int
 iot_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
        struct gf_flock *flock, dict_t *xdata)
 {
@@ -514,21 +514,21 @@ iot_lk(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t cmd,
     return 0;
 }
 
-int
+static int
 iot_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     IOT_FOP(stat, frame, this, loc, xdata);
     return 0;
 }
 
-int
+static int
 iot_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     IOT_FOP(fstat, frame, this, fd, xdata);
     return 0;
 }
 
-int
+static int
 iot_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
              dict_t *xdata)
 {
@@ -536,7 +536,7 @@ iot_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int
+static int
 iot_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
               dict_t *xdata)
 {
@@ -544,7 +544,7 @@ iot_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 iot_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t xflag,
            dict_t *xdata)
 {
@@ -552,7 +552,7 @@ iot_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t xflag,
     return 0;
 }
 
-int
+static int
 iot_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
          dict_t *xdata)
 {
@@ -560,7 +560,7 @@ iot_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int
+static int
 iot_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
             dict_t *xdata)
 {
@@ -568,7 +568,7 @@ iot_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
     return 0;
 }
 
-int
+static int
 iot_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int datasync,
              dict_t *xdata)
 {
@@ -576,14 +576,14 @@ iot_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int datasync,
     return 0;
 }
 
-int
+static int
 iot_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     IOT_FOP(statfs, frame, this, loc, xdata);
     return 0;
 }
 
-int
+static int
 iot_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
              int32_t flags, dict_t *xdata)
 {
@@ -591,7 +591,7 @@ iot_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *dict,
     return 0;
 }
 
-int
+static int
 iot_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
              dict_t *xdata)
 {
@@ -635,7 +635,7 @@ iot_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *name,
     return 0;
 }
 
-int
+static int
 iot_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
               dict_t *xdata)
 {
@@ -643,7 +643,7 @@ iot_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *name,
     return 0;
 }
 
-int
+static int
 iot_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
               int32_t flags, dict_t *xdata)
 {
@@ -651,7 +651,7 @@ iot_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *dict,
     return 0;
 }
 
-int
+static int
 iot_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                 const char *name, dict_t *xdata)
 {
@@ -659,7 +659,7 @@ iot_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 iot_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                  const char *name, dict_t *xdata)
 {
@@ -667,7 +667,7 @@ iot_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int
+static int
 iot_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
              off_t offset, dict_t *xdata)
 {
@@ -675,7 +675,7 @@ iot_readdirp(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 iot_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
             off_t offset, dict_t *xdata)
 {
@@ -683,7 +683,7 @@ iot_readdir(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 iot_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
             int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -691,7 +691,7 @@ iot_inodelk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
     return 0;
 }
 
-int
+static int
 iot_finodelk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
              int32_t cmd, struct gf_flock *lock, dict_t *xdata)
 {
@@ -699,7 +699,7 @@ iot_finodelk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
     return 0;
 }
 
-int
+static int
 iot_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
             const char *basename, entrylk_cmd cmd, entrylk_type type,
             dict_t *xdata)
@@ -708,7 +708,7 @@ iot_entrylk(call_frame_t *frame, xlator_t *this, const char *volume, loc_t *loc,
     return 0;
 }
 
-int
+static int
 iot_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
              const char *basename, entrylk_cmd cmd, entrylk_type type,
              dict_t *xdata)
@@ -717,7 +717,7 @@ iot_fentrylk(call_frame_t *frame, xlator_t *this, const char *volume, fd_t *fd,
     return 0;
 }
 
-int
+static int
 iot_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
             gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -725,7 +725,7 @@ iot_xattrop(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 iot_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
              gf_xattrop_flags_t optype, dict_t *xattr, dict_t *xdata)
 {
@@ -733,7 +733,7 @@ iot_fxattrop(call_frame_t *frame, xlator_t *this, fd_t *fd,
     return 0;
 }
 
-int32_t
+static int32_t
 iot_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
               int32_t len, dict_t *xdata)
 {
@@ -741,7 +741,7 @@ iot_rchecksum(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 iot_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
               off_t offset, size_t len, dict_t *xdata)
 {
@@ -749,7 +749,7 @@ iot_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
     return 0;
 }
 
-int
+static int
 iot_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             size_t len, dict_t *xdata)
 {
@@ -757,7 +757,7 @@ iot_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 iot_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              off_t len, dict_t *xdata)
 {
@@ -765,7 +765,7 @@ iot_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 iot_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
          gf_seek_what_t what, dict_t *xdata)
 {
@@ -773,7 +773,7 @@ iot_seek(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 iot_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
           struct gf_lease *lease, dict_t *xdata)
 {
@@ -781,14 +781,14 @@ iot_lease(call_frame_t *frame, xlator_t *this, loc_t *loc,
     return 0;
 }
 
-int
+static int
 iot_getactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     IOT_FOP(getactivelk, frame, this, loc, xdata);
     return 0;
 }
 
-int
+static int
 iot_setactivelk(call_frame_t *frame, xlator_t *this, loc_t *loc,
                 lock_migration_info_t *locklist, dict_t *xdata)
 {
@@ -852,7 +852,7 @@ iot_workers_scale(iot_conf_t *conf)
     return ret;
 }
 
-int
+static int
 set_stack_size(iot_conf_t *conf)
 {
     int err = 0;
@@ -885,7 +885,7 @@ set_stack_size(iot_conf_t *conf)
     return err;
 }
 
-int32_t
+static int32_t
 mem_acct_init(xlator_t *this)
 {
     int ret = -1;
@@ -904,7 +904,7 @@ mem_acct_init(xlator_t *this)
     return ret;
 }
 
-int
+static int
 iot_priv_dump(xlator_t *this)
 {
     iot_conf_t *conf = NULL;
@@ -1115,7 +1115,7 @@ stop_iot_watchdog(xlator_t *this)
     priv->watchdog_running = _gf_false;
 }
 
-int
+static int
 reconfigure(xlator_t *this, dict_t *options)
 {
     iot_conf_t *conf = NULL;
@@ -1164,7 +1164,7 @@ out:
     return ret;
 }
 
-int
+static int
 init(xlator_t *this)
 {
     iot_conf_t *conf = NULL;
@@ -1282,7 +1282,7 @@ iot_exit_threads(iot_conf_t *conf)
     pthread_mutex_unlock(&conf->mutex);
 }
 
-int
+static int
 notify(xlator_t *this, int32_t event, void *data, ...)
 {
     iot_conf_t *conf = this->private;
@@ -1330,7 +1330,7 @@ notify(xlator_t *this, int32_t event, void *data, ...)
     return 0;
 }
 
-void
+static void
 fini(xlator_t *this)
 {
     iot_conf_t *conf = this->private;
@@ -1355,7 +1355,7 @@ fini(xlator_t *this)
     return;
 }
 
-int
+static int
 iot_client_destroy(xlator_t *this, client_t *client)
 {
     void *tmp = NULL;

@@ -200,9 +200,6 @@ __ioc_page_wakeup(ioc_page_t *page, int32_t op_errno);
 void
 ioc_page_flush(ioc_page_t *page);
 
-ioc_waitq_t *
-__ioc_page_error(ioc_page_t *page, int32_t op_ret, int32_t op_errno);
-
 void
 ioc_frame_return(call_frame_t *frame);
 
@@ -258,10 +255,6 @@ ioc_inode_search(ioc_table_t *table, inode_t *inode);
 
 void
 ioc_inode_destroy(ioc_inode_t *ioc_inode);
-
-int32_t
-ioc_inode_update(xlator_t *this, inode_t *inode, char *path,
-                 struct iatt *iabuf);
 
 ioc_inode_t *
 ioc_inode_create(ioc_table_t *table, inode_t *inode, uint32_t weight);

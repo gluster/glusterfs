@@ -146,7 +146,7 @@ __mdc_inode_ctx_get(xlator_t *this, inode_t *inode, struct md_cache **mdc_p)
     return ret;
 }
 
-int
+static int
 mdc_inode_ctx_get(xlator_t *this, inode_t *inode, struct md_cache **mdc_p)
 {
     int ret = -1;
@@ -164,7 +164,7 @@ out:
     return ret;
 }
 
-uint64_t
+static uint64_t
 __mdc_inc_generation(xlator_t *this, struct md_cache *mdc)
 {
     uint64_t gen = 0, rollover;
@@ -212,7 +212,7 @@ mdc_inc_generation(xlator_t *this, inode_t *inode)
     return gen;
 }
 
-uint64_t
+static uint64_t
 mdc_get_generation(xlator_t *this, inode_t *inode)
 {
     struct mdc_conf *conf = NULL;
@@ -261,7 +261,7 @@ mdc_inode_ctx_set(xlator_t *this, inode_t *inode, struct md_cache *mdc)
     return ret;
 }
 
-mdc_local_t *
+static mdc_local_t *
 mdc_local_get(call_frame_t *frame, inode_t *inode)
 {
     mdc_local_t *local = NULL;
@@ -280,7 +280,7 @@ out:
     return local;
 }
 
-void
+static void
 mdc_local_wipe(xlator_t *this, mdc_local_t *local)
 {
     if (!local)
@@ -304,7 +304,7 @@ mdc_local_wipe(xlator_t *this, mdc_local_t *local)
     return;
 }
 
-int
+static int
 mdc_inode_wipe(xlator_t *this, inode_t *inode)
 {
     int ret = 0;
@@ -440,7 +440,7 @@ is_md_cache_xatt_valid(xlator_t *this, struct md_cache *mdc)
     return ret;
 }
 
-void
+static void
 mdc_from_iatt(struct md_cache *mdc, struct iatt *iatt)
 {
     mdc->md_prot = iatt->ia_prot;
@@ -458,7 +458,7 @@ mdc_from_iatt(struct md_cache *mdc, struct iatt *iatt)
     mdc->md_blocks = iatt->ia_blocks;
 }
 
-void
+static void
 mdc_to_iatt(struct md_cache *mdc, struct iatt *iatt)
 {
     iatt->ia_prot = mdc->md_prot;
@@ -612,7 +612,7 @@ mdc_inode_iatt_set(xlator_t *this, inode_t *inode, struct iatt *iatt,
                                        incident_time);
 }
 
-int
+static int
 mdc_inode_iatt_get(xlator_t *this, inode_t *inode, struct iatt *iatt)
 {
     int ret = -1;
@@ -810,7 +810,7 @@ out:
     return ret;
 }
 
-int
+static int
 mdc_inode_xatt_update(xlator_t *this, inode_t *inode, dict_t *dict)
 {
     int ret = -1;
@@ -838,7 +838,7 @@ out:
     return ret;
 }
 
-int
+static int
 mdc_inode_xatt_unset(xlator_t *this, inode_t *inode, char *name)
 {
     int ret = -1;
@@ -862,7 +862,7 @@ out:
     return ret;
 }
 
-int
+static int
 mdc_inode_xatt_get(xlator_t *this, inode_t *inode, dict_t **dict)
 {
     int ret = -1;
@@ -902,7 +902,7 @@ out:
     return ret;
 }
 
-gf_boolean_t
+static gf_boolean_t
 mdc_inode_reset_need_lookup(xlator_t *this, inode_t *inode)
 {
     struct md_cache *mdc = NULL;
@@ -922,7 +922,7 @@ out:
     return need;
 }
 
-void
+static void
 mdc_inode_set_need_lookup(xlator_t *this, inode_t *inode, gf_boolean_t need)
 {
     struct md_cache *mdc = NULL;
@@ -963,7 +963,7 @@ out:
     return;
 }
 
-int
+static int
 mdc_inode_xatt_invalidate(xlator_t *this, inode_t *inode)
 {
     int ret = -1;
@@ -1056,7 +1056,7 @@ checkfn(dict_t *this, char *key, data_t *value, void *data)
     return 0;
 }
 
-int
+static int
 mdc_xattr_satisfied(xlator_t *this, dict_t *req, dict_t *rsp)
 {
     struct checkpair pair = {
@@ -1082,7 +1082,7 @@ mdc_cache_statfs(xlator_t *this, struct statvfs *buf)
     pthread_mutex_unlock(&conf->statfs_cache.lock);
 }
 
-int
+static int
 mdc_load_statfs_info_from_cache(xlator_t *this, struct statvfs **buf)
 {
     struct mdc_conf *conf = this->private;
@@ -1150,7 +1150,7 @@ mdc_prepare_request(xlator_t *this, mdc_local_t *local, dict_t *xdata)
     return xdata;
 }
 
-int
+static int
 mdc_statfs_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct statvfs *buf,
                dict_t *xdata)
@@ -1180,7 +1180,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_statfs(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int ret = 0, op_ret = 0, op_errno = 0;
@@ -1222,7 +1222,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_lookup_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, inode_t *inode,
                struct iatt *stbuf, dict_t *dict, struct iatt *postparent)
@@ -1271,7 +1271,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_lookup(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int ret = 0;
@@ -1347,7 +1347,7 @@ uncached:
     return 0;
 }
 
-int
+static int
 mdc_stat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -1377,7 +1377,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_stat(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xdata)
 {
     int ret;
@@ -1419,7 +1419,7 @@ uncached:
     return 0;
 }
 
-int
+static int
 mdc_fstat_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *buf, dict_t *xdata)
 {
@@ -1449,7 +1449,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_fstat(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xdata)
 {
     int ret;
@@ -1486,7 +1486,7 @@ uncached:
     return 0;
 }
 
-int
+static int
 mdc_truncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -1514,7 +1514,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
              dict_t *xdata)
 {
@@ -1530,7 +1530,7 @@ mdc_truncate(call_frame_t *frame, xlator_t *this, loc_t *loc, off_t offset,
     return 0;
 }
 
-int
+static int
 mdc_ftruncate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -1559,7 +1559,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
               dict_t *xdata)
 {
@@ -1575,7 +1575,7 @@ mdc_ftruncate(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 mdc_mknod_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -1609,7 +1609,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
           dev_t rdev, mode_t umask, dict_t *xdata)
 {
@@ -1626,7 +1626,7 @@ mdc_mknod(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 mdc_mkdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, inode_t *inode, struct iatt *buf,
               struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -1660,7 +1660,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
           mode_t umask, dict_t *xdata)
 {
@@ -1677,7 +1677,7 @@ mdc_mkdir(call_frame_t *frame, xlator_t *this, loc_t *loc, mode_t mode,
     return 0;
 }
 
-int
+static int
 mdc_unlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *preparent,
                struct iatt *postparent, dict_t *xdata)
@@ -1720,7 +1720,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t xflag,
            dict_t *xdata)
 {
@@ -1736,7 +1736,7 @@ mdc_unlink(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t xflag,
     return 0;
 }
 
-int
+static int
 mdc_rmdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *preparent, struct iatt *postparent,
               dict_t *xdata)
@@ -1775,7 +1775,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flag,
           dict_t *xdata)
 {
@@ -1791,7 +1791,7 @@ mdc_rmdir(call_frame_t *frame, xlator_t *this, loc_t *loc, int flag,
     return 0;
 }
 
-int
+static int
 mdc_symlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, inode_t *inode,
                 struct iatt *buf, struct iatt *preparent,
@@ -1826,7 +1826,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_symlink(call_frame_t *frame, xlator_t *this, const char *linkname,
             loc_t *loc, mode_t umask, dict_t *xdata)
 {
@@ -1852,7 +1852,7 @@ wind:
     return 0;
 }
 
-int
+static int
 mdc_rename_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *buf,
                struct iatt *preoldparent, struct iatt *postoldparent,
@@ -1897,7 +1897,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
            dict_t *xdata)
 {
@@ -1914,7 +1914,7 @@ mdc_rename(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int
+static int
 mdc_link_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
              int32_t op_errno, inode_t *inode, struct iatt *buf,
              struct iatt *preparent, struct iatt *postparent, dict_t *xdata)
@@ -1949,7 +1949,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
          dict_t *xdata)
 {
@@ -1966,7 +1966,7 @@ mdc_link(call_frame_t *frame, xlator_t *this, loc_t *oldloc, loc_t *newloc,
     return 0;
 }
 
-int
+static int
 mdc_create_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, fd_t *fd, inode_t *inode,
                struct iatt *buf, struct iatt *preparent,
@@ -2001,7 +2001,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_create(call_frame_t *frame, xlator_t *this, loc_t *loc, int flags,
            mode_t mode, mode_t umask, fd_t *fd, dict_t *xdata)
 {
@@ -2068,7 +2068,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_readv_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iovec *vector, int32_t count,
               struct iatt *stbuf, struct iobref *iobref, dict_t *xdata)
@@ -2094,7 +2094,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
           off_t offset, uint32_t flags, dict_t *xdata)
 {
@@ -2110,7 +2110,7 @@ mdc_readv(call_frame_t *frame, xlator_t *this, fd_t *fd, size_t size,
     return 0;
 }
 
-int
+static int
 mdc_writev_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                struct iatt *postbuf, dict_t *xdata)
@@ -2136,7 +2136,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
            int count, off_t offset, uint32_t flags, struct iobref *iobref,
            dict_t *xdata)
@@ -2154,7 +2154,7 @@ mdc_writev(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iovec *vector,
     return 0;
 }
 
-int
+static int
 mdc_setattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -2180,7 +2180,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_setattr(call_frame_t *frame, xlator_t *this, loc_t *loc, struct iatt *stbuf,
             int valid, dict_t *xdata)
 {
@@ -2229,7 +2229,7 @@ wind:
     return 0;
 }
 
-int
+static int
 mdc_fsetattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -2256,7 +2256,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_fsetattr(call_frame_t *frame, xlator_t *this, fd_t *fd, struct iatt *stbuf,
              int valid, dict_t *xdata)
 {
@@ -2305,7 +2305,7 @@ wind:
     return 0;
 }
 
-int
+static int
 mdc_fsync_cbk(call_frame_t *frame, void *cookie, xlator_t *this, int32_t op_ret,
               int32_t op_errno, struct iatt *prebuf, struct iatt *postbuf,
               dict_t *xdata)
@@ -2331,7 +2331,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int datasync,
           dict_t *xdata)
 {
@@ -2347,7 +2347,7 @@ mdc_fsync(call_frame_t *frame, xlator_t *this, fd_t *fd, int datasync,
     return 0;
 }
 
-int
+static int
 mdc_setxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2388,7 +2388,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr,
              int flags, dict_t *xdata)
 {
@@ -2406,7 +2406,7 @@ mdc_setxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, dict_t *xattr,
     return 0;
 }
 
-int
+static int
 mdc_fsetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2447,7 +2447,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xattr,
               int flags, dict_t *xdata)
 {
@@ -2465,7 +2465,7 @@ mdc_fsetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, dict_t *xattr,
     return 0;
 }
 
-int
+static int
 mdc_getxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xattr, dict_t *xdata)
 {
@@ -2497,7 +2497,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_getxattr(call_frame_t *frame, xlator_t *this, loc_t *loc, const char *key,
              dict_t *xdata)
 {
@@ -2553,7 +2553,7 @@ uncached:
     return 0;
 }
 
-int
+static int
 mdc_fgetxattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, dict_t *xattr,
                   dict_t *xdata)
@@ -2586,7 +2586,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_fgetxattr(call_frame_t *frame, xlator_t *this, fd_t *fd, const char *key,
               dict_t *xdata)
 {
@@ -2641,7 +2641,7 @@ uncached:
     return 0;
 }
 
-int
+static int
 mdc_removexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                     int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2684,7 +2684,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_removexattr(call_frame_t *frame, xlator_t *this, loc_t *loc,
                 const char *name, dict_t *xdata)
 {
@@ -2740,7 +2740,7 @@ uncached:
     return 0;
 }
 
-int
+static int
 mdc_fremovexattr_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                      int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -2784,7 +2784,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_fremovexattr(call_frame_t *frame, xlator_t *this, fd_t *fd,
                  const char *name, dict_t *xdata)
 {
@@ -2840,7 +2840,7 @@ uncached:
     return 0;
 }
 
-int32_t
+static int32_t
 mdc_opendir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, fd_t *fd, dict_t *xdata)
 {
@@ -2861,7 +2861,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_opendir(call_frame_t *frame, xlator_t *this, loc_t *loc, fd_t *fd,
             dict_t *xdata)
 {
@@ -3001,7 +3001,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 mdc_fallocate_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                   int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                   struct iatt *postbuf, dict_t *xdata)
@@ -3028,7 +3028,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
               off_t offset, size_t len, dict_t *xdata)
 {
@@ -3046,7 +3046,7 @@ mdc_fallocate(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t mode,
     return 0;
 }
 
-int
+static int
 mdc_discard_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                 int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                 struct iatt *postbuf, dict_t *xdata)
@@ -3072,7 +3072,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
             size_t len, dict_t *xdata)
 {
@@ -3089,7 +3089,7 @@ mdc_discard(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int
+static int
 mdc_zerofill_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, struct iatt *prebuf,
                  struct iatt *postbuf, dict_t *xdata)
@@ -3115,7 +3115,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
              off_t len, dict_t *xdata)
 {
@@ -3132,7 +3132,7 @@ mdc_zerofill(call_frame_t *frame, xlator_t *this, fd_t *fd, off_t offset,
     return 0;
 }
 
-int32_t
+static int32_t
 mdc_readlink_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, const char *path,
                  struct iatt *buf, dict_t *xdata)
@@ -3154,7 +3154,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 mdc_readlink(call_frame_t *frame, xlator_t *this, loc_t *loc, size_t size,
              dict_t *xdata)
 {
@@ -3175,7 +3175,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 mdc_fsyncdir_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                  int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -3196,7 +3196,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 mdc_fsyncdir(call_frame_t *frame, xlator_t *this, fd_t *fd, int32_t flags,
              dict_t *xdata)
 {
@@ -3217,7 +3217,7 @@ unwind:
     return 0;
 }
 
-int32_t
+static int32_t
 mdc_access_cbk(call_frame_t *frame, void *cookie, xlator_t *this,
                int32_t op_ret, int32_t op_errno, dict_t *xdata)
 {
@@ -3238,7 +3238,7 @@ out:
     return 0;
 }
 
-int32_t
+static int32_t
 mdc_access(call_frame_t *frame, xlator_t *this, loc_t *loc, int32_t mask,
            dict_t *xdata)
 {
@@ -3259,7 +3259,7 @@ unwind:
     return 0;
 }
 
-int
+static int
 mdc_priv_dump(xlator_t *this)
 {
     struct mdc_conf *conf = NULL;
@@ -3319,7 +3319,7 @@ out:
     return 0;
 }
 
-int
+static int
 mdc_forget(xlator_t *this, inode_t *inode)
 {
     mdc_inode_wipe(this, inode);
@@ -3349,7 +3349,7 @@ mdc_key_unload_all(struct mdc_conf *conf)
     return 0;
 }
 
-int
+static int
 mdc_xattr_list_populate(struct mdc_conf *conf, char *tmp_str)
 {
     char *mdc_xattr_str = NULL;
@@ -3632,7 +3632,7 @@ out:
     return ret;
 }
 
-int
+static int
 mdc_reconfigure(xlator_t *this, dict_t *options)
 {
     struct mdc_conf *conf = NULL;
@@ -3698,13 +3698,13 @@ out:
     return ret;
 }
 
-int32_t
+static int32_t
 mdc_mem_acct_init(xlator_t *this)
 {
     return xlator_mem_acct_init(this, gf_mdc_mt_end);
 }
 
-int
+static int
 mdc_init(xlator_t *this)
 {
     struct mdc_conf *conf = NULL;
@@ -3786,7 +3786,7 @@ out:
     return 0;
 }
 
-void
+static void
 mdc_update_child_down_time(xlator_t *this, time_t now)
 {
     struct mdc_conf *conf = NULL;
@@ -3800,7 +3800,7 @@ mdc_update_child_down_time(xlator_t *this, time_t now)
     UNLOCK(&conf->lock);
 }
 
-int
+static int
 mdc_notify(xlator_t *this, int event, void *data, ...)
 {
     int ret = 0;
@@ -3830,7 +3830,7 @@ mdc_notify(xlator_t *this, int event, void *data, ...)
     return ret;
 }
 
-void
+static void
 mdc_fini(xlator_t *this)
 {
     struct mdc_conf *conf = this->private;
