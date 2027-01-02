@@ -42,14 +42,22 @@ clang-check:
 	@$(top_srcdir)/extras/clang-checker.sh
 
 gen-ChangeLog:
-	if test -d $(srcdir)/.git; then            	\
-	  (cd $(srcdir) && git diff && echo ===== git log ==== && git log) > $(distdir)/ChangeLog; \
+	if test -e $(srcdir)/.git; then \
+	  if git -C $(srcdir) rev-parse --git-dir >/dev/null; then \
+	    (cd $(srcdir) && git diff && echo ===== git log ==== && git log) > $(distdir)/ChangeLog; \
+	  else \
+	    echo "warning: git does not work in $(srcdir): ChangeLog not generated" >&2; \
+	  fi; \
 	fi
 
 .PHONY : gen-VERSION
 gen-VERSION:
-	if test -d $(top_srcdir)/.git; then             \
-	  cd $(top_srcdir);                             \
-	  ./build-aux/pkg-version --full                \
-	    > $(abs_top_builddir)/$(distdir)/VERSION;   \
+	if test -e $(top_srcdir)/.git; then \
+	  if git -C $(top_srcdir) rev-parse --git-dir >/dev/null; then \
+	    cd $(top_srcdir); \
+	    ./build-aux/pkg-version --full \
+	      > $(abs_top_builddir)/$(distdir)/VERSION; \
+	  else \
+	    echo "warning: git does not work in $(top_srcdir): VERSION not generated" >&2; \
+	  fi; \
 	fi
