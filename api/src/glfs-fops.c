@@ -4257,6 +4257,7 @@ pub_glfs_setattr(struct glfs *fs, const char *path, struct glfs_stat *stat,
         0,
     };
     int reval = 0;
+    dict_t *fop_attr = NULL;
 
     DECLARE_OLD_THIS;
     __GLFS_ENTRY_VALIDATE_FS(fs, invalid_fs);
@@ -4269,6 +4270,11 @@ pub_glfs_setattr(struct glfs *fs, const char *path, struct glfs_stat *stat,
         errno = EIO;
         goto out;
     }
+
+    ret = get_fop_attr_thrd_key(&fop_attr);
+    if (ret)
+        gf_msg_debug("gfapi", 0, "Getting leaseid from thread failed");
+
 retry:
     if (follow)
         ret = glfs_resolve(fs, subvol, path, &loc, &riatt, reval);
@@ -4283,13 +4289,15 @@ retry:
     glfs_iatt_from_statx(&iatt, stat);
     glfsflags_from_gfapiflags(stat, &glvalid);
 
-    /* TODO : Add leaseid */
-    ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, NULL, NULL);
+    ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, fop_attr, NULL);
     DECODE_SYNCOP_ERR(ret);
 
     ESTALE_RETRY(ret, errno, reval, &loc, retry);
 out:
     loc_wipe(&loc);
+
+    if (fop_attr)
+        dict_unref(fop_attr);
 
     glfs_subvol_done(fs, subvol);
 
@@ -4310,6 +4318,7 @@ pub_glfs_fsetattr(struct glfs_fd *glfd, struct glfs_stat *stat)
     };
     xlator_t *subvol = NULL;
     fd_t *fd = NULL;
+    dict_t *fop_attr = NULL;
 
     DECLARE_OLD_THIS;
     __GLFS_ENTRY_VALIDATE_FD(glfd, invalid_fs);
@@ -4335,14 +4344,19 @@ pub_glfs_fsetattr(struct glfs_fd *glfd, struct glfs_stat *stat)
     glfs_iatt_from_statx(&iatt, stat);
     glfsflags_from_gfapiflags(stat, &glvalid);
 
-    /* TODO : Add leaseid */
-    ret = syncop_fsetattr(subvol, fd, &iatt, glvalid, 0, 0, NULL, NULL);
+    ret = get_fop_attr_thrd_key(&fop_attr);
+    if (ret)
+        gf_msg_debug("gfapi", 0, "Getting leaseid from thread failed");
+
+    ret = syncop_fsetattr(subvol, fd, &iatt, glvalid, 0, 0, fop_attr, NULL);
     DECODE_SYNCOP_ERR(ret);
 out:
     if (fd)
         fd_unref(fd);
     if (glfd)
         GF_REF_PUT(glfd);
+    if (fop_attr)
+        dict_unref(fop_attr);
 
     glfs_subvol_done(glfd->fs, subvol);
 
@@ -6888,6 +6902,7 @@ pub_glfs_fchmodat(struct glfs_fd *pglfd, const char *path, mode_t mode,
     };
     int glvalid;
     int no_follow = 0;
+    dict_t *fop_attr = NULL;
 
     struct glfs_stat stat = {
         0,
@@ -6916,11 +6931,17 @@ pub_glfs_fchmodat(struct glfs_fd *pglfd, const char *path, mode_t mode,
     glfs_iatt_from_statx(&iatt, &stat);
     glfsflags_from_gfapiflags(&stat, &glvalid);
 
-    ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, NULL, NULL);
+    ret = get_fop_attr_thrd_key(&fop_attr);
+    if (ret)
+        gf_msg_debug("gfapi", 0, "Getting leaseid from thread failed");
+
+    ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, fop_attr, NULL);
     DECODE_SYNCOP_ERR(ret);
 
 out:
     cleanup_fopat_args(pglfd, subvol, ret, &loc);
+    if (fop_attr)
+        dict_unref(fop_attr);
     __GLFS_EXIT_FS;
 
 invalid_fs:
@@ -6957,6 +6978,7 @@ pub_glfs_fchownat(struct glfs_fd *pglfd, const char *path, uid_t uid, gid_t gid,
     int glvalid;
     int no_follow = 0;
     int is_path_empty = 0;
+    dict_t *fop_attr = NULL;
 
     DECLARE_OLD_THIS;
     __GLFS_ENTRY_VALIDATE_FD(pglfd, invalid_fs);
@@ -6996,12 +7018,19 @@ pub_glfs_fchownat(struct glfs_fd *pglfd, const char *path, uid_t uid, gid_t gid,
     glfsflags_from_gfapiflags(&stat, &glvalid);
 
     if (stat.glfs_st_mask) {
-        ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, NULL, NULL);
+        ret = get_fop_attr_thrd_key(&fop_attr);
+        if (ret)
+            gf_msg_debug("gfapi", 0, "Getting leaseid from thread failed");
+
+        ret = syncop_setattr(subvol, &loc, &iatt, glvalid, 0, 0, fop_attr,
+                             NULL);
         DECODE_SYNCOP_ERR(ret);
     }
 
 out:
     cleanup_fopat_args(pglfd, subvol, ret, &loc);
+    if (fop_attr)
+        dict_unref(fop_attr);
 
     __GLFS_EXIT_FS;
 
